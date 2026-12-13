@@ -1,726 +1,490 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Puglia — August/September 2026</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puglia, down the heel</title>
+<meta name="claude:search" content="An illustrated, magazine-style travel guide to Puglia in southern Italy, organised town by town: Bari, Monopoli, Ostuni, Lecce, the Valle d'Itria and Polignano a Mare, on a six-night, mostly car-free route. It opens with a route map and the week at a glance, then gives each town its own spread with photos, key facts, things to do and where to eat, laid out like an Italian menu. The cover is a flat illustration of Polignano's clifftop houses, its bridge, fishing boats and an olive tree, with Bodoni headlines and a night-time dark mode.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: #F7F2EA; }
-#root { min-height: 100vh; }
+:root{color-scheme:light dark;
+ --bg:light-dark(#FBF9F4,#0B1622);
+ --ink:light-dark(#0E2235,#EEF3F7);
+ --muted:light-dark(#5A6A79,#9DAFC0);
+ --rule:light-dark(#E2E6EA,#22364A);
+ --band:light-dark(#173F78,#0C2A52);
+ --bari:light-dark(#1F5BB5,#7FB0F2);
+ --ostu:light-dark(#BF4F2C,#F08A68);
+ --poli:light-dark(#2D7566,#62C4A9);
+ --home:light-dark(#5A6A79,#9DAFC0);
+ --stone:light-dark(#EFE3CB,#18263A);
+ --seamap:light-dark(#CFE5F2,#12355A);
+ --serif:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;
+ --sans:"Albert Sans",ui-sans-serif,system-ui,sans-serif;
+ --c:var(--bari)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.01em}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}.scroll a{flex:none}
+.ic{display:inline-flex;flex:none}.ic svg{display:block}
+:focus-visible{outline:2px solid var(--ostu);outline-offset:3px}
+
+/* illustration palette, shared by the cover and the spot drawings */
+.sk1{stop-color:light-dark(#2B60C0,#081529)}.sk2{stop-color:light-dark(#B7D0EF,#1C3A5E)}
+.se1{stop-color:light-dark(#2566AE,#174578)}.se2{stop-color:light-dark(#123A6E,#07203F)}
+.sun{fill:light-dark(#F5C46E,#F3EAD2)}
+.far{fill:light-dark(#8FB3DE,#1A3654)}
+.shal{fill:light-dark(#46A4AE,#1C6874);opacity:.85}
+.cliff{fill:light-dark(#E3CBA0,#3A4656)}
+.ravine{fill:light-dark(#C4A673,#262F3B)}
+.beach{fill:light-dark(#F1E4C9,#4A5260)}
+.bridge{fill:light-dark(#DCC294,#455062)}
+.rock{fill:light-dark(#CBAE84,#2C3644)}
+.strata{fill:none;stroke:light-dark(#C5A26E,#2C3644);stroke-width:2}
+.cave{fill:light-dark(#4A3D2C,#121820);opacity:.75}
+.hs,.f-w{fill:light-dark(#FFFFFF,#C9D3DD)}.hs2{fill:light-dark(#E3B25C,#8C7650)}.hs3{fill:light-dark(#E8A08A,#8E6E64)}.sh,.f-shade{fill:light-dark(#DCE3EA,#8597AA)}
+.win{fill:light-dark(#2D6B5A,#FFC766)}
+.bou{fill:light-dark(#567F44,#3E5A35)}.bou2{fill:light-dark(#82A562,#577447)}
+.olv,.f-g{fill:light-dark(#8C9A68,#4C5A45)}.olv2,.f-g2{fill:light-dark(#B0BC8A,#66755B)}
+.trunk{fill:none;stroke:light-dark(#6B5A43,#2B2620);stroke-linecap:round}
+.wv{fill:none;stroke:#fff;stroke-opacity:.38;stroke-width:2.2;stroke-linecap:round}
+.bird{fill:none;stroke:light-dark(#FFFFFF,#C5D0DB);stroke-opacity:.7;stroke-width:2;stroke-linecap:round}
+.f-st{fill:light-dark(#E6CFA4,#4A5566)}.f-st2{fill:light-dark(#CBAB78,#384252)}
+.f-b{fill:var(--bari)}.f-p{fill:var(--ostu)}.f-t{fill:var(--poli)}.f-ink{fill:var(--ink)}
+.f-cream{fill:light-dark(#F5E9CF,#D8CBAE)}.f-brown{fill:light-dark(#5E4630,#3A2B1E)}
+.f-oil{fill:light-dark(#DDB13E,#C99D2E)}.f-door{fill:light-dark(#0E2235,#08111B)}.f-urch{fill:light-dark(#3A1F4A,#8A5AA6)}.ln-u{fill:none;stroke:light-dark(#3A1F4A,#8A5AA6);stroke-width:2.2;stroke-linecap:round}.f-olive{fill:light-dark(#4A5A2E,#2F3A22)}.f-bg{fill:var(--bg)}
+.l{stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+.ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.l2{fill:none;stroke:var(--ink);stroke-opacity:.45;stroke-width:1.6;stroke-linecap:round}
+.l-t{fill:none;stroke:var(--poli);stroke-width:2.4;stroke-linecap:round}
+.l-g{fill:none;stroke:light-dark(#6B5A43,#7A6A55);stroke-width:3;stroke-linecap:round}
+.l-w{fill:none;stroke:light-dark(#fff,#D2DBE4);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.l-st{stroke:light-dark(#CBAB78,#384252);stroke-width:1.4}
+.hd1{fill:none;stroke:var(--ink);stroke-width:9;stroke-linecap:round}.hd2{fill:none;stroke:light-dark(#fff,#C9D3DD);stroke-width:4.5;stroke-linecap:round}
+.sp svg{display:block;width:100%;height:auto}
+.f-crust{fill:light-dark(#D9A14A,#B98436)}.f-crust2{fill:light-dark(#BF8434,#8E6427)}.f-custard{fill:light-dark(#F2D35A,#D9B840)}
+.l-oil{fill:none;stroke:light-dark(#D9AE3C,#C99D2E);stroke-width:2.4;stroke-linecap:round}
+/* colour notes */
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:36px 24px}
+.notes img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px;background:var(--rule)}
+.notes .sw{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:14px}
+.notes .sw span{display:inline-flex;align-items:center;gap:8px}
+.notes .sw i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.notes .sw em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+.map{border-radius:4px;overflow:hidden}
+.map .olv-d{fill:light-dark(#8C9A68,#4C5A45);opacity:.5}
+.map .rip{fill:none;stroke:var(--bari);stroke-opacity:.28;stroke-width:.8;stroke-linecap:round}
+.map .compass{fill:none;stroke:var(--ink);stroke-width:.9}
+/* cover */
+.hero{position:relative;height:clamp(480px,70vh,680px);overflow:hidden}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:700px){.sun{cx:1150px;cy:196px;r:42px}}
+.cover{position:relative;padding-top:clamp(28px,6vh,64px);color:#fff;text-shadow:0 1px 18px rgba(10,30,70,.25)}
+.cover .kick{font:600 15px/1.3 var(--sans);opacity:.92}
+.cover h1{font-size:clamp(76px,14vw,176px);line-height:.9;margin:.08em 0 .14em -.04em}
+.cover .deck{font:italic 400 clamp(19px,2.4vw,26px)/1.3 var(--serif);max-width:20ch}
+
+/* intro */
+.intro{padding-block:clamp(40px,6vw,72px);border-bottom:1px solid var(--rule)}
+.intro .w{display:grid;gap:36px 64px;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center}
+@media(max-width:880px){.intro .w{grid-template-columns:minmax(0,1fr)}}
+.stand{font:400 clamp(21px,2.4vw,28px)/1.38 var(--serif);max-width:30ch}
+.stand em{color:var(--ostu)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat b{display:block;font:500 clamp(48px,6vw,76px)/1 var(--serif);color:var(--bari)}
+.stat:nth-child(2) b{color:var(--ostu)}.stat:nth-child(3) b{color:var(--poli)}
+.stat span{display:block;margin-top:8px;color:var(--muted);font-size:14.5px;line-height:1.4}
+
+/* section nav */
+.snav{border-bottom:1px solid var(--rule);background:var(--bg)}
+.snav .w{display:flex;gap:28px}
+.snav a{padding:16px 0;font:600 15px var(--sans);text-decoration:none;color:var(--muted);white-space:nowrap}
+.snav a:hover{color:var(--ink)}
+@media(min-width:900px){.snav{position:sticky;top:0;z-index:20}}
+
+section{padding-block:clamp(56px,8vw,104px)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;margin-bottom:clamp(32px,5vw,56px)}
+.head > div{display:grid;gap:12px;max-width:620px}
+.head h2{font-size:clamp(34px,5vw,52px)}
+.head p{color:var(--muted);font-size:18px}
+.head .sp{width:clamp(110px,16vw,190px);flex:none}
+/* route */
+.route{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px 64px;align-items:center}
+@media(max-width:900px){.route{grid-template-columns:minmax(0,1fr)}}
+.map svg{display:block;width:100%;height:auto}
+.map .land{fill:var(--stone)}.map .msea{fill:var(--seamap)}
+.map .coast{fill:none;stroke:light-dark(#C5A26E,#5A6578);stroke-width:1.8}
+.map .rt{fill:none;stroke:var(--ink);stroke-opacity:.55;stroke-width:1.2;stroke-dasharray:3.5 2.5}
+.map .car{fill:none;stroke:var(--ostu);stroke-width:1.1;stroke-dasharray:1.2 2.4;stroke-linecap:round}
+.map text{fill:var(--ink);font-family:var(--serif)}
+.map .sea-l{fill:var(--muted);font-style:italic}
+.map .dot{cursor:pointer;stroke:var(--bg);stroke-width:1.4}
+.map figcaption{margin-top:12px;color:var(--muted);font-size:14px}
+.tag{flex:none;font:600 13px/1 var(--sans);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.tag.pick{background:var(--ostu);color:#fff}
+.tag.booked{box-shadow:inset 0 0 0 1px currentColor}
+.tag.walkin,.tag.optional{padding-inline:0;color:var(--muted);font-weight:500}
+.band{background:var(--band);color:#F3F6FA;--ink:#F3F6FA;--muted:#B5C6DA;--rule:rgba(255,255,255,.16);--bari:#A9C8FF;--ostu:#FF9B78;--poli:#7FD8BF;--bg:var(--band)}
+.band .tag.pick{background:#D9603B}
+.dish{padding:13px 0;border-bottom:1px solid var(--rule)}
+.dish .l1{display:flex;align-items:baseline;gap:8px}
+.dish b{font:600 16.5px/1.35 var(--sans)}
+.dish b em{font-style:normal;color:var(--ostu);margin-right:4px}
+.dish .dots{flex:1;border-bottom:1px dotted color-mix(in oklab,var(--ink) 35%,transparent);transform:translateY(-4px);min-width:16px}
+.dish p{color:var(--muted);font-size:14.5px;margin-top:2px;line-height:1.45}
+/* longer */
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:center;padding-bottom:40px;margin-bottom:8px;border-bottom:1px solid var(--rule)}
+@media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr)}}
+.lead small,.more small{display:block;font:600 14px var(--sans);color:var(--ostu);margin-bottom:6px}
+.lead h3{font-size:clamp(52px,8vw,96px);font-style:italic}
+.lead p{font-size:19px;margin-top:12px;max-width:36ch}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 48px}
+.more li{padding:22px 0;border-bottom:1px solid var(--rule)}
+.more h3{font-size:26px;margin-bottom:6px}
+.more p{opacity:.82}
+
+/* before you go */
+.go{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:48px 56px}
+.go h3{font-size:28px;padding-bottom:12px;border-bottom:1px solid var(--ink);margin-bottom:4px}
+.go li{padding:12px 0;border-bottom:1px solid var(--rule)}
+.go li b{font-weight:600}
+.go li span{color:var(--muted)}
+.stay li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:12px}
+.stay i{width:10px;height:10px;border-radius:50%;background:var(--c);margin-top:8px}
+.stay span{display:block;font-size:14.5px}
+
+footer{padding-block:clamp(48px,7vw,88px)}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
+footer h2{font-size:clamp(44px,7vw,84px);font-style:italic}
+footer p{color:var(--muted);max-width:40ch}
+
+/* overview */
+.ov{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px 64px;align-items:start}
+@media(max-width:900px){.ov{grid-template-columns:minmax(0,1fr)}}
+.week a{display:grid;grid-template-columns:60px 44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--rule);text-decoration:none;min-height:44px}
+.week li:last-child a{border-bottom:1px solid var(--rule)}
+.week .sp{width:60px}
+.week .n{font:500 34px/1 var(--serif);color:var(--c)}
+.week b{display:block;font:500 20px/1.2 var(--serif)}
+.week .d{display:block;color:var(--muted);font-size:14.5px;line-height:1.4}
+.week .ar{color:var(--c)}
+.week a:hover b{color:var(--c)}
+@media(max-width:520px){.week a{grid-template-columns:40px minmax(0,1fr) auto}.week .sp{display:none}}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:22px;align-items:center;font-size:14px;color:var(--muted)}
+.snav a i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:1px}
+
+/* town spreads */
+.city{padding-block:clamp(64px,9vw,120px);border-top:1px solid var(--rule)}
+.city.alt{background:color-mix(in oklab,var(--c) 7%,var(--bg))}
+.ch{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:36px 64px;align-items:center}
+@media(max-width:900px){.ch{grid-template-columns:minmax(0,1fr)}.ch .media{order:-1}}
+.ch .k{display:flex;align-items:center;gap:8px;font:600 15px var(--sans);color:var(--c)}
+.ch .k i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.ch h2{font-size:clamp(60px,9.5vw,132px);line-height:.92;margin:12px 0 16px -.03em;color:var(--c)}
+.ch .dek{font:italic 400 clamp(20px,2.3vw,25px)/1.38 var(--serif);max-width:30ch}
+.kf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 20px;margin:28px 0 0;padding-top:20px;border-top:1px solid var(--ink)}
+.kf dt{display:flex;align-items:flex-start;gap:8px;font:600 14.5px/1.5 var(--sans);color:var(--muted);white-space:nowrap}
+.kf dd{margin:0;font-size:15.5px;line-height:1.5}
+.kf .ic{color:var(--c);margin-top:2px}
+.media{position:relative;margin:0}
+.media .ph{display:grid;gap:8px}
+.media img{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px;background:var(--rule)}
+.media.n1 img,.media.n2 img{height:clamp(280px,34vw,470px)}
+.media.n2 .ph{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.media.n3 .ph{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:1fr 1fr;height:clamp(340px,36vw,490px)}
+.media.n3 img:first-child{grid-row:1/3}
+.media figcaption{margin-top:12px;font:italic 400 15.5px/1.4 var(--serif);color:var(--muted)}
+.media.draw{background:color-mix(in oklab,var(--c) 13%,var(--bg));border-radius:3px;padding:clamp(24px,4vw,48px);display:grid;place-items:center;min-height:clamp(260px,30vw,420px)}
+.media.draw .sp{width:min(100%,400px)}
+.sticker{position:absolute;right:-14px;top:-24px;width:clamp(92px,10vw,132px);aspect-ratio:1;border-radius:50%;background:var(--bg);display:grid;place-items:center;padding:12px;box-shadow:0 8px 28px rgba(14,34,53,.16)}
+@media(max-width:900px){.sticker{right:10px;top:-18px}}
+.cb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;margin-top:clamp(48px,6vw,80px)}
+@media(max-width:820px){.cb{grid-template-columns:minmax(0,1fr)}}
+.cb h3{display:flex;justify-content:space-between;align-items:baseline;font-size:30px;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.cb h3 small{font:500 14px var(--sans);color:var(--muted)}
+.do li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.do .ic{color:var(--c);margin-top:3px}
+.do b{display:block;font-weight:600}
+.do span{opacity:.82}
+.tipq{position:relative;margin-top:clamp(40px,5vw,60px);padding-left:clamp(36px,4vw,52px);max-width:44ch;font:italic 400 clamp(21px,2.6vw,28px)/1.38 var(--serif)}
+.tipq::before{content:"\201C";position:absolute;left:0;top:-.12em;font-size:2.6em;line-height:1;color:var(--c)}
+
 </style>
 </head>
+</head>
 <body>
-<div id="root"></div>
-<script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js"></script>
-<script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
-<script type="text/babel">
-const { useState, useRef, useCallback } = React;
 
-const FONTS = `@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');`;
-
-const C = {
-  bari:"#0D4F6E", ostuni:"#C4724A", polignano:"#0A8A9E", home:"#5A7A6E",
-  sand:"#E8D5B0", linen:"#F7F2EA", shore:"#EDF5F8", ink:"#1C2B30",
-  muted:"#6B8590", border:"#D8E8EC", white:"#FDFAF6",
-  walkin:"#1A8A5A", book:"#C0472B", done:"#1A8A5A",
-};
-
-const BASES = [
-  { name:"Bari", nights:"Sat 29 – Sun 30 Aug", color:C.bari, dot:{x:52,y:28}, booked:false },
-  { name:"Ostuni", nights:"Mon 31 Aug – Wed 2 Sep", color:C.ostuni, dot:{x:44,y:62}, booked:true, hotel:"Maja Ostuni" },
-  { name:"Polignano", nights:"Thu 3 Sep", color:C.polignano, dot:{x:54,y:44}, booked:false },
-];
-
-// status: 'walkin' | 'booked' | 'optional'
-const DAYS = [
-  {
-    id:0, date:"29 Aug", day:"Saturday", label:"Land Late", emoji:"🛬", weather:{icon:"☀️",temp:"32°",desc:"Clear & hot"},
-    base:"Bari", baseColor:C.bari, baseLight:"#E8F3F8",
-    title:"Land Late & Crash", place:"Bari",
-    train:"Taxi from arrivals (24h rank, no booking) → hotel · ~20 min · the airport train stops at 23:33, so it's a cab tonight",
-    mood:"A brutal late landing. Straight to bed — the trip really starts tomorrow.",
-    sections:[
-      { icon:"🛬", head:"Midnight arrival", body:"Land around midnight. The airport train's finished for the night (last one's 23:33), so head straight out of arrivals to the 24h taxi rank — no need to book, ~20 min to the hotel, roughly €25–30 on the night rate (have cash). Or a pre-booked transfer if you'd rather not think." },
-      { icon:"🛏️", head:"Straight to sleep", body:"Don't try to salvage the night. Check in, collapse, let tomorrow be the real first day. Bari isn't going anywhere." },
-    ],
-    food:[{ name:"Nothing tonight — sleep", status:"walkin", note:"Your first panzerotti moves to tomorrow evening" }],
-    tip:"🚕 Taxi rank is just outside arrivals, left as you exit. Agree the fare's on the meter/fixed night rate before you set off. Cash is king in Bari cabs.",
-    links:[{ label:"Ferrotramviaria timetable", url:"https://www.ferrotramviaria.it" }],
-  },
-  {
-    id:1, date:"30 Aug", day:"Sunday", label:"Day 1", emoji:"🏛️", weather:{icon:"☀️",temp:"30°",desc:"Sunny"},
-    base:"Bari", baseColor:C.bari, baseLight:"#E8F3F8",
-    title:"A Full Day in Bari", place:"Bari Vecchia · Lungomare",
-    train:null, mood:"Walk slowly. Look up constantly.",
-    sections:[
-      { icon:"😴", head:"Sleep in — you earned it", body:"After a midnight landing, don't set an alarm. Start slow, big breakfast, ease into the day. Bari rewards a late, unhurried morning." },
-      { icon:"☀️", head:"Late morning — Bari Vecchia", body:"The Basilica di San Nicola — a great Romanesque church holding the actual bones of St Nicholas (of me, no less — your namesake's crypt, day one). The Castello Svevo. The 12th-century cathedral. All a short walk apart." },
-      { icon:"👵", head:"The orecchiette women", body:"Local women hand-roll orecchiette in their doorways in the narrow streets. Watch them work. Buy a bag to take home." },
-      { icon:"🐟", head:"Late morning — the fish market", body:"Near the old port. Some stalls serve crudo di mare right there — raw sea urchin, clams, mussels with lemon. A graze before lunch." },
-      { icon:"🍽️", head:"Lunch — Caffè del Borgo", body:"Booked ✓ On Piazza dell'Odegitria, right in front of the cathedral — one of the loveliest café settings in Bari Vecchia. Coffee, wine, pastries, proper food." },
-      { icon:"🌅", head:"Afternoon — Lungomare", body:"Bari's seafront promenade in the late afternoon light. Gelato. People-watching. Sea on one side, grand palazzi on the other." },
-      { icon:"🦑", head:"Evening — the first taste (finally)", body:"The panzerotti the delay stole from you: fried dough stuffed with mozzarella and tomato, hot from a fryer in the old town. Then wander Bari Vecchia lit up at night — narrow alleys, streetlamps, locals out for the passeggiata — down to the Lungomare seafront." },
-      { icon:"🍷", head:"Dinner", body:"Dinner at LA BEUAT — the cosy old-town spot you landed on. Orecchiette con braciole and a glass of Primitivo. (The Murattiano quarter's the backup for something quieter.)" },
-    ],
-    food:[
-      { name:"Sgagliozze & popizze — Largo Albicocca", status:"walkin", note:"EVENING — the Bari Vecchia fried-polenta tradition (Maria's square). Turn up at dusk, follow the crowd, cash, a couple of euros 🍟" },
-      { name:"Panzerotti", status:"walkin", note:"Evening — hot from a fryer, wander Bari Vecchia lit up" },
-      { name:"Caffè del Borgo", status:"booked", note:"Lunch · BOOKED ✓ · Piazza dell'Odegitria, in front of the cathedral" },
-      { name:"Fish-market crudo", status:"walkin", note:"Late-morning graze — raw & standing near the old port" },
-      { name:"LA BEUAT", status:"chosen", note:"Dinner — what we chose. Cosy old-town spot, orecchiette con braciole" },
-      { name:"Focaccia? Not today", status:"optional", note:"Santa Rita's closed Sundays — grab focaccia from Magda tomorrow at the station instead" },
-    ],
-    tip:"🎯 Pack tonight. You're heading south tomorrow with Monopoli as a lunch stop en route.",
-    optional:{
-      title:"Trani — half-day north",
-      body:"Train ~45 min up the coast. A luminous white Romanesque cathedral rising straight out of the sea, plus a Swabian castle. One of the loveliest cathedral settings in Italy — and barely on the tourist trail.",
-      access:"Trenitalia Bari → Trani · ~45 min · ⚠️ check times",
-      food:"Seafood lunch by the old harbour",
-    },
-    links:[],
-  },
-  {
-    id:2, date:"31 Aug", day:"Monday", label:"Day 2", emoji:"⚓", weather:{icon:"☀️",temp:"30°",desc:"Clear"},
-    base:"Ostuni", baseColor:C.ostuni, baseLight:"#FCF0EA",
-    title:"Monopoli & Ostuni", place:"Monopoli · Ostuni",
-    train:"Trenitalia · Bari → Monopoli → Ostuni",
-    mood:"Harbour town, then home to the White City.",
-    sections:[
-      { icon:"⚓", head:"Monopoli", body:"Working harbour, old town, Castello di Carlo V, a swim off the rocks. Lunch by the port." },
-      { icon:"🤍", head:"Into Ostuni", body:"Up the hill to Maja and the white maze. Cathedral terrace at golden hour, aperitivo in Piazza della Libertà." },
-      { icon:"🌇", head:"Dinner — Spessite ✓", body:"The tiny home-cooking spot with sunset views. Done and loved." },
-    ],
-    food:[
-      { name:"Spessite, Ostuni", status:"chosen", note:"Dinner ✓ — did it. Tiny, home-cooked, sunset views." },
-      { name:"Monopoli lunch — see Eating tab", status:"walkin", note:"La Locanda dei Mercanti / Coppino / Al Vicoletto" },
-    ],
-    tip:"✓ Piazzetta Cattedrale booking was cancelled (couldn't make it) — Spessite instead.",
-    links:[],
-  },
-  {
-    id:3, date:"1 Sep", day:"Tuesday", label:"Day 3", emoji:"✨", weather:{icon:"☀️",temp:"31°",desc:"Sunny"},
-    base:"Ostuni", baseColor:C.ostuni, baseLight:"#FCF0EA",
-    title:"Lecce — Baroque Capital", place:"Lecce · back to Ostuni",
-    train:"Trenitalia · Ostuni → Lecce ~45 min",
-    mood:"Golden stone and golden hours.",
-    sections:[
-      { icon:"☕", head:"Caffè leccese", body:"Espresso over ice with almond milk + a warm pasticciotto at Caffè Alvino on Piazza Sant'Oronzo." },
-      { icon:"🏛️", head:"The baroque", body:"Santa Croce's carved façade, Piazza del Duomo, the Roman amphitheatre. Golden hour in the piazza." },
-      { icon:"🍕", head:"Dinner back in Ostuni", body:"Aimed for Nonna Ia, missed the kitchen (they stop ~10) — pizza at Datterino Giallo instead. No regrets." },
-    ],
-    food:[
-      { name:"Datterino Giallo, Ostuni", status:"chosen", note:"Dinner ✓ — wood-fired pizza (the Nonna Ia backup)." },
-      { name:"Caffè Alvino, Lecce", status:"walkin", note:"Caffè leccese + pasticciotto, Piazza Sant'Oronzo" },
-      { name:"Lecce dinner — see Eating tab", status:"optional", note:"Le Zie, Tipico, Alle Due Corti, Dedo" },
-    ],
-    tip:"💡 Lesson: Italian kitchens stop ~10pm even if the room's open. Sit by 8:30, or WhatsApp \"siete ancora aperti?\" first.",
-    links:[],
-  },
-  {
-    id:4, date:"2 Sep", day:"Wednesday", label:"Day 4", emoji:"🚗", weather:{icon:"🥵",temp:"31°",desc:"Scorching"},
-    base:"Ostuni", baseColor:C.ostuni, baseLight:"#FCF0EA",
-    title:"Car Day — what actually happened", place:"Ostuni · Alberobello · San Vito · Francavilla Fontana",
-    train:"Rental car (manual) from Ostuni",
-    mood:"Too hot to plan. We just drove.",
-    sections:[
-      { icon:"🧀", head:"Morning — burrata first", body:"Caseificio Lacarbonara Donato before picking up the car. Watched them pull it, ate it an hour old, still warm. Best thing all trip. No notes." },
-      { icon:"🔮", head:"Alberobello — did it, hated it", body:"'Disneyland Puglia' — trinket shops and coach crowds. Glad we saw it, never again. Aia Piccola was the only bit with a pulse." },
-      { icon:"🏖️", head:"Beach — Spiaggia San Vito", body:"Bailed on the heat and hit the little cove by Polignano. The right call — swim, shade, cool off." },
-      { icon:"🏰", head:"Francavilla Fontana", body:"Stumbled into it on the drive back — the unscripted stop the plan never had. Imperiali castle, Baroque lanes." },
-      { icon:"🍽️", head:"Back late — Isola Poste", body:"Got in ~9pm, did not risk a kitchen closing, went to Isola Poste. Fine, not a favourite." },
-    ],
-    food:[
-      { name:"Burrata — Caseificio Lacarbonara Donato", status:"chosen", note:"Morning done — SO good. Fresh, warm, watch-them-pull-it. Trip highlight." },
-      { name:"Isola Poste, Ostuni", status:"chosen", note:"Dinner done — the 9pm safe pick. Did not love it, honestly." },
-    ],
-    tip:"🥵 The 'too hot to plan' day — skipped Locorotondo, Cisternino & Martina Franca (the plan), chased shade instead. Zero regrets.",
-    links:[],
-  },
-  {
-    id:5, date:"3 Sep", day:"Thursday", label:"Day 5", emoji:"🌊", weather:{icon:"🌬️",temp:"35°",desc:"Hot & breezy"},
-    base:"Polignano a Mare", baseColor:C.polignano, baseLight:"#E5F5F8",
-    title:"The Clifftop Finale — what happened", place:"Ostuni → Polignano a Mare",
-    train:"Ostuni → Polignano · ~1hr via Bari",
-    mood:"Two beaches, cavatelli, gelato. The right way to end.",
-    sections:[
-      { icon:"🍝", head:"Nonna Ia, redeemed", body:"The one that got away — finally got it for lunch in Ostuni before heading off. Grandma's front room, worth the wait." },
-      { icon:"🏨", head:"The stay — Palazzo Cerese", body:"Where we stayed, and it was AMAZING — beaches right on the doorstep." },
-      { icon:"🌊", head:"Two beaches nearby", body:"Hit two coves near the hotel (never caught their names). Lama Monachile was too choppy, so we swapped to a calmer lido. Sea-urchin toll paid — worth it." },
-      { icon:"🍽️", head:"Last dinner — Trattoria Comes", body:"Mum (probably) in the kitchen, Giuseppe in the room. Cavatelli e cozze — briny, honest, perfect. The best kind of last-night table." },
-      { icon:"🍦", head:"Gelato — Gran Caffè Comes", body:"Rounded it off with gelato next door. A sweet full stop on the trip." },
-    ],
-    food:[
-      { name:"Osteria Da Nonna Ia, Ostuni", status:"chosen", note:"Lunch (done) — redeemed at last. Cheap, traditional, grandma's cooking." },
-      { name:"Trattoria Comes, Polignano", status:"chosen", note:"Last dinner (done) — family-run, cavatelli e cozze. Book ahead, tiny." },
-      { name:"Gran Caffè Comes, Polignano", status:"chosen", note:"Gelato (done) — the sweet closing beat." },
-    ],
-    tip:"🌊 A gorgeous stay at Palazzo Cerese, two beaches, Comes for the last supper. No notes.",
-    links:[],
-  },
-  {
-    id:6, date:"4 Sep", day:"Friday", label:"Departure", emoji:"✈️", weather:{icon:"☀️",temp:"~32°",desc:"Clear"},
-    base:"Home", baseColor:C.home, baseLight:"#EDF3F1",
-    title:"Arrivederci, Puglia", place:"Polignano → Bari → London",
-    train:null, mood:"The best exit of any itinerary.",
-    sections:[
-      { icon:"🚂", head:"Easy exit", body:"Polignano to Bari is just 35 minutes — the best-positioned final stop. Ferrotramviaria to the airport. Budget 75 min total from Polignano station to the gate." },
-      { icon:"☕", head:"One last espresso", body:"Standing at the bar. Italian-style. 90 seconds, perfect." },
-      { icon:"✈️", head:"Home", body:"Gatwick. Grey skies. Already thinking about when to go back." },
-    ],
-    food:[{ name:"Final espresso, standing", status:"walkin", note:"At the bar, Italian-style" }],
-    tip:"✅ Only 35 min to Bari airport — you're the most relaxed person on your flight this morning.",
-    links:[],
-  },
-];
-
-const BOOKED = [
-  { name:"Osteria Piazzetta Cattedrale", town:"Ostuni", when:"Dinner · Mon 31 Aug · 7:30pm", color:C.ostuni },
-];
-
-const OPTIONAL = [
-  { name:"Chichibio / Casa Mia", town:"Polignano", when:"Last-night dinner · Thu 3 Sep", how:"Walk in, or same-day DM if you want to be sure", color:C.polignano },
-  { name:"La Vecchia Terrazza", town:"Ostuni", when:"Dinner · Tue 1 Sep", how:"Walk in, or same-day DM · terrace", color:C.ostuni },
-  { name:"Alle Due Corti", town:"Lecce", when:"Lunch · Wed 2 Sep", how:"Walk in, or same-morning DM", color:C.ostuni },
-  { name:"Osteria Perricci", town:"Monopoli", when:"Lunch · Mon 31 Aug", how:"Walk in, or day-before DM", color:C.bari },
-];
-
-const WALKINS = [
-  { name:"Bari fish-market crudo", when:"Sun 30 Aug lunch" },
-  { name:"Al Pescatore / La Uascezze, Bari", when:"Sat 29 Aug dinner" },
-  { name:"Cisternino fornello pronto", when:"Tue 1 Sep lunch — unbookable 🥩" },
-  { name:"Chichibio / Casa Mia, Polignano", when:"Thu 3 Sep dinner" },
-  { name:"Final espresso", when:"Fri 4 Sep, at the bar" },
-];
-
-const TODO = [
-  { label:"Bari hotel — near Bari Vecchia", done:true, note:"Booked ✓" },
-  { label:"Polignano hotel — last night", done:true, note:"Booked ✓" },
-  { label:"Piazzetta Cattedrale dinner", done:true, note:"Booked ✓ · 7:30pm Mon 31 Aug" },
-  { label:"Download apps: Trenitalia, FSE, WhatsApp, offline Maps", note:"fseonline.it for the valley trains" },
-  { label:"Flight check-in + baggage allowance", note:"Opens ~24–48h before" },
-  { label:"EU adapter + high-SPF sunscreen", note:"Italy = two round pins" },
-  { label:"Bank / card fees / get euros", note:"Cash for Egnazia museum, fornello, beach clubs" },
-  { label:"Save itinerary offline + travel insurance", note:"" },
-];
-
-const PACKING = [
-  { cat:"Dresses-led capsule", emoji:"👗", items:["5–6 dresses (3 easy daytime, 2 dressier, 1 nice for Piazzetta Cattedrale)","1 midi skirt + 3–4 tops to remix","Light linen shirt / kimono (sun, breeze, covered shoulders for churches)","1 evening layer — knit or wrap (sea breeze, train AC)","Undies ×7, bralettes, sleepwear"] },
-  { cat:"Shoes", emoji:"👡", items:["Broken-in walking sandals (Ostuni's hills & cobbles)","1 dressier block heel / nice flat (no stilettos — cobbles!)","Slides for pool & beach"] },
-  { cat:"Sea & beach", emoji:"🌊", items:["1–2 swimsuits + cover-up","Water shoes (Lama Monachile & the coves are rocky)","Beach tote + quick-dry towel"] },
-  { cat:"Sun & health", emoji:"☀️", items:["Sunhat, sunglasses, aftersun","Blister plasters (cobbles!)","Any meds + evening insect repellent"] },
-  { cat:"Tech", emoji:"🔌", items:["EU adapter (two round pins)","Portable charger","Reusable water bottle for the fountains"] },
-  { cat:"Docs & money", emoji:"📄", items:["Passport (3+ months validity)","Hotel confirmations + boarding passes","Cards + cash (several spots are cash-only)"] },
-  { cat:"Bag strategy", emoji:"🎒", items:["Soft/backpack bag beats a wheelie (cobbles, station steps, left-luggage days)","Crossbody / packable day bag for daytrips"] },
-];
-
-const SKINCARE = {
-  note:"Verified clean in your skincare chat — folded in here so it's one bag list.",
-  items:[
-   "LRP Toleriane cleanser",
-   "Avène Thermal Water (mini)",
-   "LRP Micellar (to remove tinted SPF properly)",
-   "The Ordinary HA 2% + B5",
-   "COSRX HA Cream (AM + PM)",
-   "Cicaplast B5 (flare / reset insurance)",
-   "Vit C — HERcosmetics (AM, calm days only)",
-   "Lip SPF",
-   "Antihistamines (the food's the flare risk, not the sky)",
-   "Gua sha (optional — heat de-puff)",
-  ],
-  decision:"Pick ONE face SPF — Bioderma Photoderm Cover Touch or Naked Sundays CabanaGlow. Both tinted mineral, both verified clean. Don't pack both.",
-};
-
-const FOOD_BY_PLACE = [
-  { town:"Bari", color:C.bari, items:[
-    { name:"LA BEUAT", status:"chosen", note:"Dinner (Sun) ✓ — did it. Cosy old-town; orecchiette con braciole." },
-    { name:"Caffè del Borgo", status:"chosen", note:"Lunch (Sun) ✓ — cathedral-front café, Piazza dell'Odegitria." },
-    { name:"Bahari", status:"optional", note:"Deep cut — modern-creative Pugliese, Murat quarter, 5.0. Assassina. Closed Mon." },
-    { name:"Wine Bar Tranquillo", status:"optional", note:"Tiny owner-run wine bar, Strada del Carmine." },
-    { name:"Dal Barese", status:"optional", note:"Piazza Mercantile, family-run — carciofi sott'olio, orecchiette al ragù." },
-    { name:"Old Tbilisi", status:"optional", note:"Wildcard — proper Georgian (khinkali, khachapuri)." },
-    { name:"Cantina dello Zio / Antò", status:"walkin", note:"Famous pair — cracking assassina but 15k-review tourist machines." },
-    { name:"Al Pescatore", status:"walkin", note:"Best fish in Bari, faces the castle. Crudo, spaghetti al polpo." },
-    { name:"Focaccia — Magda", status:"walkin", note:"By the station — grab a kilo heading south." },
-    { name:"Bakery Santa Rita", status:"walkin", note:"Legendary focaccia. ⚠️ Closed Sundays." },
-    { name:"Sgagliozze & popizze — Largo Albicocca", status:"walkin", note:"Evening street food — fried polenta (Maria's square)." },
-    { name:"Panzerotti / fish-market crudo", status:"walkin", note:"Fried dough & raw seafood — grazing in Bari Vecchia." },
-  ]},
-  { town:"Monopoli", color:C.bari, items:[
-    { name:"La Locanda dei Mercanti", status:"walkin", note:"Buzzy local seafood favourite. Lunch 12:30–2:30 — arrive ~12:20, it queues." },
-    { name:"Coppino", status:"walkin", note:"Best orecchiette in town, casual, all-day, easy walk-in." },
-    { name:"Al Vicoletto — Cucina di Casa", status:"walkin", note:"Home cooking, seafood pasta-for-two, Tris di Burrata. Reserve for outside." },
-    { name:"Pugliami", status:"walkin", note:"Killer raw seafood platter, orecchiette con cime di rapa." },
-    { name:"Osteria Perricci", status:"optional", note:"Family-run harbour seafood." },
-  ]},
-  { town:"Fasano", color:C.ostuni, items:[
-    { name:"Silvè — “Maria the dirty lady”", status:"optional", note:"Mother-and-son, 8 tables, no menu — Maria cooks what she likes. A detour, but a cult one." },
-  ]},
-  { town:"Ostuni", color:C.ostuni, items:[
-    { name:"Spessite", status:"chosen", note:"Dinner ✓ — did it. Tiny, home-cooked, sunset views. (Closed Weds.)" },
-    { name:"Datterino Giallo", status:"chosen", note:"Pizza ✓ — did it. Wood-fired, the late-night Nonna Ia backup." },
-    { name:"Isola Poste", status:"chosen", note:"Dinner done — the 9pm safe pick. Did not love it." },
-    { name:"Osteria Da Nonna Ia", status:"chosen", note:"Lunch (done) — redeemed on the last day. Cheap & traditional, grandma cooking." },
-    { name:"Trattoria Sapere e Sapori", status:"optional", note:"Cobbled side street, cosy, live guitar, generous & reasonable. Great orecchiette. Closed Wed." },
-    { name:"Osteria Nascosta", status:"optional", note:"The 'hidden osteria', Via Campanaro, Chef Roberto, standout risotto." },
-    { name:"Osteria Ricanatti", status:"optional", note:"4.7, tiny, chef-owner, great-value creative Salento. Closed Sun." },
-    { name:"Osteria CasaCiaccia", status:"optional", note:"Nonna-Ciaccia home cooking, romantic terrace, house limoncello." },
-    { name:"Casa San Giacomo", status:"walkin", note:"Cellar rooms of an old house, small menu done well, fast kitchen." },
-    { name:"Il Posto Affianco", status:"walkin", note:"Rooftop terrace views, sausage & red-wine fettuccine, pizza. Popular." },
-    { name:"Borgo Antico Bistrot", status:"optional", note:"Terrace over the White City, cheese platters. No bookings, go before 7pm." },
-    { name:"Suavis Brace e Cucina", status:"optional", note:"4.9 grill house — steak & seafood. ⚠️ Closed Tue." },
-    { name:"Acquasanta dispensa e vino", status:"optional", note:"Cave wine bar, 6-glass pairing. ⚠️ Closed Tue." },
-    { name:"Doppio Gusto", status:"walkin", note:"Tiny — legendary octopus-stracciatella sandwich." },
-    { name:"Burrata: Caseificio Lacarbonara Donato", status:"chosen", note:"Did it — SO good. Fresh, warm, watch-them-pull-it. Trip highlight." },
-    { name:"Osteria del Tempo Perso", status:"walkin", note:"Cave-oven, iconic but pricey & rushed two-sittings." },
-    { name:"Piazzetta Cattedrale", status:"optional", note:"Michelin Bib Gourmand — booking was cancelled, rebook if you fancy it." },
-  ]},
-  { town:"Valle d'Itria (car day)", color:C.ostuni, items:[
-    { name:"Zio Pietro fornello, Cisternino", status:"walkin", note:"Butcher-grill — order at the counter, grilled on coals. Lamb/sausage; bombette pork 🥩" },
-    { name:"Trattoria Bère Vecchie, Cisternino", status:"walkin", note:"Open daily · antipasto della casa, incredible lamb chops." },
-  ]},
-  { town:"Lecce", color:C.ostuni, items:[
-    { name:"Le Zie — Trattoria Casereccia", status:"optional", note:"Nonna's-front-room home cooking, most authentic in Lecce, cheap. Dinner 8–10:30, book." },
-    { name:"Tipico", status:"optional", note:"5.0, cave room, authentic Salento + assassina. Small, book." },
-    { name:"Alle Due Corti", status:"optional", note:"Heritage — ciceri e tria & orecchiette, record player.." },
-    { name:"Dedo Osteria", status:"optional", note:"Creative seafood, off the tourist drag, great value. Closed Wed." },
-    { name:"Santavoglia", status:"optional", note:"Creative chef Antonio, tasting menu, hidden. Book." },
-    { name:"Osteria 203", status:"walkin", note:"⚠️ Temporarily closed." },
-    { name:"Caffè Alvino", status:"walkin", note:"Caffè leccese, pasticciotto, rustico. Piazza Sant'Oronzo, open late." },
-  ]},
-  { town:"Polignano a Mare", color:C.polignano, items:[
-    { name:"Trattoria Comes", status:"chosen", note:"Last dinner (done) — family-run, cavatelli e cozze. Tiny, book ahead." },
-    { name:"Gran Caffè Comes", status:"chosen", note:"Gelato (done) — the sweet closing beat." },
-    { name:"Private boat trip — Dorino / MAMMAMIA", status:"optional", note:"The literal boat out — private cave-and-swim charter, prosecco at sunset. 4.9. WhatsApp ahead." },
-    { name:"Osteria di Chichibio", status:"walkin", note:"By Lama Monachile — refined, wild-caught fish. Best in town." },
-    { name:"La Locanda Porta Picc", status:"walkin", note:"Bow-tie waiters, not-touristy, land & sea." },
-    { name:"Casa Mia Trattoria", status:"walkin", note:"Relaxed old-town, seafood pasta (skip the sausage)." },
-  ]},
-];
-
-const NEXT_TIME = [
-  { cat:"The big one", emoji:"🪨", color:C.ostuni, items:[
-    { name:"Matera", note:"The cave city in Basilicata, carved into a ravine — unlike anywhere in Europe. Cut early for being too far without a car. Deserves its own trip (2–3 nights)." },
-  ]},
-  { cat:"Puglia, unfinished", emoji:"🫒", color:C.polignano, items:[
-    { name:"Cisternino fornello pronto", note:"The butcher-grill lunch — pick your meat, they grill it on coals. The one food moment that got away (twice)." },
-    { name:"Egnazia", note:"Messapian-Greek-Roman ruins running along the shoreline, plus the original Via Traiana stones. History-you would have loved it." },
-    { name:"Otranto", note:"Salento's turquoise: the cathedral's 12th-c Tree of Life floor mosaic, the chapel of 800 martyrs' skulls, soft sand by the old town." },
-    { name:"A masseria long lunch", note:"Il Frantoio near Ostuni — the multi-course estate lunch in the olive groves. The quintessential Puglia thing you skipped (needed a car early on)." },
-    { name:"Locorotondo & Martina Franca", note:"The calmer, prettier trulli towns you traded for Alberobello-the-theme-park. Do these instead." },
-    { name:"Torre Guaceto", note:"The pristine WWF reserve beach — swapped for lidos in the heat. Go on a cooler day, bring water." },
-  ]},
-  { cat:"Tables we never reached", emoji:"🍽️", color:C.bari, items:[
-    { name:"Bahari, Bari", note:"The 5.0 modern-creative Pugliese gem in the Murat quarter. Assassina people cross town for." },
-    { name:"Silvè, Fasano", note:"“Maria the dirty lady” — no menu, Maria cooks whatever she feels like. A cult table." },
-    { name:"The Lecce shortlist", note:"Tipico, Santavoglia, Dedo — the gems you scoped but didn't get to." },
-  ]},
-  { cat:"A whole other trip", emoji:"🗡️", color:C.home, items:[
-    { name:"The Caravaggio fugitive trail", note:"Naples → Malta → Sicily — chase his last four years on the run, painting as a wanted man. Your idea, still waiting." },
-  ]},
-];
-
-const css = `
-${FONTS}
-* { box-sizing:border-box; margin:0; padding:0; }
-body { background:${C.linen}; }
-.pf{font-family:'Playfair Display',serif;} .cg{font-family:'Cormorant Garamond',serif;} .dm{font-family:'DM Sans',sans-serif;}
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
-@keyframes shimmer{0%,100%{opacity:.6}50%{opacity:1}}
-.enter{animation:fadeUp .35s ease forwards;}
-.card{transition:transform .2s,box-shadow .2s;}
-.card:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(13,79,110,.10);}
-.pill{transition:all .2s;cursor:pointer;} .pill:hover{opacity:.8;}
-.lnk{transition:all .2s;} .lnk:hover{transform:translateY(-1px);}
-.nb{transition:all .2s;} .nb:hover:not(:disabled){filter:brightness(.9);transform:translateY(-1px);} .nb:disabled{opacity:.3;cursor:not-allowed;}
-::-webkit-scrollbar{width:3px;height:3px;} ::-webkit-scrollbar-thumb{background:${C.border};border-radius:3px;}
-`;
-
-const Wave = ({ fill }) => (
-  <div style={{ lineHeight:0 }}>
-    <svg viewBox="0 0 1440 40" preserveAspectRatio="none" style={{ display:"block", width:"100%", height:40 }}>
-      <path d="M0,20 C360,40 1080,0 1440,20 L1440,40 L0,40 Z" fill={fill} />
-    </svg>
+<header class="hero">
+  <svg class="scene" viewBox="0 0 1200 640" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop class="sk1" offset="0"/><stop class="sk2" offset="1"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop class="se1" offset="0"/><stop class="se2" offset="1"/></linearGradient>
+    </defs>
+    <rect width="1200" height="640" fill="url(#sky)"/>
+    <circle class="sun" cx="1040" cy="118" r="50"/>
+    <path class="bird" d="M610 112q8-8 16 0q8-8 16 0M662 88q6-6 12 0q6-6 12 0"/>
+    <path class="far" d="M0 432C120 418 240 422 360 426C440 429 500 424 600 430L600 436L0 436Z"/>
+    <rect y="432" width="1200" height="208" fill="url(#sea)"/>
+    <path class="wv" d="M250 470q20-7 40 0M380 520q24-8 48 0M520 486q22-7 44 0M330 600q26-8 52 0M520 580q24-8 48 0"/>
+    <g id="boats"></g>
+    <path class="shal" d="M560 640C600 618 650 606 720 604C780 602 840 612 880 640Z"/>
+    <path class="cliff" d="M598 640L610 522L638 472L666 448L700 426L790 420L790 640Z"/>
+    <rect class="ravine" x="788" y="420" width="126" height="220"/>
+    <path class="beach" d="M794 640L798 604C820 596 880 596 908 604L912 640Z"/>
+    <path class="bridge" d="M780 414H914V640H902V478A23 23 0 0 0 856 478V640H840V478A23 23 0 0 0 794 478V640H780Z"/>
+    <rect class="bridge" x="776" y="408" width="142" height="7"/>
+    <path class="cliff" d="M912 640L912 412L1200 404L1200 640Z"/>
+    <path class="strata" d="M640 500C700 494 760 496 790 494M624 560C700 552 760 556 790 554M914 470C1000 466 1100 468 1200 462M914 540C1010 534 1110 538 1200 532M914 600C1010 596 1110 598 1200 594"/>
+    <path class="cave" d="M640 640C642 612 660 600 676 600C694 600 708 614 710 640Z"/>
+    <path class="cave" d="M990 640C992 606 1014 594 1034 594C1056 594 1072 610 1074 640Z"/>
+    <g id="town"></g>
+    <path class="rock" d="M0 552C60 544 120 556 180 570C240 584 290 604 330 640L0 640Z"/>
+    <g id="olive"></g>
+  </svg>
+  <div class="w cover">
+    <p class="kick">Southern Italy, the Adriatic coast</p>
+    <h1>Puglia</h1>
+    <p class="deck">Six nights down the heel of Italy, mostly by train.</p>
   </div>
-);
+</header>
 
-function FoodBadge({ status }) {
-  const map = {
-    walkin: { bg:"#E6F5EC", fg:C.walkin, label:"🟢 Walk-in" },
-    booked: { bg:"#E6F5EC", fg:C.done, label:"✓ Booked" },
-    optional:{ bg:"#FBF3E5", fg:"#B07B2E", label:"◐ Optional" },
-    chosen:{ bg:"#FBF1D6", fg:"#B8860B", label:"⭐ Our pick" },
-  };
-  const s = map[status] || map.walkin;
-  return (
-    <span className="dm" style={{ display:"inline-flex", alignItems:"center", gap:4, background:s.bg, color:s.fg, border:`1px solid ${s.fg}40`, borderRadius:100, padding:"2px 9px", fontSize:10, fontWeight:500, letterSpacing:".05em", textTransform:"uppercase", whiteSpace:"nowrap", flexShrink:0 }}>{s.label}</span>
-  );
-}
-
-function RouteMap({ highlight }) {
-  return (
-    <svg viewBox="0 0 100 100" style={{ width:"100%", maxWidth:260, display:"block", margin:"0 auto" }}>
-      <path d="M30,10 Q55,8 70,20 Q82,32 78,50 Q74,65 60,75 Q50,82 45,90 Q40,95 38,92 Q36,88 40,82 Q44,76 42,70 Q38,62 30,58 Q20,52 18,42 Q16,30 22,20 Z" fill="#E0EEF4" stroke="#B8D4DE" strokeWidth=".5" />
-      <text x="74" y="46" fontSize="3.5" fill="#8BAEBB" fontFamily="Georgia,serif" fontStyle="italic">Adriatic</text>
-      <polyline points={`${BASES[0].dot.x},${BASES[0].dot.y} ${BASES[2].dot.x},${BASES[2].dot.y} ${BASES[1].dot.x},${BASES[1].dot.y} ${BASES[2].dot.x},${BASES[2].dot.y}`} fill="none" stroke={C.sand} strokeWidth=".9" strokeDasharray="2,1.5" opacity=".9" />
-      {BASES.map((b,i) => {
-        const active = highlight === b.name;
-        return (
-          <g key={i}>
-            {active && <circle cx={b.dot.x} cy={b.dot.y} r="7" fill={b.color} opacity=".18" />}
-            <circle cx={b.dot.x} cy={b.dot.y} r={active?4.5:3.2} fill={active?b.color:C.white} stroke={b.color} strokeWidth="1.5" style={{ transition:"all .3s" }} />
-            <text x={b.dot.x+(i===1?-13:5)} y={b.dot.y+(i===0?-4:i===2?4:1)} fontSize="4.2" fill={active?b.color:C.muted} fontFamily="'Playfair Display',serif" fontWeight={active?"700":"400"} style={{ transition:"all .3s" }}>{b.name}</text>
-          </g>
-        );
-      })}
-      <text x={BASES[0].dot.x-2} y={BASES[0].dot.y-7} fontSize="5">✈️</text>
-    </svg>
-  );
-}
-
-function PugliaApp() {
-  const [activeDay, setActiveDay] = useState(0);
-  const [tab, setTab] = useState("itinerary");
-  const [animKey, setAnimKey] = useState(0);
-  const [todoDone, setTodoDone] = useState(()=>Object.fromEntries(TODO.map((t,i)=>[i, t.done||false])));
-  const touchX = useRef(null);
-  const day = DAYS[activeDay];
-
-  const goTo = useCallback((i) => { if(i<0||i>=DAYS.length) return; setActiveDay(i); setAnimKey(k=>k+1); }, []);
-  const onTouchStart = e => { touchX.current = e.touches[0].clientX; };
-  const onTouchEnd = e => { if(touchX.current===null) return; const dx=e.changedTouches[0].clientX-touchX.current; if(Math.abs(dx)>50) goTo(activeDay+(dx<0?1:-1)); touchX.current=null; };
-
-  return (
-    <div style={{ minHeight:"100vh", background:C.linen, fontFamily:"'DM Sans',sans-serif" }}>
-      <style>{css}</style>
-
-      {/* HERO */}
-      <div style={{ background:`linear-gradient(175deg, ${C.bari} 0%, #0A3D55 45%, #0A6E7A 100%)`, padding:"56px 24px 0", position:"relative", overflow:"hidden" }}>
-        {[{t:"-30px",l:"-60px",w:300,h:260,c:"rgba(14,138,158,.25)"},{t:"10%",l:"60%",w:200,h:200,c:"rgba(232,213,176,.12)"},{t:"55%",l:"10%",w:180,h:180,c:"rgba(10,138,158,.18)"}].map((b,i)=>(
-          <div key={i} style={{ position:"absolute", top:b.t, left:b.l, width:b.w, height:b.h, borderRadius:"50%", background:`radial-gradient(circle,${b.c},transparent 70%)`, pointerEvents:"none" }} />
-        ))}
-        <div style={{ position:"relative", textAlign:"center", marginBottom:28 }}>
-          <div style={{ display:"flex", justifyContent:"center", gap:3, marginBottom:14 }}>
-            {[40,60,50,70,45].map((w,i)=>(<div key={i} style={{ height:1.5, width:w, borderRadius:2, background:`rgba(232,213,176,${.2+i*.1})`, animation:`shimmer ${1.5+i*.2}s ease-in-out infinite` }} />))}
-          </div>
-          <p className="dm" style={{ color:C.sand, letterSpacing:".35em", fontSize:10, textTransform:"uppercase", marginBottom:14 }}>A romantic escape · two of us</p>
-          <h1 className="pf" style={{ fontSize:"clamp(52px,14vw,92px)", fontWeight:700, fontStyle:"italic", color:C.white, lineHeight:.95, textShadow:"0 4px 32px rgba(0,0,0,.3)" }}>Puglia</h1>
-          <div style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:10, marginTop:14 }}>
-            <div style={{ height:1, width:36, background:"rgba(232,213,176,.35)" }} />
-            <p className="cg" style={{ color:C.sand, fontSize:15, fontStyle:"italic", letterSpacing:".1em" }}>29 August — 4 September</p>
-            <div style={{ height:1, width:36, background:"rgba(232,213,176,.35)" }} />
-          </div>
-        </div>
-        <div style={{ background:"rgba(255,255,255,.08)", backdropFilter:"blur(8px)", borderRadius:"20px 20px 0 0", padding:"24px 16px 20px", border:"1px solid rgba(255,255,255,.12)", borderBottom:"none" }}>
-          <RouteMap highlight={day.base} />
-          <div style={{ display:"flex", justifyContent:"center", gap:8, marginTop:14, flexWrap:"wrap" }}>
-            {BASES.map(b=>(
-              <div key={b.name} style={{ display:"flex", alignItems:"center", gap:6, background: day.base===b.name?`${b.color}35`:"rgba(255,255,255,.07)", border:`1px solid ${day.base===b.name?b.color+"80":"rgba(255,255,255,.12)"}`, borderRadius:100, padding:"5px 12px", transition:"all .3s" }}>
-                <div style={{ width:7, height:7, borderRadius:"50%", background:b.color }} />
-                <span className="dm" style={{ color: day.base===b.name?C.white:"rgba(255,255,255,.5)", fontSize:11 }}>{b.name}</span>
-                {b.booked && <span style={{ color:"#7DDBA8", fontSize:10 }}>✓</span>}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-      <div style={{ background:"#0A6E7A" }}><Wave fill={C.white} /></div>
-
-      {/* TABS */}
-      <div style={{ background:C.white, borderBottom:`1px solid ${C.border}`, display:"flex", justifyContent:"center", position:"sticky", top:0, zIndex:50, boxShadow:"0 2px 16px rgba(13,79,110,.08)" }}>
-        {[{id:"itinerary",label:"📅 Itinerary"},{id:"route",label:"🗺 Route"},{id:"food",label:"🍽 Eating"},{id:"prep",label:"🧳 Prep"},{id:"next",label:"🔮 Next Time"}].map(t=>(
-          <button key={t.id} className="dm" onClick={()=>setTab(t.id)} style={{ border:"none", background:"none", padding:"14px 18px", cursor:"pointer", borderBottom: tab===t.id?`2.5px solid ${C.bari}`:"2.5px solid transparent", color: tab===t.id?C.bari:C.muted, fontSize:12, letterSpacing:".06em", fontWeight: tab===t.id?500:400, whiteSpace:"nowrap" }}>{t.label}</button>
-        ))}
-      </div>
-
-      {/* ITINERARY */}
-      {tab==="itinerary" && (<>
-        <div style={{ overflowX:"auto", background:C.white, padding:"12px", display:"flex", gap:8, borderBottom:`1px solid ${C.border}`, scrollbarWidth:"none" }}>
-          {DAYS.map((d,i)=>(
-            <button key={i} className="pill dm" onClick={()=>goTo(i)} style={{ border:`1.5px solid ${activeDay===i?d.baseColor:C.border}`, background: activeDay===i?d.baseColor:C.linen, borderRadius:100, padding:"7px 16px", flexShrink:0, color: activeDay===i?C.white:C.muted, fontSize:12, fontWeight: activeDay===i?500:400, display:"flex", alignItems:"center", gap:6 }}>
-              <span>{d.emoji}</span><span>{d.label}</span><span style={{ opacity:.6, fontSize:10 }}>{d.date}</span>
-            </button>
-          ))}
-        </div>
-
-        <div key={animKey} className="enter" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} style={{ maxWidth:680, margin:"0 auto", padding:"20px 16px 48px" }}>
-          <div className="dm" style={{ display:"inline-flex", alignItems:"center", gap:6, background:`${day.baseColor}18`, border:`1px solid ${day.baseColor}35`, borderRadius:100, padding:"5px 14px", marginBottom:16, fontSize:11, color:day.baseColor, letterSpacing:".1em", textTransform:"uppercase" }}>📍 {day.base}</div>
-
-          <div style={{ background:`linear-gradient(135deg, ${day.baseColor} 0%, ${day.baseColor}CC 100%)`, borderRadius:24, padding:"28px 28px 24px", marginBottom:18, position:"relative", overflow:"hidden", boxShadow:`0 12px 48px ${day.baseColor}45` }}>
-            <div style={{ position:"absolute", bottom:0, left:0, right:0, height:60, opacity:.08, backgroundImage:"repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(255,255,255,.8) 20px, rgba(255,255,255,.8) 21px)" }} />
-            <div style={{ position:"absolute", top:-20, right:-20, fontSize:100, opacity:.07, lineHeight:1 }}>{day.emoji}</div>
-            <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-start", flexWrap:"wrap", gap:8, marginBottom:12 }}>
-              <span className="dm" style={{ color:"rgba(255,255,255,.5)", fontSize:10, letterSpacing:".2em", textTransform:"uppercase" }}>{day.day} · {day.date}</span>
-              <div style={{ display:"flex", gap:6, alignItems:"center", flexWrap:"wrap" }}>
-                {day.weather && (
-                  <span className="dm" title="Forecast as of 26 Aug — firms up nearer the day" style={{ background:"rgba(255,255,255,.15)", borderRadius:100, padding:"3px 10px", fontSize:11, color:"rgba(255,255,255,.9)", display:"inline-flex", alignItems:"center", gap:4 }}>{day.weather.icon} {day.weather.temp} · {day.weather.desc}</span>
-                )}
-                <span className="dm" style={{ background:"rgba(255,255,255,.15)", borderRadius:100, padding:"3px 12px", fontSize:11, color:"rgba(255,255,255,.8)" }}>📍 {day.base}</span>
-              </div>
-            </div>
-            <h2 className="pf" style={{ color:C.white, fontSize:"clamp(22px,5vw,32px)", fontStyle:"italic", lineHeight:1.15, marginBottom:6 }}>{day.title}</h2>
-            <p className="cg" style={{ color:"rgba(255,255,255,.65)", fontSize:17, fontStyle:"italic", marginBottom: day.train?16:0 }}>{day.mood}</p>
-            {day.train && (<div className="dm" style={{ background:"rgba(0,0,0,.18)", borderRadius:10, padding:"9px 14px", fontSize:12, color:"rgba(255,255,255,.85)", display:"flex", alignItems:"center", gap:8 }}><span>🚂</span>{day.train}</div>)}
-          </div>
-
-          <div style={{ display:"flex", flexDirection:"column", gap:12, marginBottom:16 }}>
-            {day.sections.map((s,i)=>(
-              <div key={i} className="card" style={{ background:C.white, borderRadius:16, padding:"18px 20px", borderLeft:`3px solid ${day.baseColor}`, boxShadow:"0 2px 16px rgba(13,79,110,.06)" }}>
-                <div style={{ display:"flex", gap:14 }}>
-                  <span style={{ fontSize:22, flexShrink:0, marginTop:1 }}>{s.icon}</span>
-                  <div>
-                    <p className="dm" style={{ color:day.baseColor, fontWeight:500, fontSize:10, letterSpacing:".15em", textTransform:"uppercase", marginBottom:6 }}>{s.head}</p>
-                    <p className="cg" style={{ color:C.ink, fontSize:17, lineHeight:1.7 }}>{s.body}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {day.food && day.food.length > 0 && (
-            <div style={{ background:C.white, borderRadius:16, padding:"16px 18px", marginBottom:16, boxShadow:"0 2px 16px rgba(13,79,110,.06)", border:`1px solid ${day.baseColor}18` }}>
-              <p className="dm" style={{ color:day.baseColor, fontWeight:500, fontSize:10, letterSpacing:".15em", textTransform:"uppercase", marginBottom:12 }}>🍽 Where to eat</p>
-              <div style={{ display:"flex", flexDirection:"column", gap:10 }}>
-                {day.food.map((f,i)=>(
-                  <div key={i} style={{ display:"flex", gap:10, alignItems:"flex-start", justifyContent:"space-between" }}>
-                    <div style={{ flex:1 }}>
-                      <p className="dm" style={{ color:C.ink, fontSize:13.5, fontWeight:500 }}>{f.name}</p>
-                      <p className="dm" style={{ color:C.muted, fontSize:11.5, marginTop:2, lineHeight:1.45 }}>{f.note}</p>
-                    </div>
-                    <FoodBadge status={f.status} />
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {day.tip && (<div style={{ background:day.baseLight, borderRadius:12, padding:"14px 18px", marginBottom:16, border:`1px solid ${day.baseColor}20` }}><p className="dm" style={{ color:C.ink, fontSize:13, lineHeight:1.6 }}>{day.tip}</p></div>)}
-
-          {day.optional && (
-            <div style={{ background:`repeating-linear-gradient(135deg, #FFFDF8, #FFFDF8 10px, #FCF8EE 10px, #FCF8EE 20px)`, borderRadius:16, padding:"18px 20px", marginBottom:16, border:`1.5px dashed ${C.sand}`, boxShadow:"0 2px 12px rgba(196,168,130,.12)" }}>
-              <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:10 }}>
-                <span style={{ fontSize:18 }}>⚡</span>
-                <p className="dm" style={{ color:"#A67C2E", fontWeight:500, fontSize:10.5, letterSpacing:".18em", textTransform:"uppercase" }}>If you've got the energy</p>
-              </div>
-              <p className="pf" style={{ fontSize:18, fontStyle:"italic", color:C.ink, marginBottom:6 }}>{day.optional.title}</p>
-              <p className="cg" style={{ color:"#4A463E", fontSize:16, lineHeight:1.6, marginBottom:12 }}>{day.optional.body}</p>
-              <div style={{ display:"flex", flexDirection:"column", gap:6 }}>
-                <div style={{ display:"flex", gap:8, alignItems:"flex-start" }}>
-                  <span style={{ fontSize:13, flexShrink:0 }}>🚂</span>
-                  <p className="dm" style={{ color:"#6B5D3E", fontSize:12, lineHeight:1.45 }}>{day.optional.access}</p>
-                </div>
-                {day.optional.food && (
-                  <div style={{ display:"flex", gap:8, alignItems:"flex-start" }}>
-                    <span style={{ fontSize:13, flexShrink:0 }}>🍽</span>
-                    <p className="dm" style={{ color:"#6B5D3E", fontSize:12, lineHeight:1.45 }}>{day.optional.food}</p>
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
-
-          {day.links.length>0 && (
-            <div style={{ display:"flex", flexWrap:"wrap", gap:8, marginBottom:20 }}>
-              {day.links.map((l,i)=>(<a key={i} href={l.url} target="_blank" rel="noopener noreferrer" className="lnk dm" style={{ display:"inline-flex", alignItems:"center", gap:6, background:C.white, border:`1px solid ${day.baseColor}40`, borderRadius:100, padding:"7px 16px", color:day.baseColor, fontSize:12, textDecoration:"none", boxShadow:"0 2px 8px rgba(13,79,110,.07)" }}>↗ {l.label}</a>))}
-            </div>
-          )}
-
-          <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", gap:12, marginTop:8 }}>
-            <button className="nb dm" disabled={activeDay===0} onClick={()=>goTo(activeDay-1)} style={{ background:day.baseColor, color:C.white, border:"none", borderRadius:12, padding:"12px 24px", fontSize:13, fontWeight:500, flex:1, maxWidth:140 }}>← Prev</button>
-            <div style={{ textAlign:"center" }}>
-              <div style={{ display:"flex", gap:5, justifyContent:"center" }}>
-                {DAYS.map((_,i)=>(<div key={i} onClick={()=>goTo(i)} style={{ width: activeDay===i?18:6, height:6, borderRadius:3, cursor:"pointer", background: activeDay===i?day.baseColor:C.border, transition:"all .3s" }} />))}
-              </div>
-              <p className="dm" style={{ color:C.muted, fontSize:10, marginTop:4 }}>swipe to navigate</p>
-            </div>
-            <button className="nb dm" disabled={activeDay===DAYS.length-1} onClick={()=>goTo(activeDay+1)} style={{ background:day.baseColor, color:C.white, border:"none", borderRadius:12, padding:"12px 24px", fontSize:13, fontWeight:500, flex:1, maxWidth:140 }}>Next →</button>
-          </div>
-        </div>
-      </>)}
-
-      {/* ROUTE */}
-      {tab==="route" && (
-        <div style={{ maxWidth:680, margin:"0 auto", padding:"28px 16px" }}>
-          <h2 className="pf" style={{ fontSize:28, fontStyle:"italic", color:C.ink, marginBottom:6 }}>Your route</h2>
-          <p className="cg" style={{ color:C.muted, fontSize:17, fontStyle:"italic", marginBottom:24 }}>South then back north. No doubling back.</p>
-          <div style={{ background:C.white, borderRadius:20, padding:"24px 16px", boxShadow:"0 4px 24px rgba(13,79,110,.08)", marginBottom:24 }}><RouteMap highlight={null} /></div>
-          <div style={{ position:"relative" }}>
-            <div style={{ position:"absolute", left:19, top:24, bottom:24, width:2, background:`linear-gradient(to bottom, ${C.bari}, ${C.ostuni}, ${C.polignano})`, opacity:.25 }} />
-            {[
-              { from:"Gatwick", to:"Bari", how:"Direct flight · ~3hrs", color:C.bari, icon:"✈️" },
-              { from:"Bari", to:"Monopoli & Ostuni", how:"Trenitalia (Sun–Mon)", color:C.ostuni, icon:"🚂" },
-              { from:"Ostuni", to:"Lecce & back", how:"Trenitalia · 45 min (Tue)", color:C.ostuni, icon:"🚂" },
-              { from:"Ostuni", to:"Valle d'Itria + beach", how:"Rental car · valley loop (Wed)", color:C.ostuni, icon:"🚗" },
-              { from:"Ostuni", to:"Polignano a Mare", how:"Trenitalia via Bari · ~1hr (Thu)", color:C.polignano, icon:"🚂" },
-              { from:"Polignano", to:"Bari airport", how:"Trenitalia · 35 min (Fri)", color:C.polignano, icon:"🚂" },
-              { from:"Bari", to:"Gatwick", how:"Direct flight · ~3hrs", color:C.home, icon:"✈️" },
-            ].map((r,i)=>(
-              <div key={i} style={{ display:"flex", gap:16, marginBottom:14, paddingLeft:8 }}>
-                <div style={{ width:24, height:24, borderRadius:"50%", background:r.color, display:"flex", alignItems:"center", justifyContent:"center", fontSize:11, flexShrink:0, marginTop:2, zIndex:1, boxShadow:`0 0 0 3px ${C.linen}` }}>{r.icon}</div>
-                <div style={{ background:C.white, borderRadius:12, padding:"12px 16px", flex:1, boxShadow:"0 2px 8px rgba(13,79,110,.05)" }}>
-                  <p className="dm" style={{ fontSize:13, color:C.ink, fontWeight:500 }}>{r.from} → {r.to}</p>
-                  <p className="dm" style={{ fontSize:12, color:C.muted, marginTop:2 }}>{r.how}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* EATING — by location */}
-      {tab==="food" && (
-        <div style={{ maxWidth:680, margin:"0 auto", padding:"28px 16px" }}>
-          <h2 className="pf" style={{ fontSize:28, fontStyle:"italic", color:C.ink, marginBottom:6 }}>Eating, by place</h2>
-          <p className="cg" style={{ color:C.muted, fontSize:17, fontStyle:"italic", marginBottom:18 }}>Everywhere we weighed, and what we landed on. ⭐ our pick · ✓ booked · the rest we can walk into.</p>
-
-          {/* legend */}
-          <div style={{ display:"flex", gap:8, flexWrap:"wrap", marginBottom:24 }}>
-            <FoodBadge status="chosen" />
-            <FoodBadge status="booked" />
-            <FoodBadge status="optional" />
-            <FoodBadge status="walkin" />
-          </div>
-
-          <div style={{ display:"flex", flexDirection:"column", gap:16 }}>
-            {FOOD_BY_PLACE.map((place,pi)=>(
-              <div key={pi} className="card" style={{ background:C.white, borderRadius:16, overflow:"hidden", boxShadow:"0 2px 16px rgba(13,79,110,.06)", borderTop:`4px solid ${place.color}` }}>
-                <div style={{ padding:"14px 18px 10px", display:"flex", alignItems:"center", gap:8 }}>
-                  <span style={{ width:9, height:9, borderRadius:"50%", background:place.color, flexShrink:0 }} />
-                  <p className="pf" style={{ fontSize:19, fontStyle:"italic", color:C.ink }}>{place.town}</p>
-                </div>
-                <div>
-                  {place.items.map((it,ii)=>(
-                    <div key={ii} style={{ padding:"12px 18px", borderTop:`1px solid ${C.border}`, display:"flex", gap:10, justifyContent:"space-between", alignItems:"flex-start" }}>
-                      <div style={{ flex:1 }}>
-                        <p className="dm" style={{ fontSize:13.5, fontWeight:500, color:C.ink }}>{it.name}</p>
-                        <p className="dm" style={{ fontSize:11.5, color:C.muted, marginTop:2, lineHeight:1.45 }}>{it.note}</p>
-                      </div>
-                      <FoodBadge status={it.status} />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div style={{ marginTop:24, background:C.white, borderRadius:12, padding:"16px 18px", border:`1px solid ${C.border}` }}>
-            <p className="dm" style={{ fontSize:12, color:C.muted, lineHeight:1.6 }}>
-              💬 For the optional ones, an Instagram DM gets the fastest reply. "Buonasera! Tavolo per 2, [day] verso le 20:00?" does the whole job. No pork throughout — Puglian menus lean seafood & lamb, just sidestep bombette, capocollo and salami antipasti.
-            </p>
-          </div>
-
-          <p className="cg" style={{ textAlign:"center", color:C.muted, fontSize:15, fontStyle:"italic", marginTop:32, letterSpacing:".05em" }}>built with amore 🤍</p>
-        </div>
-      )}
-
-      {/* PREP */}
-      {tab==="prep" && (
-        <div style={{ maxWidth:680, margin:"0 auto", padding:"28px 16px" }}>
-          <h2 className="pf" style={{ fontSize:28, fontStyle:"italic", color:C.ink, marginBottom:6 }}>Before you fly</h2>
-          <p className="cg" style={{ color:C.muted, fontSize:17, fontStyle:"italic", marginBottom:28 }}>The list, the bag, the whole pre-trip brain-dump — in one place.</p>
-
-          {/* TO-DO */}
-          <p className="dm" style={{ color:C.bari, fontSize:10, letterSpacing:".2em", textTransform:"uppercase", marginBottom:12, fontWeight:500 }}>✅ To-do · tap to tick</p>
-          <div style={{ background:C.white, borderRadius:16, overflow:"hidden", boxShadow:"0 2px 16px rgba(13,79,110,.06)", marginBottom:32 }}>
-            {TODO.map((t,i)=>(
-              <div key={i} onClick={()=>setTodoDone(p=>({ ...p, [i]:!p[i] }))} style={{ display:"flex", gap:12, alignItems:"flex-start", padding:"14px 18px", cursor:"pointer", borderBottom: i<TODO.length-1?`1px solid ${C.border}`:"none", background: todoDone[i]?C.shore:(t.urgent&&!todoDone[i]?"#FDF1EE":C.white) }}>
-                <div style={{ width:22, height:22, borderRadius:6, flexShrink:0, marginTop:1, border:`2px solid ${todoDone[i]?C.walkin:(t.urgent?C.book:C.border)}`, background: todoDone[i]?C.walkin:"transparent", display:"flex", alignItems:"center", justifyContent:"center", transition:"all .2s" }}>{todoDone[i] && <span style={{ color:C.white, fontSize:13 }}>✓</span>}</div>
-                <div style={{ flex:1 }}>
-                  <div style={{ display:"flex", alignItems:"center", gap:8, flexWrap:"wrap" }}>
-                    <p className="dm" style={{ fontSize:14, fontWeight:500, color: todoDone[i]?C.muted:C.ink, textDecoration: todoDone[i]?"line-through":"none" }}>{t.label}</p>
-                    {t.urgent && !todoDone[i] && <span className="dm" style={{ fontSize:9, color:C.book, letterSpacing:".1em", textTransform:"uppercase", background:"#FBE4DE", padding:"2px 7px", borderRadius:100 }}>Urgent</span>}
-                  </div>
-                  {t.note && <p className="dm" style={{ fontSize:11.5, color:C.muted, marginTop:2, lineHeight:1.4 }}>{t.note}</p>}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* PACKING */}
-          <p className="dm" style={{ color:C.ostuni, fontSize:10, letterSpacing:".2em", textTransform:"uppercase", marginBottom:12, fontWeight:500 }}>🧳 Packing · dresses-led, car-free-light</p>
-          <div style={{ display:"flex", flexDirection:"column", gap:12, marginBottom:24 }}>
-            {PACKING.map((p,i)=>(
-              <div key={i} className="card" style={{ background:C.white, borderRadius:16, padding:"16px 18px", borderLeft:`4px solid ${C.ostuni}`, boxShadow:"0 2px 16px rgba(13,79,110,.06)" }}>
-                <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:10 }}>
-                  <span style={{ fontSize:20 }}>{p.emoji}</span>
-                  <p className="dm" style={{ fontSize:13, fontWeight:500, color:C.ink, letterSpacing:".03em" }}>{p.cat}</p>
-                </div>
-                <div style={{ display:"flex", flexDirection:"column", gap:6 }}>
-                  {p.items.map((it,j)=>(
-                    <div key={j} style={{ display:"flex", gap:8, alignItems:"flex-start" }}>
-                      <span style={{ color:C.ostuni, fontSize:11, marginTop:3, flexShrink:0 }}>◦</span>
-                      <p className="dm" style={{ fontSize:13, color:"#3D3A36", lineHeight:1.5 }}>{it}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* SKINCARE */}
-          <div className="card" style={{ background:C.white, borderRadius:16, padding:"16px 18px", borderLeft:`4px solid ${C.polignano}`, boxShadow:"0 2px 16px rgba(13,79,110,.06)", marginBottom:12 }}>
-            <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:6 }}>
-              <span style={{ fontSize:20 }}>🧴</span>
-              <p className="dm" style={{ fontSize:13, fontWeight:500, color:C.ink }}>Skincare kit</p>
-            </div>
-            <p className="dm" style={{ fontSize:11.5, color:C.muted, marginBottom:10, fontStyle:"italic" }}>{SKINCARE.note}</p>
-            <div style={{ display:"flex", flexDirection:"column", gap:6 }}>
-              {SKINCARE.items.map((it,j)=>(
-                <div key={j} style={{ display:"flex", gap:8, alignItems:"flex-start" }}>
-                  <span style={{ color:C.polignano, fontSize:11, marginTop:3, flexShrink:0 }}>◦</span>
-                  <p className="dm" style={{ fontSize:13, color:"#3D3A36", lineHeight:1.5 }}>{it}</p>
-                </div>
-              ))}
-            </div>
-            <div style={{ marginTop:12, padding:"10px 12px", background:C.shore, borderRadius:8, border:`1px dashed ${C.polignano}55` }}>
-              <p className="dm" style={{ fontSize:12, color:C.ink, lineHeight:1.5 }}><strong>One decision:</strong> {SKINCARE.decision}</p>
-            </div>
-          </div>
-
-          <p className="cg" style={{ textAlign:"center", color:C.muted, fontSize:15, fontStyle:"italic", marginTop:32, letterSpacing:".05em" }}>built with amore 🤍</p>
-        </div>
-      )}
-
-      {/* NEXT TIME */}
-      {tab==="next" && (
-        <div style={{ maxWidth:680, margin:"0 auto", padding:"28px 16px" }}>
-          <h2 className="pf" style={{ fontSize:28, fontStyle:"italic", color:C.ink, marginBottom:6 }}>Next time in the South</h2>
-          <p className="cg" style={{ color:C.muted, fontSize:17, fontStyle:"italic", marginBottom:28 }}>The file doesn't close — it just pauses. Here's what the South still owes you.</p>
-
-          {NEXT_TIME.map((group,gi)=>(
-            <div key={gi} style={{ marginBottom:28 }}>
-              <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:12 }}>
-                <span style={{ fontSize:18 }}>{group.emoji}</span>
-                <p className="dm" style={{ color:group.color, fontSize:11, letterSpacing:".18em", textTransform:"uppercase", fontWeight:500 }}>{group.cat}</p>
-              </div>
-              <div style={{ display:"flex", flexDirection:"column", gap:10 }}>
-                {group.items.map((it,ii)=>(
-                  <div key={ii} className="card" style={{ background:C.white, borderRadius:14, padding:"16px 18px", borderLeft:`4px solid ${group.color}`, boxShadow:"0 2px 16px rgba(13,79,110,.06)" }}>
-                    <p className="pf" style={{ fontSize:18, fontStyle:"italic", color:C.ink, marginBottom:4 }}>{it.name}</p>
-                    <p className="cg" style={{ color:"#3D3A36", fontSize:16, lineHeight:1.6 }}>{it.note}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-
-          <div style={{ marginTop:16, background:`linear-gradient(135deg, ${C.bari}, ${C.polignano})`, borderRadius:16, padding:"22px", textAlign:"center" }}>
-            <p className="cg" style={{ color:"#FDFAF6", fontSize:18, fontStyle:"italic", lineHeight:1.5 }}>You did this one properly — pivoted with the heat, ate where the locals eat, drifted into Francavilla, earned a sea-urchin scar. Not a passenger for one second.</p>
-            <p className="dm" style={{ color:C.sand, fontSize:11, letterSpacing:".2em", textTransform:"uppercase", marginTop:14 }}>Puglia · 29 Aug – 4 Sep · fin</p>
-          </div>
-
-          <p className="cg" style={{ textAlign:"center", color:C.muted, fontSize:15, fontStyle:"italic", marginTop:28, letterSpacing:".05em" }}>a presto 🤍</p>
-        </div>
-      )}
-
+<div class="intro">
+  <div class="w">
+    <p class="stand">Olive groves, white hill towns and limestone coves. A route built for <em>eating and swimming</em>, not ticking off sights.</p>
+    <div class="stats">
+      <div class="stat"><b>6</b><span>nights, in and out of Bari</span></div>
+      <div class="stat"><b>3</b><span>beds: Bari, Ostuni, Polignano</span></div>
+      <div class="stat"><b>1</b><span>day in a hire car</span></div>
+      <div class="stat"><b>32°</b><span>a late-August afternoon</span></div>
     </div>
-  );
-}
+  </div>
+</div>
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  React.createElement(PugliaApp)
-);
+<nav class="snav" aria-label="Sections"><div class="w scroll">
+  <a href="#week">The week</a><a href="#bari" style="--c:var(--bari)"><i></i>Bari</a><a href="#monopoli" style="--c:var(--bari)"><i></i>Monopoli</a><a href="#ostuni" style="--c:var(--ostu)"><i></i>Ostuni</a><a href="#lecce" style="--c:var(--ostu)"><i></i>Lecce</a><a href="#valle" style="--c:var(--ostu)"><i></i>Valle d'Itria</a><a href="#polignano" style="--c:var(--poli)"><i></i>Polignano</a><a href="#longer">Got longer?</a><a href="#go">Before you go</a><a href="#colour">Colour notes</a>
+</div></nav>
+
+<main>
+<section id="week"><div class="w">
+  <div class="head"><div><h2>The week</h2><p>Seven days, three beds, six places. Tap a day to jump to its town.</p></div></div>
+  <div class="ov">
+    <figure class="map" style="margin:0"><div id="map"></div><figcaption>Tap a town to jump to it. The terracotta loop is the car day.</figcaption></figure>
+    <div>
+      <ol class="week" id="weeklist"></ol>
+      <div class="legend"><span>In the eating lists:</span><span class="tag pick">Don't miss</span><span class="tag booked">Book ahead</span><span>Walk in</span><span>Worth a look</span></div>
+    </div>
+  </div>
+</div></section>
+
+<div id="cities"></div>
+
+<section id="longer"><div class="w">
+  <div class="head"><div><h2>If you've got longer</h2><p>Everything this route skips.</p></div></div>
+  <div class="lead">
+    <div><small>The big one</small><h3>Matera</h3><p>The cave city, cut into a ravine next door in Basilicata. Too far without a car. Give it two nights of its own.</p></div>
+    <div class="sp" data-spot="matera"></div>
+  </div>
+  <ul class="more" id="more"></ul>
+</div></section>
+
+<section id="go" style="padding-top:0"><div class="w">
+  <div class="head"><div><h2>Before you go</h2><p>What to pack, and what to sort before the flight.</p></div><div class="sp" data-spot="shoes"></div></div>
+  <div class="go" id="gobody"></div>
+</div></section>
+</main>
+
+<section id="colour" style="padding-top:0"><div class="w">
+  <div class="head"><div><h2>Colour notes</h2><p>Every colour on this page came from one of these walls.</p></div></div>
+  <div class="notes" id="notes"></div>
+</div></section>
+
+<footer class="band"><div class="w">
+  <h2>Arrivederci.</h2>
+  <p>Six nights, Bari to Polignano a Mare. Bring water shoes.</p>
+</div></footer>
+
+<script>
+{
+const C={Bari:"var(--bari)",Ostuni:"var(--ostu)",Polignano:"var(--poli)",Home:"var(--home)"};
+const P={
+ plane:"M10.2 2.5c.5-.5 1.3-.5 1.8 0 .4.5.4 1.2 0 1.7L9.5 9h7l2-2 1.3.6-1.4 2.9 1.4 2.9-1.3.6-2-2h-7l2.5 4.8c.4.5.4 1.2 0 1.7-.5.5-1.3.5-1.8 0L6.5 14H3.5l-1-3 1-3h3z",
+ train:"M8 4h8a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3l1.5 2.5M8 20L9.5 17.5M5 7v7M5 11h14M9 20h6M9 14h.01M15 14h.01",
+ car:"M4 12l1.6-4.5A2 2 0 0 1 7.5 6h9a2 2 0 0 1 1.9 1.5L20 12m-16 0h16m-16 0v5h2v-2m12 2v-2h2v-3M6.5 14.5h.01M17.5 14.5h.01",
+ taxi:"M4 12l1.6-4.5A2 2 0 0 1 7.5 6h9a2 2 0 0 1 1.9 1.5L20 12m-16 0h16m-16 0v5h2v-2m12 2v-2h2v-3M10 6V4h4v2",
+ boat:"M4 14h16l-2 5H6l-2-5zM12 14V4l6 6H6M12 4v4",
+ bed:"M3 7v11M3 12h18v6M21 12v-2a2 2 0 0 0-2-2h-7v4M7 11.5h.01",
+ coffee:"M4 8h12v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8zM16 9h2.5a2 2 0 0 1 0 4H16M7 4v1.5M10 4v1.5",
+ fork:"M7 3v7a2 2 0 0 0 2 2v9M5 3v4M9 3v4M16 3c-1.5 0-2.5 2-2.5 5s1 4 2.5 4v9",
+ wave:"M2 16c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2M2 11c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2",
+ church:"M12 2v4M10 4h4M6 22V11l6-4 6 4v11M6 22h12M10 22v-4a2 2 0 0 1 4 0v4",
+ castle:"M4 21V8l2 1.5V6l2 1.5V5l2 1.5V5l2-1.5V5l2-1.5V6l2-1.5V8l2-1.5V21M4 21h16M9 21v-4a3 3 0 0 1 6 0v4",
+ gelato:"M8 9a4 4 0 0 1 8 0M8 9h8l-3.2 11a.8.8 0 0 1-1.6 0L8 9zM9.5 6.5a2.5 2.5 0 0 1 5 0",
+ sun:"M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 1v2M12 21v2M4 4l1.5 1.5M18.5 18.5L20 20M1 12h2M21 12h2M4 20l1.5-1.5M18.5 5.5L20 4",
+ fish:"M3 12c3-5 9-5 12 0-3 5-9 5-12 0zM15 12c2-2 4-2 6 0-2 2-4 2-6 0M9 11.5h.01",
+ spark:"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z",
+ town:"M5 21V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v16M14 21V9h4a1 1 0 0 1 1 1v11M3 21h18M8 7.5h.01M11 7.5h.01M8 11h.01M11 11h.01M8 14.5h.01M11 14.5h.01"
+};
+const ic=(n,s=20)=>`<span class="ic"><svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${P[n].split("M").filter(Boolean).map(d=>`<path d="M${d}"/>`).join("")}</svg></span>`;
+const TAG={pick:"Don't miss",booked:"Book ahead",walkin:"Walk in",optional:"Worth a look"};
+const $=id=>document.getElementById(id);
+
+/* ---------- cover ---------- */
+function house([x,y,w,hh,k="hs"]){let s=`<rect class="${k}" x="${x}" y="${y}" width="${w}" height="${hh}"/><rect class="sh" x="${x+w*.84}" y="${y}" width="${w*.16}" height="${hh}"/><rect class="win" x="${x+w*.26}" y="${y+hh*.28}" width="7" height="11"/>`;if(w>44)s+=`<rect class="win" x="${x+w*.56}" y="${y+hh*.28}" width="7" height="11"/>`;if(hh>60)s+=`<rect class="win" x="${x+w*.26}" y="${y+hh*.62}" width="7" height="11"/><rect class="sh" x="${x+w*.18}" y="${y+hh*.62+12}" width="${w*.4}" height="2"/>`;return s}
+const back=[[674,370,46,56],[716,350,44,76,"hs3"],[754,374,38,52],[920,332,56,80],[1064,320,40,92],[1134,338,66,74,"hs2"]];
+const front=[[908,370,64,42,"hs2"],[1104,372,40,40],[1140,364,60,48]];
+let t=back.map(house).join("");
+t+=`<path class="hs" d="M978 412V326L1020 288L1062 326V412Z"/><rect class="sh" x="1050" y="326" width="12" height="86"/><circle class="win" cx="1020" cy="338" r="15"/>`;
+for(let a=0;a<8;a++){const r=a*Math.PI/4;t+=`<line class="l-st" x1="1020" y1="338" x2="${(1020+15*Math.cos(r)).toFixed(1)}" y2="${(338+15*Math.sin(r)).toFixed(1)}" style="stroke:light-dark(#fff,#C9D3DD)"/>`}
+t+=`<path class="win" d="M1009 412V390A11 11 0 0 1 1031 390V412Z"/>`;
+t+=`<rect class="hs" x="1100" y="250" width="30" height="162"/><path class="hs" d="M1096 250L1115 222L1134 250Z"/><rect class="sh" x="1124" y="250" width="6" height="162"/><rect class="win" x="1109" y="262" width="12" height="20" rx="6"/>`;
+t+=front.map(house).join("");
+t+=[[930,368,10],[942,380,8],[922,382,7],[1150,370,10],[1160,384,8],[1140,386,7]].map(([x,y,r],i)=>`<circle class="${i%2?"bou2":"bou"}" cx="${x}" cy="${y}" r="${r}"/>`).join("");
+$("town").innerHTML=t;
+const gozzo=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path class="f-b" d="M0 10L100 10L90 28L10 28Z"/><path class="f-w" d="M0 10L100 10L98 15L2 15Z"/><rect class="f-w" x="38" y="0" width="24" height="10"/><rect class="f-p" x="8" y="19" width="84" height="2.5"/></g>`;
+$("boats").innerHTML=gozzo(330,488,1)+gozzo(480,548,.7);
+$("olive").innerHTML=`<path class="trunk" d="M126 640C120 610 134 590 124 566C118 552 106 544 98 532" stroke-width="12"/><path class="trunk" d="M126 580C140 566 156 560 170 548" stroke-width="7"/><path class="trunk" d="M120 560C112 546 100 540 84 534" stroke-width="5"/>`+
+ [[86,512,34],[124,494,42],[168,512,34],[104,532,28],[150,530,30],[60,530,22],[196,532,22]].map(([x,y,r])=>`<circle class="olv" cx="${x}" cy="${y}" r="${r}"/>`).join("")+
+ [[78,500,10],[116,480,12],[160,500,10],[134,516,8],[98,522,7],[184,520,7]].map(([x,y,r])=>`<ellipse class="olv2" cx="${x}" cy="${y}" rx="${r}" ry="${r*.45}" transform="rotate(-20 ${x} ${y})"/>`).join("");
+
+/* ---------- spot drawings (160 x 120) ---------- */
+const rays=(cx,cy,r1,r2,n,cls)=>Array.from({length:n},(_,i)=>{const a=i*2*Math.PI/n;return `<line class="${cls}" x1="${(cx+r1*Math.cos(a)).toFixed(1)}" y1="${(cy+r1*Math.sin(a)).toFixed(1)}" x2="${(cx+r2*Math.cos(a)).toFixed(1)}" y2="${(cy+r2*Math.sin(a)).toFixed(1)}"/>`}).join("");
+const SPOT={
+ taxi:`<circle class="f-cream" cx="124" cy="28" r="15"/><circle class="f-bg" cx="131" cy="22" r="13"/><circle class="f-cream" cx="96" cy="16" r="1.6"/><circle class="f-cream" cx="146" cy="52" r="1.4"/><circle class="f-cream" cx="82" cy="36" r="1.2"/><rect class="f-b" x="62" y="51" width="30" height="9" rx="2"/><path class="f-w l" d="M22 84L31 66Q34 60 41 60H101Q108 60 112 66L122 84Q130 86 130 93V99H14V93Q14 86 22 84Z"/><path class="f-b" d="M38 82L44 68H70V82ZM76 68H98L106 82H76Z"/><circle class="f-door" cx="40" cy="99" r="10"/><circle class="f-door" cx="104" cy="99" r="10"/><circle class="f-w" cx="40" cy="99" r="3.5"/><circle class="f-w" cx="104" cy="99" r="3.5"/><circle class="f-oil" cx="124" cy="90" r="3"/><path class="ln" d="M6 113H154" stroke-dasharray="10 8" opacity=".5"/>`,
+ orecchiette:`<rect class="f-st2" x="8" y="76" width="144" height="32" rx="8"/>`+[[28,92],[48,94],[68,93],[88,94],[108,92],[128,93],[38,82],[58,83],[78,82],[98,83],[118,82],[48,72],[68,72],[88,72],[108,73],[60,62],[80,62],[98,63],[80,53]].map(([x,y])=>`<ellipse class="f-cream l" cx="${x}" cy="${y}" rx="10" ry="7.5" style="stroke-width:1.2;stroke-opacity:.5"/><ellipse class="f-st" cx="${x+1}" cy="${y+1}" rx="5" ry="3.2"/>`).join("")+`<circle class="f-cream" cx="138" cy="70" r="1.6"/><circle class="f-cream" cx="20" cy="70" r="1.4"/><circle class="f-cream" cx="146" cy="82" r="1.2"/>`,
+ boat:`<path class="l-t" d="M4 104q12-7 24 0t24 0t24 0t24 0t24 0t24 0t24 0"/><path class="l-t" d="M18 114q12-6 24 0t24 0t24 0t24 0t24 0" opacity=".55"/><path class="f-b" d="M144 72L152 50L156 52L149 74Z"/><rect class="f-w l" x="62" y="52" width="32" height="20" rx="2"/><rect class="f-b" x="68" y="57" width="8" height="7"/><rect class="f-b" x="80" y="57" width="8" height="7"/><path class="f-b" d="M10 72Q16 94 38 98H122Q144 94 150 72Z"/><path class="f-w" d="M10 72H150L148 79H12Z"/><path class="f-p" d="M16 85H144L142 88H18Z"/>`,
+ pasticciotto:`<ellipse class="f-w l" cx="80" cy="102" rx="56" ry="10"/><path class="f-crust2" d="M34 92H126C126 99 116 104 80 104C44 104 34 99 34 92Z"/><path class="f-crust" d="M34 92C34 68 54 54 80 54C106 54 126 68 126 92Z"/><path class="f-custard" d="M104 58C113 64 121 74 125 88C114 87 105 81 101 73C99 66 100 61 104 58Z"/><ellipse class="f-cream" cx="64" cy="68" rx="13" ry="5" opacity=".55"/><circle class="f-crust" cx="132" cy="96" r="2"/><circle class="f-crust" cx="138" cy="100" r="1.4"/><circle class="f-w" cx="74" cy="62" r="1"/><circle class="f-w" cx="88" cy="64" r="1"/><circle class="f-w" cx="80" cy="74" r="1"/>`,
+ burrata:`<ellipse class="f-w l" cx="80" cy="100" rx="64" ry="12"/><path class="f-g" d="M20 96Q50 72 96 88Q70 100 20 96Z"/><path class="f-g2" d="M92 99Q120 76 148 90Q128 102 92 99Z"/><path class="f-w l" d="M48 90C44 72 54 54 72 50H88C106 54 116 72 112 90C104 99 56 99 48 90Z"/><path class="l2" d="M75 53C70 64 66 74 64 86M85 53C90 64 94 74 96 86M80 53V88"/><path class="f-w l" d="M70 51C67 40 76 35 80 40C84 35 93 40 90 51Z"/><path class="f-cream l" d="M94 74C106 72 116 81 117 92C108 97 97 95 91 90C88 84 89 78 94 74Z"/><path class="l-oil" d="M54 70C64 64 72 74 82 69C90 65 96 71 104 68"/><circle class="f-ink" cx="66" cy="80" r="1.1"/><circle class="f-ink" cx="96" cy="62" r="1.1"/><circle class="f-ink" cx="76" cy="90" r="1"/>`,
+ urchin:`<path class="f-t" d="M0 96Q40 88 80 96T160 96V120H0Z" opacity=".9"/><path class="f-st2" d="M24 120Q30 92 60 90Q100 86 128 98Q142 106 146 120Z"/>`+rays(80,70,14,36,30,"ln-u")+`<circle class="f-urch" cx="80" cy="70" r="18"/><circle class="l2" cx="124" cy="36" r="4"/><circle class="l2" cx="134" cy="24" r="2.5"/>`,
+ espresso:`<path class="l2" d="M68 46q-6-8 0-16t0-16M80 46q-6-8 0-16t0-16M92 46q-6-8 0-16t0-16"/><ellipse class="f-w l" cx="80" cy="100" rx="46" ry="9"/><path class="hd1" d="M106 70Q126 68 122 82Q118 92 104 88"/><path class="hd2" d="M106 70Q126 68 122 82Q118 92 104 88"/><path class="f-w l" d="M50 60H110L104 92Q80 102 56 92Z"/><path class="f-b" d="M52 68H108L107 73H53Z"/><ellipse class="f-brown" cx="80" cy="60" rx="30" ry="5"/><ellipse class="f-oil" cx="80" cy="60" rx="19" ry="2.6" opacity=".7"/>`,
+ olive:`<path class="l-g" d="M12 98C50 82 92 60 148 22"/>`+[[30,90],[50,81],[70,71],[90,59],[110,47],[130,34]].map(([x,y])=>`<ellipse class="f-g" cx="${x-4}" cy="${y-11}" rx="15" ry="5" transform="rotate(-48 ${x-4} ${y-11})"/><ellipse class="f-g2" cx="${x+7}" cy="${y+7}" rx="15" ry="5" transform="rotate(28 ${x+7} ${y+7})"/>`).join("")+[[58,92],[98,72],[124,52]].map(([x,y])=>`<ellipse class="f-olive" cx="${x}" cy="${y}" rx="6" ry="8"/>`).join(""),
+ matera:`<path class="f-st2" d="M0 120V64C30 52 60 40 96 38C124 36 146 44 160 52V120Z"/><path class="f-door" d="M0 120V88C10 92 18 102 22 120Z" opacity=".22"/>`+[[24,98,30,22,"a"],[58,96,26,24,"w"],[88,98,34,22,"a"],[126,96,30,24,"w"],[34,78,24,20,"w"],[62,76,30,20,"a"],[96,78,26,20,"w"],[126,76,26,20,"a"],[48,60,26,18,"a"],[78,58,30,18,"w"],[110,60,24,18,"w"]].map(([x,y,w,h,k])=>`<rect class="f-st" x="${x}" y="${y}" width="${w}" height="${h}"/><rect class="f-st2" x="${x-1}" y="${y}" width="${w+2}" height="2.5"/>`+(k==="a"?`<path class="f-door" d="M${x+w/2-5} ${y+h}V${y+h-8}A5 5 0 0 1 ${x+w/2+5} ${y+h-8}V${y+h}Z"/>`:`<rect class="win" x="${x+w/2-3}" y="${y+h/2-2}" width="6" height="7" rx="1"/>`)).join("")+`<path class="l2" d="M58 96L54 92H48L44 88M96 78L92 74H86M110 60L106 56"/><rect class="f-st" x="68" y="40" width="34" height="20"/><path class="f-st" d="M66 40L85 30L104 40Z"/><rect class="f-st" x="102" y="14" width="12" height="46"/><path class="f-st" d="M100 14L108 4L116 14Z"/><rect class="win" x="105" y="20" width="6" height="9" rx="3"/><circle class="win" cx="85" cy="48" r="4"/>`,
+ shoes:`<path class="f-t" d="M18 92C16 76 24 62 40 60C52 58 60 64 72 64C92 64 104 66 118 74C132 80 144 84 146 92Z"/><path class="f-door" d="M118 74C132 80 144 84 146 92H126C125 84 122 78 118 74Z" opacity=".35"/><path class="f-door" d="M18 76C14 70 16 62 22 62L30 64Z"/><path class="f-door" d="M14 92C14 98 18 102 26 102H134C142 102 147 98 147 92Z"/><path class="l-w" d="M30 99H40M50 99H60M70 99H80M90 99H100M110 99H120M128 99H136" opacity=".6"/>`+[[44,76],[54,78],[64,79],[74,80],[84,80],[94,81],[104,82],[50,86],[60,87],[70,87],[80,88],[90,88],[100,88],[110,88]].map(([x,y])=>`<circle class="f-w" cx="${x}" cy="${y}" r="1.3" opacity=".55"/>`).join("")+`<path class="l-w" d="M46 64L54 76L62 64L70 76L78 65L86 76"/><rect class="f-p" x="84" y="60" width="9" height="11" rx="2.5"/>`
+};
+const spot=n=>`<svg viewBox="0 0 160 120" aria-hidden="true">${SPOT[n]}</svg>`;
+
+SPOT.ostuni=`<path class="f-g" d="M0 120C28 104 52 98 80 96C108 98 132 104 160 120Z"/><circle class="f-g2" cx="12" cy="110" r="6"/><circle class="f-g2" cx="148" cy="109" r="7"/><circle class="f-g" cx="138" cy="114" r="5"/>`
+ +[[38,62,18,16],[54,60,16,18],[110,64,16,14]].map(h=>oh(h)).join("")
+ +`<rect class="f-st" x="66" y="44" width="36" height="34"/><path class="f-st" d="M62 44L84 26L106 44Z"/><circle class="win" cx="84" cy="54" r="7"/>`+rays(84,54,0,7,8,"l-st")+`<path class="f-door" d="M79 78V70A5 5 0 0 1 89 70V78Z"/><rect class="f-w" x="104" y="32" width="10" height="46"/><path class="f-w" d="M102 32L109 22L116 32Z"/><rect class="win" x="107" y="38" width="4" height="7" rx="2"/>`
+ +[[26,80,18,16],[42,76,20,18],[60,78,16,16],[92,78,20,18],[110,80,18,16],[126,84,16,14]].map(h=>oh(h)).join("")
+ +[[12,98,20,16],[30,94,22,20],[50,96,18,18],[66,92,22,22],[86,94,20,20],[104,96,22,18],[124,98,20,16]].map(h=>oh(h)).join("");
+function oh([x,y,w,h]){return `<rect class="f-w" x="${x}" y="${y}" width="${w}" height="${h}"/><rect class="f-shade" x="${x+w-3}" y="${y}" width="3" height="${h}"/><rect class="win" x="${x+w/2-2}" y="${y+h/2-3}" width="4" height="6"/>`}
+
+/* ---------- data ---------- */
+const CC={bari:"var(--bari)",monopoli:"var(--bari)",ostuni:"var(--ostu)",lecce:"var(--ostu)",valle:"var(--ostu)",polignano:"var(--poli)"};
+const WEEK=[
+ [1,"Sat","bari","taxi","Land in Bari","Late flight, taxi to the old town, bed."],
+ [2,"Sun","bari","orecchiette","Bari on foot","The basilica, orecchiette, fried polenta at dusk."],
+ [3,"Mon","monopoli","boat","Monopoli, then Ostuni","Lunch by the harbour, three nights on the hill."],
+ [4,"Tue","lecce","pasticciotto","Lecce","A day trip for the baroque."],
+ [5,"Wed","valle","burrata","The car day","Burrata, trulli country, a swim."],
+ [6,"Thu","polignano","urchin","Polignano a Mare","The cliffs and the last night."],
+ [7,"Fri","polignano","espresso","Home","35 minutes to Bari airport."]
+];
+const PH=(f,w,h,a)=>({f,w,h,a});
+const CITIES=[
+ {id:"bari",n:"Bari",k:"Days 1–2 · two nights",dek:"A port city with a walkable medieval old town and serious street food.",
+  m:{ph:[PH("bari-san-nicola",1800,1031,"The Romanesque front of the Basilica di San Nicola in Bari")],st:"orecchiette",cap:"San Nicola: pale Romanesque limestone, built to hold the saint's relics."},
+  f:[["plane","Arriving","The last airport train leaves at 23:33. After that, the taxi rank: about 20 minutes, €25–30, cash."],["bed","Stay","In or next to Bari Vecchia. Everything is walkable."],["sun","Weather","About 30° and sunny."]],
+  d:[["church","San Nicola","Relics of the saint who became Santa Claus."],["fork","Orecchiette in the doorways","Rolled by hand outside front doors. Buy a bag."],["fish","Crudo at the old port","Sea urchin and mussels, eaten standing."],["wave","The Lungomare","The seafront in late-afternoon light."],["spark","Largo Albicocca at dusk","Sgagliozze, fried polenta, for a couple of euros."]],
+  e:[["La Beaut","pick","Orecchiette con braciole and a glass of Primitivo."],["Caffè del Borgo","booked","Lunch facing the cathedral."],["Bahari","optional","Modern Pugliese, famous for its assassina. Shut Mondays."],["Al Pescatore","walkin","Seafood by the castle. Get the crudo."],["Wine Bar Tranquillo","optional","Tiny, on Strada del Carmine."],["Magda","walkin","Focaccia by the station. Buy extra for the flight home."],["Largo Albicocca","walkin","Sgagliozze and popizze at dusk."]],
+  t:"Santa Rita's famous focaccia is shut on Sundays. Magda, by the station, is the stand-in."},
+ {id:"monopoli",n:"Monopoli",alt:1,k:"Day 3 · lunch stop",dek:"A working harbour halfway down the coast: an easy lunch on the train south.",
+  m:{spot:"boat"},
+  f:[["train","Getting there","Trenitalia from Bari, then on to Ostuni the same afternoon."]],
+  d:[["boat","The old harbour","Small blue fishing boats moored under the old town."],["castle","Castello di Carlo V","A castle built into the sea wall."],["wave","Swim from the rocks","Flat limestone ledges by the old town."]],
+  e:[["La Locanda dei Mercanti","walkin","Seafood lunch. Opens at 12:30 and queues fast."],["Coppino","walkin","Orecchiette, all day."],["Al Vicoletto","walkin","Seafood pasta for two."],["Osteria Perricci","optional","Family-run, by the harbour."]],
+  t:"La Locanda dei Mercanti queues from the moment it opens. Be there by 12:20."},
+ {id:"ostuni",n:"Ostuni",k:"Days 3–6 · three nights",dek:"The white town on the hill, and the base for everything inland.",
+  m:{spot:"ostuni"},
+  f:[["bed","Stay","Maja Ostuni."],["train","From here","Lecce is 45 minutes by train. Polignano is about an hour, changing at Bari."],["sun","Weather","About 31°."]],
+  d:[["town","The cathedral terrace","Climb up for golden hour."],["spark","Piazza della Libertà","Aperitivo once the sun drops."],["fork","Nonna Ia at lunch","A grandmother's front room. The kitchen closes early at night, so go at midday."]],
+  e:[["Spessite","pick","Home cooking and a sunset view. Shut Wednesdays."],["Osteria Da Nonna Ia","pick","Cheap and traditional. Go at lunch."],["Datterino Giallo","walkin","Wood-fired pizza, served late."],["Piazzetta Cattedrale","booked","Michelin Bib Gourmand."],["Sapere e Sapori","optional","Live guitar, good orecchiette. Shut Wednesdays."],["Osteria Nascosta","optional","Order the risotto."],["Osteria del Tempo Perso","walkin","Famous cave oven. Pricey."]],
+  t:"Small kitchens can stop cooking at 10, even with a full room. Sit down by 8:30."},
+ {id:"lecce",n:"Lecce",alt:1,k:"Day 4 · day trip from Ostuni",dek:"Southern baroque, carved so densely the churches look iced.",
+  m:{ph:[PH("baroque-altar",1100,1319,"A gilded baroque altar with twisted columns and cherubs"),PH("baroque-saint",1100,1467,"A carved stone saint in a niche on a baroque façade at dusk")],st:"pasticciotto",cap:"Southern baroque, inside and out."},
+  f:[["train","Getting there","45 minutes each way by train from Ostuni."]],
+  d:[["coffee","Caffè leccese","Espresso over ice with almond milk, and a warm pasticciotto, at Caffè Alvino."],["church","Santa Croce","The busiest façade in a city of busy façades."],["castle","The Roman amphitheatre","Half dug out of Piazza Sant'Oronzo, the main square."]],
+  e:[["Le Zie","booked","The most traditional cooking in town."],["Tipico","booked","Small cave room, Salento food."],["Alle Due Corti","optional","Ciceri e tria and a record player."],["Dedo Osteria","optional","Seafood off the tourist drag. Shut Wednesdays."],["Caffè Alvino","walkin","Caffè leccese and pasticciotto."]],
+  t:""},
+ {id:"valle",n:"Valle d'Itria",k:"Day 5 · the car day",dek:"One day with a hire car: burrata for breakfast, trulli country, then a swim.",
+  m:{ph:[PH("alberobello-trulli",1600,669,"Conical stone trulli roofs in Alberobello under a blue sky")],st:"burrata",cap:"Alberobello. The roofs live up to the photos; the streets are a coach park."},
+  f:[["car","Car","A one-day manual hire from Ostuni."],["sun","Weather","31° and very hot. Plan a swim."]],
+  d:[["fork","Burrata for breakfast","An hour old and still warm. The best bite of the week."],["town","Skip Alberobello","We called it Disneyland Puglia."],["town","Locorotondo or Martina Franca instead","The same white stone, with a fraction of the coaches."],["wave","Spiaggia San Vito","A small cove near Polignano for the hottest hours."],["castle","Francavilla Fontana","Baroque lanes and a castle, no crowds."]],
+  e:[["Caseificio Lacarbonara Donato","pick","Burrata an hour old. Go early."],["Zio Pietro, Cisternino","walkin","Pick your meat at the counter; they grill it over coals."],["Bère Vecchie, Cisternino","walkin","Open daily. The lamb chops."]],
+  t:"Too hot? Cut a town, add a swim."},
+ {id:"polignano",n:"Polignano a Mare",alt:1,k:"Day 6 · the last night",dek:"A town built to the edge of a limestone cliff, with the sea straight underneath.",
+  m:{ph:[PH("polignano-bridge",1100,668,"The arched bridge over Lama Monachile in Polignano a Mare, with the sea beyond"),PH("polignano-cliff",1100,880,"Polignano a Mare's white houses on a limestone cliff above the Adriatic"),PH("cove",1100,688,"A rocky cove with clear water near Polignano")],st:"urchin",cap:"The bridge over Lama Monachile, the town on its cliff, and a calmer cove nearby."},
+  f:[["train","Getting there","From Ostuni, changing at Bari. About an hour."],["bed","Stay","Palazzo Cerese, with coves on the doorstep."],["plane","Leaving","35 minutes to Bari, then the airport line. Allow 75 minutes to the gate."]],
+  d:[["wave","Swim","Lama Monachile is the famous cove but gets rough; the lidos nearby are calmer."],["boat","The sea caves by boat","Message ahead to book a private trip."],["gelato","Gelato","Gran Caffè Comes, next door to dinner."],["coffee","One last espresso","Standing at the station bar on the way out."]],
+  e:[["Trattoria Comes","pick","Cavatelli e cozze. Tiny, so book a day ahead."],["Gran Caffè Comes","walkin","Gelato."],["Osteria di Chichibio","walkin","The smartest fish in town."],["Casa Mia","walkin","Old-town seafood pasta."]],
+  t:"Wear water shoes. There are sea urchins, and the spines hurt."}
+];
+const MORE=[
+ ["Further south","Otranto","Clear water and a 12th-century Tree of Life mosaic."],
+ ["On the coast","Egnazia","Seaside ruins and original Via Traiana paving."],
+ ["With a car","A masseria lunch","Il Frantoio, outside Ostuni, on an olive estate."],
+ ["On a cooler day","Torre Guaceto","A beach in a nature reserve. Bring water."],
+ ["A table to save","Silvè, Fasano","Mother and son, eight tables, no menu."],
+ ["A different trip","The Caravaggio trail","Naples, Malta, Sicily: the paintings he made on the run."]
+];
+const GO=[
+ ["Pack",[["Broken-in sandals","for cobbles"],["Water shoes","for rocks and urchins"],["A linen layer","for churches and train air-con"],["A soft bag","station steps hate wheels"],["High-SPF sunscreen","most days top 30°"]]],
+ ["Sort before you fly",[["Cash","street food and night taxis"],["WhatsApp","small places book by message"],["The Trenitalia app","almost every train here"],["Offline maps","old-town lanes kill signal"],["A two-pin adapter","Italian sockets"]]]
+];
+const NOTES=[
+ ["coral-wall","A coral-painted wall with mosaic panels",[["Terracotta","#BF4F2C"]]],
+ ["ochre-shutters","Ochre and grey houses with green shutters",[["Ochre","#E3B25C"],["Shutter green","#2D7566"]]],
+ ["honey-church","A baroque church front in honey-coloured stone",[["Honey limestone","#E3CBA0"]]],
+ ["coral-lane","A narrow lane between a coral wall and pale stone",[["Coral","#E8A08A"],["Whitewash","#FBF9F4"]]],
+ ["carved-balcony","A stone balcony carved with animals above green doors",[["Carved stone","#CBAB78"]]],
+ ["red-palazzo","A red palazzo with cream stone trim and iron balconies",[["Terracotta","#BF4F2C"],["Shutter green","#2D7566"]]]
+];
+
+/* ---------- render ---------- */
+$("weeklist").innerHTML=WEEK.map(([n,d,id,s,t,x])=>`<li style="--c:${CC[id]}"><a href="#${id}"><span class="sp">${spot(s)}</span><span class="n">${n}</span><span><b>${t}</b><span class="d">${d} · ${x}</span></span><span class="ar">→</span></a></li>`).join("");
+const img=p=>`<img src="img/${p.f}.jpg" width="${p.w}" height="${p.h}" alt="${p.a}" loading="lazy" decoding="async">`;
+const media=m=>m.ph?`<figure class="media n${m.ph.length}"><div class="ph">${m.ph.map(img).join("")}</div><figcaption>${m.cap}</figcaption></figure>`:`<div class="media draw"><div class="sp">${spot(m.spot)}</div></div>`;
+const dish=([n,s,p])=>`<div class="dish"><div class="l1"><b>${s==="pick"?"<em>★</em>":""}${n}</b><span class="dots"></span><span class="tag ${s}">${TAG[s]}</span></div><p>${p}</p></div>`;
+$("cities").innerHTML=CITIES.map(c=>`<section class="city${c.alt?" alt":""}" id="${c.id}" style="--c:${CC[c.id]}"><div class="w">
+ <div class="ch"><div><p class="k"><i></i>${c.k}</p><h2>${c.n}</h2><p class="dek">${c.dek}</p><dl class="kf">${c.f.map(([i,l,v])=>`<dt>${ic(i,17)}${l}</dt><dd>${v}</dd>`).join("")}</dl></div>${media(c.m)}</div>
+ <div class="cb"><div><h3>Do</h3><ul class="do">${c.d.map(([i,a,b])=>`<li>${ic(i)}<p><b>${a}</b><span>${b}</span></p></li>`).join("")}</ul></div><div><h3>Eat <small>${c.e.length} places</small></h3>${c.e.map(dish).join("")}</div></div>
+ ${c.t?`<p class="tipq">${c.t}</p>`:""}
+</div></section>`).join("");
+$("more").innerHTML=MORE.map(([g,n,p])=>`<li><small>${g}</small><h3>${n}</h3><p>${p}</p></li>`).join("");
+$("gobody").innerHTML=GO.map(([h,items])=>`<div><h3>${h}</h3><ul>${items.map(([a,b])=>`<li><b>${a}</b> <span>${b}</span></li>`).join("")}</ul></div>`).join("");
+$("notes").innerHTML=NOTES.map(([f,a,sw])=>`<figure style="margin:0"><img src="img/${f}.jpg" alt="${a}" loading="lazy" decoding="async"><figcaption class="sw">${sw.map(([n,h])=>`<span><i style="background:${h}"></i><b>${n}</b> <em>${h}</em></span>`).join("")}</figcaption></figure>`).join("");
+document.querySelectorAll("[data-spot]").forEach(el=>{el.innerHTML=spot(el.dataset.spot)});
+
+/* map */
+const DOTS=[["Bari",58,38,"bari",8,-4,0],["Polignano",82,60,"polignano",8,2,0],["Monopoli",90,72,"monopoli",7,3,1],["Valle d'Itria",72,84,"valle",-34,-5,1],["Ostuni",92,92,"ostuni",7,2,0],["Lecce",138,128,"lecce",7,2,1]];
+const CO=[[60,0],[92,56],[120,104],[150,150]];
+const cxy=y=>{for(let i=0;i<3;i++){const a=CO[i],b=CO[i+1];if(y<=b[1])return a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1])}return 150};
+let olv="";for(let y=6;y<148;y+=8)for(let x=4;x<150;x+=8){const jx=x+3*Math.sin(x*7.1+y*3.3),jy=y+3*Math.cos(x*2.7+y*5.9);if(jx<cxy(jy)-7&&(x*13+y*7)%3)olv+=`<circle class="olv-d" cx="${jx.toFixed(1)}" cy="${jy.toFixed(1)}" r="1"/>`}
+let rip="";[[110,20],[130,32],[150,16],[118,60],[142,74],[156,98],[134,120],[160,132],[104,38]].forEach(([x,y])=>{rip+=`<path class="rip" d="M${x} ${y}q3-2 6 0t6 0"/>`});
+$("map").innerHTML=`<svg viewBox="0 0 170 150" role="img" aria-label="Map of the route from Bari to Ostuni and Polignano a Mare">
+ <rect class="land" width="170" height="150"/>${olv}
+ <path class="msea" d="M60 0C66 20 80 38 92 56C100 70 106 86 120 104C130 118 142 130 150 150L170 150L170 0Z"/>${rip}
+ <path class="coast" d="M60 0C66 20 80 38 92 56C100 70 106 86 120 104C130 118 142 130 150 150"/>
+ <text class="sea-l" x="104" y="30" font-size="7" transform="rotate(14 104 30)">Mare Adriatico</text>
+ <g transform="translate(128 86) scale(.16)"><path class="f-b" d="M0 10L100 10L90 28L10 28Z"/><path class="f-w" d="M0 10L100 10L98 15L2 15Z"/><rect class="f-w" x="38" y="0" width="24" height="10"/></g>
+ <g transform="translate(12 16)"><path d="M0 7L3 -2L6 7L3 5Z" style="fill:var(--ink)"/><text x="0.6" y="-4" font-size="5" font-weight="600">N</text></g>
+ <polyline class="rt" points="58,38 90,72 92,92 82,60 58,38"/>
+ <path class="car" d="M92 92L72 84L80 62"/>
+ <path class="rt" d="M92 92L138 128" style="stroke-dasharray:1 2.5"/>
+ ${DOTS.map(([n,x,y,id,dx,dy,s])=>`<circle class="dot" data-b="${id}" cx="${x}" cy="${y}" r="${s?3:4.2}" style="fill:${CC[id]}"/><text x="${x+dx}" y="${y+dy}" font-size="${s?6:8}" font-weight="${s?400:600}">${n}</text>`).join("")}
+</svg>`;
+document.querySelectorAll(".dot[data-b]").forEach(c=>c.addEventListener("click",()=>$(c.dataset.b).scrollIntoView({block:"start"})));
+}
 </script>
 </body>
 </html>
