@@ -45,7 +45,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--brand); outline
 /* header */
 .masthead { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); padding-top: var(--space-3); padding-bottom: var(--space-2); border-bottom: 1px solid var(--hairline); }
 .wordmark { font-family: var(--font-display); font-size: 30px; line-height: 1; color: var(--ink); text-decoration: none; }
+.wordmark { margin: 0; }
+.wordmark > a { color: var(--ink); text-decoration: none; }
 .wordmark span { font-family: var(--font-sans); font-size: 15px; color: var(--muted); margin-left: var(--space-1); }
+.wordmark span a { color: var(--muted); }
 .masthead nav ul { display: flex; gap: var(--space-3); }
 .masthead nav a { color: var(--ink); text-decoration: none; font-size: 15px; }
 .masthead nav a:hover { color: var(--brand); text-decoration: underline; }
@@ -107,6 +110,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--brand); outline
 .reads .title a::after { content: ""; position: absolute; inset: 0; }
 .reads li:hover .title a { color: var(--brand); text-decoration: underline; }
 .reads .small { text-align: right; }
+.items + .reads { margin-top: var(--space-4); }
+.reads .title a.inline, .reads p a { position: static; }
+.sched li:first-child { padding-top: 0; }
 
 /* skills index */
 .skills .group { margin-bottom: 0; padding-bottom: var(--space-4); }
@@ -122,8 +128,34 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--brand); outline
 .pub .h1 { margin-bottom: var(--space-2); }
 .pub p { max-width: 30em; margin-bottom: var(--space-2); }
 
+
+/* writing panels: the brand's colour fields */
+.panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.panel { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); min-height: 520px; border-radius: var(--radius-none); color: var(--ink); }
+.panel .btn { align-self: flex-start; margin-top: auto; }
+.p-cool { background: var(--cool); }
+.p-blush { background: var(--blush); }
+.p-brand { background: var(--brand); color: var(--on-brand); }
+.panel-kicker { font-size: 15px; line-height: 20px; }
+.panel-name { font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 4.4vw, 64px); line-height: 1; letter-spacing: -0.01em; overflow-wrap: break-word; min-width: 0; margin-top: var(--space-3); }
+.panel-line { font-family: var(--font-display); font-size: 24px; line-height: 32px; }
+.panel-body { max-width: 30em; }
+.btn-light { background: var(--on-brand); color: var(--brand); }
+.btn-light:hover { background: var(--sand); }
+.btn-light:active { background: var(--cool); }
+.p-brand a:focus-visible { outline-color: var(--on-brand); }
+.feature { background: var(--sand); }
+@media (max-width: 1000px) { .panels { grid-template-columns: 1fr; } .panel { min-height: 0; } .panel-name { margin-top: var(--space-2); } }
+
+
+/* emoji, as requested: a little more fun */
+.emo { display: inline-block; margin-right: 0.35em; font-style: normal; transition: transform 0.2s ease-out; }
+.item:hover .emo, .reads li:hover .emo, .skill-list li:hover .emo { transform: rotate(-12deg) scale(1.15); }
+.sk { display: inline-flex; align-items: baseline; }
+.panel-emo { display: block; font-size: 44px; line-height: 1; margin-bottom: var(--space-2); }
+
 /* close */
-.close { margin-top: var(--space-5); background: var(--brand); color: var(--on-brand); padding: var(--space-4) 0 var(--space-3); }
+.close { margin-top: var(--space-5); background: var(--ink); color: var(--on-brand); padding: var(--space-4) 0 var(--space-3); }
 .close-line { font-family: var(--font-display); font-size: clamp(28px, 3vw, 40px); line-height: 1.2; max-width: 22em; margin-bottom: var(--space-4); }
 .close-foot { display: flex; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; padding-top: var(--space-2); border-top: 1px solid currentColor; font-size: 15px; }
 .close a { color: var(--on-brand); }
@@ -159,10 +191,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--brand); outline
 
 <div class="wrap">
   <header class="masthead">
-    <a class="wordmark" href="./">claudefun<span>by Myra Nizami</span></a>
+    <p class="wordmark"><a href="./">claudefun</a><span>by <a href="https://myranizami.com">Myra Nizami</a></span></p>
     <nav aria-label="Sections">
       <ul>
         <li><a href="#tools">Tools</a></li>
+        <li><a href="#schedule">Automations</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#writing">Writing</a></li>
         <li><a href="https://github.com/miznizzz/claudefun">GitHub</a></li>
@@ -182,7 +215,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--brand); outline
     </div>
     <div class="count">
       <b>14</b>
-      <p>tools, trips, games and rabbit holes. Most of them work.</p>
+      <p>tools, trips, games and rabbit holes. Most of them work. ✨</p>
     </div>
   </section>
   </main>
@@ -193,7 +226,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--brand); outline
     <div class="win" aria-hidden="true"><iframe src="./finito/" loading="lazy" tabindex="-1" title="Preview of ¡Finito!"></iframe></div>
     <div class="feature-text">
       <p class="small">The newest one, December 2026</p>
-      <h2 class="h1" id="feature-title">¡Finito!</h2>
+      <h2 class="h1" id="feature-title">¡Finito! <span class="emo" aria-hidden="true">🌵</span></h2>
       <p>México, after the fact: an art book in five inks, each colour taken from one of my photos. Every place we tried, day by day, and my questions from the trip answered properly, from Frida's trademark to why the aliens didn't build Chichén Itzá.</p>
       <p><a href="./finito/">Open the book</a></p>
     </div>
@@ -209,59 +242,65 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--brand); outline
     </div>
 
     <div class="group">
-      <h3 class="h2">Trips</h3>
-      <div class="items c2">
+      <h3 class="h2"><span class="emo" aria-hidden="true">✈️</span> Trips and places</h3>
+      <div class="items c3">
         <article class="item">
           <div class="win" aria-hidden="true"><iframe src="./madrid/" loading="lazy" tabindex="-1" title=""></iframe></div>
-          <h4 class="h3"><a href="./madrid/">Three days of caliphs</a></h4>
+          <h4 class="h3"><span class="emo" aria-hidden="true">🕌</span><a href="./madrid/">Three days of caliphs</a></h4>
           <p>Madrid with my parents, plus day trips to the great mosque of Córdoba and the Aljafería in Zaragoza. Train times, lunch bookings and a no-pork phrase card for the bar.</p>
           <p class="small">October 2026</p>
         </article>
         <article class="item">
           <div class="win" aria-hidden="true"><iframe src="./puglia-trip/" loading="lazy" tabindex="-1" title=""></iframe></div>
-          <h4 class="h3"><a href="./puglia-trip/">Puglia</a></h4>
+          <h4 class="h3"><span class="emo" aria-hidden="true">🍋</span><a href="./puglia-trip/">Puglia</a></h4>
           <p>An opinionated plan for the heel of Italy, with a recap of how it went written after we got home.</p>
           <p class="small">August and September 2026</p>
         </article>
         <article class="item">
           <div class="win" aria-hidden="true"><iframe src="./tunisia-trip/" loading="lazy" tabindex="-1" title=""></iframe></div>
-          <h4 class="h3"><a href="./tunisia-trip/">Tunisia</a></h4>
+          <h4 class="h3"><span class="emo" aria-hidden="true">🐪</span><a href="./tunisia-trip/">Tunisia</a></h4>
           <p>Nine days: the Tunis medina, the Roman town at Dougga, a Sahara camp, El Jem and Sidi Bou Saïd.</p>
           <p class="small">May 2026</p>
         </article>
-        <article class="item">
+        <article class="item wide">
           <div class="win" aria-hidden="true"><iframe src="./travel-tracker/" loading="lazy" tabindex="-1" title=""></iframe></div>
-          <h4 class="h3"><a href="./travel-tracker/">The Grand Tour</a></h4>
+          <h4 class="h3"><span class="emo" aria-hidden="true">🗺️</span><a href="./travel-tracker/">The Grand Tour</a></h4>
           <p>Every country I've been to or want to: a world map, city checklists, the trip pipeline and passport stamps. Yours saves in your browser.</p>
           <p class="small">Tracker</p>
+        </article>
+        <article class="item">
+          <div class="win" aria-hidden="true"><iframe src="./peckham-deals/" loading="lazy" tabindex="-1" title=""></iframe></div>
+          <h4 class="h3"><span class="emo" aria-hidden="true">🌮</span><a href="./peckham-deals/">Peckham Deals Board</a></h4>
+          <p>Cheap eats in SE15, filtered by day, budget and meal. Spot a new one on a walk and add it to the board.</p>
+          <p class="small">Tool</p>
         </article>
       </div>
     </div>
 
     <div class="group">
-      <h3 class="h2">Oracles and rituals</h3>
+      <h3 class="h2"><span class="emo" aria-hidden="true">🔮</span> Oracles and folklore</h3>
       <div class="items c4">
         <article class="item">
           <div class="win tall" aria-hidden="true"><iframe src="https://claudefun.vercel.app/feral-horoscope/" loading="lazy" tabindex="-1" title=""></iframe></div>
-          <h4 class="h3"><a href="https://claudefun.vercel.app/feral-horoscope/">Feral Horoscope</a></h4>
+          <h4 class="h3"><span class="emo" aria-hidden="true">🌙</span><a href="https://claudefun.vercel.app/feral-horoscope/">Feral Horoscope</a></h4>
           <p>Your sign, your mood and one thing that happened today. Back comes a horoscope that tells you what to do.</p>
           <p class="small">Runs on the Claude API</p>
         </article>
         <article class="item">
           <div class="win tall" aria-hidden="true"><iframe src="https://claudefun.vercel.app/8-ball/" loading="lazy" tabindex="-1" title=""></iframe></div>
-          <h4 class="h3"><a href="https://claudefun.vercel.app/8-ball/">8-Ball Oracle</a></h4>
+          <h4 class="h3"><span class="emo" aria-hidden="true">🎱</span><a href="https://claudefun.vercel.app/8-ball/">8-Ball Oracle</a></h4>
           <p>Ask the void. Get a verdict, a sharp answer and a dry footnote. Mystical, but with an MBA.</p>
           <p class="small">Runs on the Claude API</p>
         </article>
         <article class="item">
           <div class="win tall" aria-hidden="true"><iframe src="./dreadship-oracle/" loading="lazy" tabindex="-1" title=""></iframe></div>
-          <h4 class="h3"><a href="./dreadship-oracle/">Dreadship Oracle</a></h4>
+          <h4 class="h3"><span class="emo" aria-hidden="true">🃏</span><a href="./dreadship-oracle/">Dreadship Oracle</a></h4>
           <p>Draw three cards and write about the one you avoided. Reflection that isn't wellness content.</p>
           <p class="small">Journal</p>
         </article>
         <article class="item">
           <div class="win tall" aria-hidden="true"><iframe src="./dual-sunday/" loading="lazy" tabindex="-1" title=""></iframe></div>
-          <h4 class="h3"><a href="./dual-sunday/">Dual Sunday Spell Drop™</a></h4>
+          <h4 class="h3"><span class="emo" aria-hidden="true">🕯️</span><a href="./dual-sunday/">Dual Sunday Spell Drop™</a></h4>
           <p>Sunday morning sets the week's bearing. Sunday evening reads the evidence. The moon phase is live.</p>
           <p class="small">Weekly planner</p>
         </article>
@@ -269,41 +308,57 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--brand); outline
     </div>
 
     <div class="group">
-      <h3 class="h2">Games and stories</h3>
+      <h3 class="h2"><span class="emo" aria-hidden="true">🕹️</span> Games and stories</h3>
       <div class="items c2">
         <article class="item">
           <div class="win" aria-hidden="true"><iframe src="./elsewhere/" loading="lazy" tabindex="-1" title=""></iframe></div>
-          <h4 class="h3"><a href="./elsewhere/">Elsewhere</a></h4>
+          <h4 class="h3"><span class="emo" aria-hidden="true">🎶</span><a href="./elsewhere/">Elsewhere</a></h4>
           <p>A small game in three worlds. The map is fading, and you bring each place's song back by talking to the people who live there. Watch out for the man with the green umbrella.</p>
           <p class="small">Namibia, Thailand, Laos</p>
         </article>
         <article class="item">
           <div class="win" aria-hidden="true"><iframe src="./little-wendle/" loading="lazy" tabindex="-1" title=""></iframe></div>
-          <h4 class="h3"><a href="./little-wendle/">The Marrow Show Murder</a></h4>
+          <h4 class="h3"><span class="emo" aria-hidden="true">🔍</span><a href="./little-wendle/">The Marrow Show Murder</a></h4>
           <p>A three-time marrow champion is found dead in the vestry of St Aldric's. Read the timeline, question the suspects, name the killer.</p>
           <p class="small">From my weekly mystery cases</p>
         </article>
       </div>
-    </div>
-
-    <div class="group">
-      <h3 class="h2">London</h3>
       <ol class="reads">
         <li>
-          <p class="title"><a href="./shoe-in-the-chimney/">The Shoe in the Chimney</a></p>
+          <p class="title"><span class="emo" aria-hidden="true">👞</span><a href="./shoe-in-the-chimney/">The Shoe in the Chimney</a></p>
           <p>Why people in Britain bricked worn-out shoes into their houses for six hundred years, and why builders still find them.</p>
-          <p class="small">Rabbit hole, December 2026</p>
+          <p class="small">Monthly rabbit hole, December 2026</p>
         </li>
         <li>
-          <p class="title"><a href="./fake-stone-of-lambeth/">The Fake Stone of Lambeth</a></p>
+          <p class="title"><span class="emo" aria-hidden="true">🦁</span><a href="./fake-stone-of-lambeth/">The Fake Stone of Lambeth</a></p>
           <p>Half of Georgian London's stone lions are pottery, made by a woman everyone called Mrs. You walk past her biggest cat on Westminster Bridge.</p>
-          <p class="small">Rabbit hole, November 2026</p>
+          <p class="small">Monthly rabbit hole, November 2026</p>
         </li>
-        <li>
-          <p class="title"><a href="./peckham-deals/">Peckham Deals Board</a></p>
-          <p>Cheap eats in SE15, filtered by day, budget and meal. Spot a new one on a walk and add it to the board.</p>
-          <p class="small">Tool</p>
-        </li>
+      </ol>
+    </div>
+
+  </section>
+
+  <section class="section" id="schedule" aria-labelledby="schedule-title">
+    <p class="eyebrow">On a schedule</p>
+    <div class="section-head">
+      <h2 class="h1" id="schedule-title">Things that turn up on their own</h2>
+      <p>Not everything here is a page. These are scheduled runs: Claude writes each one fresh and sends it as a message, a playlist or a page. They're text for now, so here's what lands and when.</p>
+    </div>
+    <div class="group">
+      <h3 class="h2"><span class="emo" aria-hidden="true">🌅</span> Every day</h3>
+      <ol class="reads sched">
+        <li><p class="title"><span class="emo" aria-hidden="true">☕</span>Subah ki Chai</p><p>A morning story in Urdu script, for practising reading. One episode a day: right now a jinn who wakes up somewhere new in Pakistan each time, with real history, a mock news bulletin and a sher to finish.</p><p class="small">Every morning</p></li>
+        <li><p class="title"><span class="emo" aria-hidden="true">🫧</span>The Night-Before Heads-Up</p><p>An evening note about tomorrow, gaps to breathe in, and one Mexican Spanish phrase I haven't had before.</p><p class="small">Every evening</p></li>
+      </ol>
+    </div>
+    <div class="group">
+      <h3 class="h2"><span class="emo" aria-hidden="true">🗓️</span> Every week, every month</h3>
+      <ol class="reads sched">
+        <li><p class="title"><span class="emo" aria-hidden="true">🕵️‍♀️</span>The weekly murder mystery</p><p>Exhibits drop through the week, the accusation is due on Sunday. Cases now link into a season. <a href="./little-wendle/">The Marrow Show Murder</a> was one of them.</p><p class="small">Weekly</p></li>
+        <li><p class="title"><span class="emo" aria-hidden="true">💌</span>Postcard from the vents</p><p>A myth from somewhere in the world, from Guyana's Ol' Higue to the Pontianak, and one stupid question.</p><p class="small">Sundays</p></li>
+        <li><p class="title"><span class="emo" aria-hidden="true">💿</span>Friday Soundtrack Drop</p><p>A Spotify playlist that stretches somewhere new every week: Ethio-jazz, Peruvian chicha, Japanese ambient, qawwali electronics.</p><p class="small">Fridays</p></li>
+        <li><p class="title"><span class="emo" aria-hidden="true">🐇</span>Monthly Rabbit Hole</p><p>One strange piece of history, written up as a page. The shoe and the fake stone above came from here.</p><p class="small">First of the month</p></li>
       </ol>
     </div>
   </section>
@@ -316,56 +371,67 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--brand); outline
     </div>
 
     <div class="group">
-      <h3 class="h2">How Claude works with you</h3>
+      <h3 class="h2"><span class="emo" aria-hidden="true">🧠</span> How Claude works with you</h3>
       <ul class="skill-list">
-        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/answer-quality">Answer Quality</a><span>Looks things up before asking, puts the answer first, stays in scope, shows its logic when it matters, and fixes mistakes properly. Six old skills in one.</span></li>
-        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/context-keeper">Context Keeper</a><span>A one-minute primer on what's live before you start, and a memory that stays accurate. Replaces Session Primer and Memory Curator.</span></li>
-        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/prompt-architect">Prompt Architect</a><span>Turns a vague prompt into one that gets a better answer.</span></li>
-        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/personal-lexicon-keeper">Personal Lexicon Keeper</a><span>Keeps your own words for things instead of swapping in AI-speak.</span></li>
+        <li><span class="sk"><span class="emo" aria-hidden="true">✅</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/answer-quality">Answer Quality</a></span><span>Looks things up before asking, puts the answer first, stays in scope, shows its logic when it matters, and fixes mistakes properly. Six old skills in one.</span></li>
+        <li><span class="sk"><span class="emo" aria-hidden="true">🧭</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/context-keeper">Context Keeper</a></span><span>A one-minute primer on what's live before you start, and a memory that stays accurate. Replaces Session Primer and Memory Curator.</span></li>
+        <li><span class="sk"><span class="emo" aria-hidden="true">🏗️</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/prompt-architect">Prompt Architect</a></span><span>Turns a vague prompt into one that gets a better answer.</span></li>
+        <li><span class="sk"><span class="emo" aria-hidden="true">📖</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/personal-lexicon-keeper">Personal Lexicon Keeper</a></span><span>Keeps your own words for things instead of swapping in AI-speak.</span></li>
       </ul>
     </div>
 
     <div class="group">
-      <h3 class="h2">Thinking and feeling</h3>
+      <h3 class="h2"><span class="emo" aria-hidden="true">💭</span> Thinking and feeling</h3>
       <ul class="skill-list">
-        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/decision-desk">Decision Desk</a><span>Five modes for a decision: a long-term frame, a fork simulation, a devil's advocate, a money check and a Mirror that interrupts loops. Replaces the Contrarian, Parallel Lives and Future Frame.</span></li>
-        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/in-my-corner">In My Corner</a><span>Support when you say you're struggling, hype with receipts when you doubt yourself, and a Witness that reflects your patterns back. Grounded delulu, on clear signals only.</span></li>
+        <li><span class="sk"><span class="emo" aria-hidden="true">⚖️</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/decision-desk">Decision Desk</a></span><span>Five modes for a decision: a long-term frame, a fork simulation, a devil's advocate, a money check and a Mirror that interrupts loops. Replaces the Contrarian, Parallel Lives and Future Frame.</span></li>
+        <li><span class="sk"><span class="emo" aria-hidden="true">🥊</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/in-my-corner">In My Corner</a></span><span>Support when you say you're struggling, hype with receipts when you doubt yourself, and a Witness that reflects your patterns back. Grounded delulu, on clear signals only.</span></li>
       </ul>
     </div>
 
     <div class="group">
-      <h3 class="h2">Body and energy</h3>
+      <h3 class="h2"><span class="emo" aria-hidden="true">🔋</span> Body and energy</h3>
       <ul class="skill-list">
-        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/health-safety-optimizer">Health Safety Optimizer</a><span>A safety check against your own profile before any health suggestion gets made, and a clear line on when to see a professional.</span></li>
-        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/cognitive-load-balancer">Cognitive Load Balancer</a><span>Matches each task to the hours when you actually have the energy for it.</span></li>
-        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/dr-candid-workout-planner">Dr. Candid Workout Planner</a><span>Plans the week's workouts around your trainer, after asking what your week really looks like.</span></li>
+        <li><span class="sk"><span class="emo" aria-hidden="true">🛡️</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/health-safety-optimizer">Health Safety Optimizer</a></span><span>A safety check against your own profile before any health suggestion gets made, and a clear line on when to see a professional.</span></li>
+        <li><span class="sk"><span class="emo" aria-hidden="true">⏳</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/cognitive-load-balancer">Cognitive Load Balancer</a></span><span>Matches each task to the hours when you actually have the energy for it.</span></li>
+        <li><span class="sk"><span class="emo" aria-hidden="true">💪</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/dr-candid-workout-planner">Dr. Candid Workout Planner</a></span><span>Plans the week's workouts around your trainer, after asking what your week really looks like.</span></li>
       </ul>
     </div>
 
     <div class="group">
-      <h3 class="h2">Work and creative</h3>
+      <h3 class="h2"><span class="emo" aria-hidden="true">💼</span> Work and creative</h3>
       <ul class="skill-list">
-        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/the-anthropologist">The Anthropologist</a><span>Turns something you noticed into a properly framed cultural insight.</span></li>
-        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/the-consultant-architect">The Consultant Architect</a><span>Positioning, pricing and pitching for independent consultants.</span></li>
-        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/content-multiplier">Content Multiplier</a><span>Takes one piece of writing to several channels without losing your voice.</span></li>
-        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/creative-constraint-generator">Creative Constraint Generator</a><span>One slightly uncomfortable rule to get you unstuck. That's the point.</span></li>
+        <li><span class="sk"><span class="emo" aria-hidden="true">👁️</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/the-anthropologist">The Anthropologist</a></span><span>Turns something you noticed into a properly framed cultural insight.</span></li>
+        <li><span class="sk"><span class="emo" aria-hidden="true">📈</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/the-consultant-architect">The Consultant Architect</a></span><span>Positioning, pricing and pitching for independent consultants.</span></li>
+        <li><span class="sk"><span class="emo" aria-hidden="true">📡</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/content-multiplier">Content Multiplier</a></span><span>Takes one piece of writing to several channels without losing your voice.</span></li>
+        <li><span class="sk"><span class="emo" aria-hidden="true">🎲</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/creative-constraint-generator">Creative Constraint Generator</a></span><span>One slightly uncomfortable rule to get you unstuck. That's the point.</span></li>
       </ul>
     </div>
   </section>
 
   <section class="section" id="writing" aria-labelledby="writing-title">
-    <p class="eyebrow">The writing</p>
-    <h2 class="visually-hidden" id="writing-title">Writing</h2>
-    <div class="pubs">
-      <article class="pub">
-        <h3 class="h1">QualiTEA Thoughts</h3>
-        <p>On the craft of qualitative research, written from the inside for researchers and the people who hire them.</p>
-        <a href="https://qualiteathoughts.substack.com">Read QualiTEA Thoughts</a>
+    <p class="eyebrow">The writing, and the day job</p>
+    <h2 class="visually-hidden" id="writing-title">Writing and research</h2>
+    <div class="panels">
+      <article class="panel p-cool">
+        <p class="panel-kicker">Substack</p>
+        <h3 class="panel-name"><span class="panel-emo" aria-hidden="true">🍵</span>QualiTEA Thoughts</h3>
+        <p class="panel-line">The craft of qualitative research, written from the inside.</p>
+        <p class="panel-body">For researchers and the people who hire them: what actually happens in the room, how insight gets made, and how AI is changing the job.</p>
+        <a class="btn" href="https://qualiteathoughts.substack.com">Read QualiTEA Thoughts</a>
       </article>
-      <article class="pub">
-        <h3 class="h1">Baseerat</h3>
-        <p>Essays that read pop culture as sociology: how people behave, and what it says about them.</p>
-        <a href="https://baseerat.substack.com">Read Baseerat</a>
+      <article class="panel p-blush">
+        <p class="panel-kicker">Substack</p>
+        <h3 class="panel-name"><span class="panel-emo" aria-hidden="true">🪞</span>Baseerat</h3>
+        <p class="panel-line">Pop culture, read as sociology.</p>
+        <p class="panel-body">Essays on how people behave and what it says about them: the shows, the songs, the trends, and the patterns underneath.</p>
+        <a class="btn" href="https://baseerat.substack.com">Read Baseerat</a>
+      </article>
+      <article class="panel p-brand">
+        <p class="panel-kicker">The research practice</p>
+        <h3 class="panel-name"><span class="panel-emo" aria-hidden="true">✨</span>Myra Nizami</h3>
+        <p class="panel-line">Qualitative research, with no fluff or filler.</p>
+        <p class="panel-body">When I'm not building toys with Claude, I run research for brands that want to know what people actually mean. Methods, case studies and how to work with me are on my site.</p>
+        <a class="btn btn-light" href="https://myranizami.com">Visit myranizami.com</a>
       </article>
     </div>
   </section>
@@ -373,7 +439,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--brand); outline
 
 <footer class="close">
   <div class="wrap">
-    <p class="close-line">Built by a qualitative researcher who got carried away with Claude.</p>
+    <p class="close-line">Built by a qualitative researcher who got a bit carried away with Claude. 🪄 The research itself lives at <a href="https://myranizami.com">myranizami.com</a>.</p>
     <div class="close-foot">
       <ul>
         <li><a href="https://myranizami.com">myranizami.com</a></li>
