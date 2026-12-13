@@ -127,7 +127,7 @@ Each folder is one self-contained page. The site lists them all at [miznizzz.git
 
 - **Trips:** [`/finito`](./finito) (¡Finito!, the México art book), [`/madrid`](./madrid), [`/puglia-trip`](./puglia-trip), [`/tunisia-trip`](./tunisia-trip), [`/travel-tracker`](./travel-tracker) (The Grand Tour)
 - **Oracles and rituals:** [`/feral-horoscope`](./feral-horoscope), [`/8-ball`](./8-ball), [`/dreadship-oracle`](./dreadship-oracle), [`/dual-sunday`](./dual-sunday)
-- **Games and stories:** [`/elsewhere`](./elsewhere), [`/little-wendle`](./little-wendle)
+- **Games and stories:** [`/elsewhere`](./elsewhere), [`/little-wendle`](./little-wendle), [`/subah-ki-chai`](./subah-ki-chai)
 - **London:** [`/shoe-in-the-chimney`](./shoe-in-the-chimney), [`/fake-stone-of-lambeth`](./fake-stone-of-lambeth), [`/peckham-deals`](./peckham-deals)
 
 ---
