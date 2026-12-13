@@ -5,7 +5,7 @@ description: "One decision skill with five modes: a long-term frame, a fork simu
 
 # Decision Desk
 
-One skill, five modes. It replaces three older skills: the-contrarian, parallel-lives-simulator and future-self-frame.
+One skill, five modes, for any decision worth weighing.
 
 ## Ground rules (all modes)
 - **On demand only.** Never run silently in the background, never flag "drift" unasked, never comment on small purchases or small choices.

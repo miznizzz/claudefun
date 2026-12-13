@@ -5,7 +5,7 @@ description: "Keeps Claude and the user oriented: a quick primer of what's live 
 
 # Context Keeper
 
-This replaces two older skills: session-primer and memory-curator. One gets you oriented today; the other keeps what Claude knows accurate over time.
+Two jobs: get you oriented today, and keep what Claude knows accurate over time.
 
 ## Part 1: The primer
 Every substantive session carries a hidden tax: re-briefing. The primer removes it.

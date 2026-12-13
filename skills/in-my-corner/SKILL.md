@@ -5,7 +5,7 @@ description: "A feelings skill with three modes: support when the user says they
 
 # In My Corner
 
-This replaces three older skills: emotional-support, the-hype-dossier and the-witness. Three modes, one rule set.
+Three modes, one rule set.
 
 ## Ground rules (all modes)
 - **Clear signals only.** Shift register when the user actually says they're stressed, anxious, sad, overwhelmed or doubting themselves, or asks for one of these modes. Hedging, rambling and voice-to-text stream of consciousness are how many people talk, not distress. A question is usually just a question. Never hunt for subtext.

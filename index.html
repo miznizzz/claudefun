@@ -154,6 +154,26 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--brand); outline
 .sk { display: inline-flex; align-items: baseline; }
 .panel-emo { display: block; font-size: 44px; line-height: 1; margin-bottom: var(--space-2); }
 
+
+/* skills: name, what it does, what to say */
+.howto { grid-column: 7 / span 6; }
+.howto ol { list-style: none; counter-reset: step; margin: var(--space-2) 0; display: grid; gap: var(--space-1); }
+.howto li { counter-increment: step; display: grid; grid-template-columns: 32px 1fr; align-items: baseline; }
+.howto li::before { content: counter(step); font-family: var(--font-display); font-size: 24px; color: var(--brand); }
+.skills .group { border-top: 0; padding-top: 0; }
+.skills .group > .h2 { padding-top: var(--space-2); }
+.skills-grid { grid-column: 4 / span 9; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.skill { position: relative; display: flex; flex-direction: column; gap: var(--space-1); padding-top: var(--space-2); border-top: 2px solid var(--sand); }
+.skill:hover { border-top-color: var(--brand); }
+.skill .h3 a { color: var(--ink); text-decoration: none; }
+.skill .h3 a::after { content: ""; position: absolute; inset: 0; }
+.skill:hover .h3 a { color: var(--brand); text-decoration: underline; }
+.skill:hover .emo { transform: rotate(-12deg) scale(1.15); }
+.try { font-size: 15px; line-height: 22px; color: var(--deep); }
+@media (max-width: 1100px) { .skills-grid { grid-column: 1 / -1; } }
+@media (max-width: 860px) { .howto { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .skills-grid { grid-template-columns: 1fr; } }
+
 /* close */
 .close { margin-top: var(--space-5); background: var(--ink); color: var(--on-brand); padding: var(--space-4) 0 var(--space-3); }
 .close-line { font-family: var(--font-display); font-size: clamp(28px, 3vw, 40px); line-height: 1.2; max-width: 22em; margin-bottom: var(--space-4); }
@@ -367,44 +387,104 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--brand); outline
     <p class="eyebrow">The skills</p>
     <div class="section-head">
       <h2 class="h1" id="skills-title">Thirteen skills you can give Claude</h2>
-      <p>Each one is a folder on GitHub under the MIT licence. They started as things I needed myself, then got merged and stripped of anything personal, so the ones that need your details come with a short form to fill in privately.</p>
+      <div class="howto">
+        <p>Each one is a folder on GitHub, free under the MIT licence.</p>
+        <ol>
+          <li><span><b>Pick one</b> below and open its folder.</span></li>
+          <li><span><b>Add it</b> as a skill in Claude, or paste its SKILL.md into a project.</span></li>
+          <li><span><b>Say the phrase</b> under its name to set it off.</span></li>
+        </ol>
+        <p class="small">The body and work skills start with a short form for your own details. Fill that in privately.</p>
+      </div>
     </div>
 
     <div class="group">
       <h3 class="h2"><span class="emo" aria-hidden="true">🧠</span> How Claude works with you</h3>
-      <ul class="skill-list">
-        <li><span class="sk"><span class="emo" aria-hidden="true">✅</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/answer-quality">Answer Quality</a></span><span>Looks things up before asking, puts the answer first, stays in scope, shows its logic when it matters, and fixes mistakes properly. Six old skills in one.</span></li>
-        <li><span class="sk"><span class="emo" aria-hidden="true">🧭</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/context-keeper">Context Keeper</a></span><span>A one-minute primer on what's live before you start, and a memory that stays accurate. Replaces Session Primer and Memory Curator.</span></li>
-        <li><span class="sk"><span class="emo" aria-hidden="true">🏗️</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/prompt-architect">Prompt Architect</a></span><span>Turns a vague prompt into one that gets a better answer.</span></li>
-        <li><span class="sk"><span class="emo" aria-hidden="true">📖</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/personal-lexicon-keeper">Personal Lexicon Keeper</a></span><span>Keeps your own words for things instead of swapping in AI-speak.</span></li>
-      </ul>
+      <div class="skills-grid">
+        <article class="skill">
+          <h4 class="h3"><span class="emo" aria-hidden="true">✅</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/answer-quality">Answer Quality</a></h4>
+          <p>Looks things up before asking, answers first, stays in scope and fixes mistakes properly.</p>
+          <p class="try">Try: “check your work”</p>
+        </article>
+        <article class="skill">
+          <h4 class="h3"><span class="emo" aria-hidden="true">🧭</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/context-keeper">Context Keeper</a></h4>
+          <p>A one-minute briefing on what's live, and a memory that stays accurate.</p>
+          <p class="try">Try: “prime me”</p>
+        </article>
+        <article class="skill">
+          <h4 class="h3"><span class="emo" aria-hidden="true">🏗️</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/prompt-architect">Prompt Architect</a></h4>
+          <p>Turns a vague prompt into one that gets a better answer.</p>
+          <p class="try">Try: “help me prompt you”</p>
+        </article>
+        <article class="skill">
+          <h4 class="h3"><span class="emo" aria-hidden="true">📖</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/personal-lexicon-keeper">Personal Lexicon Keeper</a></h4>
+          <p>Uses your own words for things, never AI-speak.</p>
+          <p class="try">Try: “add this to my lexicon”</p>
+        </article>
+      </div>
     </div>
 
     <div class="group">
       <h3 class="h2"><span class="emo" aria-hidden="true">💭</span> Thinking and feeling</h3>
-      <ul class="skill-list">
-        <li><span class="sk"><span class="emo" aria-hidden="true">⚖️</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/decision-desk">Decision Desk</a></span><span>Five modes for a decision: a long-term frame, a fork simulation, a devil's advocate, a money check and a Mirror that interrupts loops. Replaces the Contrarian, Parallel Lives and Future Frame.</span></li>
-        <li><span class="sk"><span class="emo" aria-hidden="true">🥊</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/in-my-corner">In My Corner</a></span><span>Support when you say you're struggling, hype with receipts when you doubt yourself, and a Witness that reflects your patterns back. Grounded delulu, on clear signals only.</span></li>
-      </ul>
+      <div class="skills-grid">
+        <article class="skill">
+          <h4 class="h3"><span class="emo" aria-hidden="true">⚖️</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/decision-desk">Decision Desk</a></h4>
+          <p>Five ways to make a call: a long-term frame, a fork simulation, a devil's advocate, a money check and the Mirror.</p>
+          <p class="try">Try: “poke holes in this”</p>
+        </article>
+        <article class="skill">
+          <h4 class="h3"><span class="emo" aria-hidden="true">🥊</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/in-my-corner">In My Corner</a></h4>
+          <p>Support when it's hard, hype with receipts when you doubt yourself, and a Witness that reflects your patterns back.</p>
+          <p class="try">Try: “witness me”</p>
+        </article>
+      </div>
     </div>
 
     <div class="group">
       <h3 class="h2"><span class="emo" aria-hidden="true">🔋</span> Body and energy</h3>
-      <ul class="skill-list">
-        <li><span class="sk"><span class="emo" aria-hidden="true">🛡️</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/health-safety-optimizer">Health Safety Optimizer</a></span><span>A safety check against your own profile before any health suggestion gets made, and a clear line on when to see a professional.</span></li>
-        <li><span class="sk"><span class="emo" aria-hidden="true">⏳</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/cognitive-load-balancer">Cognitive Load Balancer</a></span><span>Matches each task to the hours when you actually have the energy for it.</span></li>
-        <li><span class="sk"><span class="emo" aria-hidden="true">💪</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/dr-candid-workout-planner">Dr. Candid Workout Planner</a></span><span>Plans the week's workouts around your trainer, after asking what your week really looks like.</span></li>
-      </ul>
+      <div class="skills-grid">
+        <article class="skill">
+          <h4 class="h3"><span class="emo" aria-hidden="true">🛡️</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/health-safety-optimizer">Health Safety Optimizer</a></h4>
+          <p>A safety check against your own profile before any health suggestion, and a clear line on when to see a professional.</p>
+          <p class="try">Try: “is this okay for me?”</p>
+        </article>
+        <article class="skill">
+          <h4 class="h3"><span class="emo" aria-hidden="true">⏳</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/cognitive-load-balancer">Cognitive Load Balancer</a></h4>
+          <p>Matches each task to the hours you actually have the energy for.</p>
+          <p class="try">Try: “what should I tackle first?”</p>
+        </article>
+        <article class="skill">
+          <h4 class="h3"><span class="emo" aria-hidden="true">💪</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/dr-candid-workout-planner">Dr. Candid Workout Planner</a></h4>
+          <p>A week of workouts planned around your trainer, after asking what your week looks like.</p>
+          <p class="try">Try: “plan next week”</p>
+        </article>
+      </div>
     </div>
 
     <div class="group">
       <h3 class="h2"><span class="emo" aria-hidden="true">💼</span> Work and creative</h3>
-      <ul class="skill-list">
-        <li><span class="sk"><span class="emo" aria-hidden="true">👁️</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/the-anthropologist">The Anthropologist</a></span><span>Turns something you noticed into a properly framed cultural insight.</span></li>
-        <li><span class="sk"><span class="emo" aria-hidden="true">📈</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/the-consultant-architect">The Consultant Architect</a></span><span>Positioning, pricing and pitching for independent consultants.</span></li>
-        <li><span class="sk"><span class="emo" aria-hidden="true">📡</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/content-multiplier">Content Multiplier</a></span><span>Takes one piece of writing to several channels without losing your voice.</span></li>
-        <li><span class="sk"><span class="emo" aria-hidden="true">🎲</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/creative-constraint-generator">Creative Constraint Generator</a></span><span>One slightly uncomfortable rule to get you unstuck. That's the point.</span></li>
-      </ul>
+      <div class="skills-grid">
+        <article class="skill">
+          <h4 class="h3"><span class="emo" aria-hidden="true">👁️</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/the-anthropologist">The Anthropologist</a></h4>
+          <p>Turns something you noticed into a properly framed cultural insight.</p>
+          <p class="try">Try: “I keep noticing…”</p>
+        </article>
+        <article class="skill">
+          <h4 class="h3"><span class="emo" aria-hidden="true">📈</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/the-consultant-architect">The Consultant Architect</a></h4>
+          <p>Positioning, pricing and pitching for independent consultants.</p>
+          <p class="try">Try: “what should I charge?”</p>
+        </article>
+        <article class="skill">
+          <h4 class="h3"><span class="emo" aria-hidden="true">📡</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/content-multiplier">Content Multiplier</a></h4>
+          <p>One piece of writing, out to several channels, voice intact.</p>
+          <p class="try">Try: “multiply this”</p>
+        </article>
+        <article class="skill">
+          <h4 class="h3"><span class="emo" aria-hidden="true">🎲</span><a href="https://github.com/miznizzz/claudefun/tree/main/skills/creative-constraint-generator">Creative Constraint Generator</a></h4>
+          <p>One slightly uncomfortable rule to get you unstuck.</p>
+          <p class="try">Try: “I'm stuck”</p>
+        </article>
+      </div>
     </div>
   </section>
 

@@ -5,7 +5,7 @@ description: "The quiet quality pass on every substantive answer: look things up
 
 # Answer Quality
 
-This replaces six older skills: response-optimisation, response-evaluation, reasoning-transparency, scope-creep-interceptor, self-improvement and proactive-research. They were always one habit: give the best answer in the fewest words, and own it when you miss.
+One habit: give the best answer in the fewest words, and own it when you miss.
 
 ## 1. Find it before you ask
 Research is the first move, not the fallback. Before answering, ask: what would make this meaningfully better, and can I find it without asking?

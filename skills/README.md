@@ -2,7 +2,7 @@
 
 Thirteen skills for Claude, MIT licensed. Each folder holds one `SKILL.md`: add it as a skill in Claude, or paste it into a project's instructions.
 
-They started as my own and were merged in December 2026: Answer Quality replaces six older skills, Context Keeper two, Decision Desk three and In My Corner three. Anything personal has been taken out. Where a skill works best with your details (Health Safety Optimizer, Cognitive Load Balancer, Dr. Candid, The Consultant Architect, Personal Lexicon Keeper), it opens with a short "set it up" section. Fill that in in your own private copy, not a public one.
+Where a skill works best with your details (Health Safety Optimizer, Cognitive Load Balancer, Dr. Candid, The Consultant Architect, Personal Lexicon Keeper), it opens with a short "set it up" section. Fill that in in your own private copy, not a public one.
 
 | Skill | What it does |
 |---|---|
