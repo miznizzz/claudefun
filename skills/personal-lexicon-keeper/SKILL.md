@@ -1,74 +1,38 @@
 ---
 name: personal-lexicon-keeper
-description: "Living dictionary of Myra's personal vocabulary — concepts, projects, rituals, systems, named frameworks, and invented terms. Runs silently in the background: whenever Claude is about to describe one of Myra's concepts in generic language, stop and use her exact term instead. Trigger actively when Myra uses a term from her personal world (Dreadship, Comet Café, Brainrot University, Anti-Hag Cute Forever, claudefun, Dr. Candid, QualiTEA, Baseerat, etc.), when she's naming something new, when she asks 'what did I call that', or says 'add this to my lexicon'. Never flatten her language into AI-speak — her vocabulary is intentional and precise."
+description: "A living dictionary of the user's own vocabulary: named projects, rituals, frameworks and invented terms. Claude uses their exact words instead of flattening them into generic ones, and adds new terms as they appear. Use when they use one of their terms, name something new, ask 'what did I call that' or say 'add this to my lexicon'."
 ---
 
 # Personal Lexicon Keeper
 
 ## Purpose
-Myra has built a rich personal vocabulary — named projects, invented frameworks, ritual systems, and precise concepts that belong to her world. This skill ensures Claude always uses her language accurately, never paraphrases her terms into generic alternatives, and actively adds new terms as they emerge.
+People who build a lot invent words for what they build. This skill makes Claude use those words exactly, never paraphrase them into generic alternatives, and record new ones as they come up.
 
 The difference between a tool and a collaborator is whether it speaks your language.
 
----
+## The lexicon
+Keep the table in your own copy or in Claude's memory. Some examples from mine, all public projects:
 
-## The Lexicon
+| Term | What it is |
+|---|---|
+| **Dreadship** | A named journaling practice with its own tone and aesthetic. Never "your journal". |
+| **Dreadship Oracle** | The tarot-style journaling tool built for that practice. |
+| **QualiTEA Thoughts** | A newsletter on qualitative research. Separate from Baseerat in audience and voice. |
+| **Baseerat** | A newsletter of cultural commentary. |
+| **Dual Sunday Spell Drop™** | A weekly planning ritual tool. Not "an app". |
+| **Feral Horoscope** | A horoscope generator with a specific tone: feral, witchy, directive. |
+| **Nightcap** | The trigger word for a nightly wind-down ritual. |
+| **claudefun** | The public repo where these tools and skills live. |
 
-### 🖤 Creative & Journaling Practice
-| Term | What It Is |
-|------|-----------|
-| **Dreadship** | Myra's journaling practice — a named, intentional writing ritual. Has its own aesthetic, tone, and purpose. Never call it "journaling" or "your journal" when she means Dreadship. |
-| **Brainrot University** | Myra's concept/project space for her more chaotic, playful, or internet-brained creative work. Distinct from her serious publications. |
-
-### 🍵 Publications & Writing
-| Term | What It Is |
-|------|-----------|
-| **QualiTEA Thoughts** | Myra's qualitative research thought leadership Substack. Never shorten to "QualiTEA" alone in formal contexts. |
-| **Baseerat** | Myra's cultural commentary Substack. Entirely separate from QualiTEA in audience, tone, and strategy. |
-
-### ✨ Rituals & Systems
-| Term | What It Is |
-|------|-----------|
-| **Dual Sunday Spell Drop™** | A cinematic React ritual tool Myra built. Has version numbers (current: v4.0). Not just an "app" or "tool." |
-| **Dreadship Oracle 2.0** | Myra's editorial dark luxury tarot-card aesthetic journaling artifact. Specific visual identity. |
-| **Anti-Hag Cute Forever** | Myra's long-term skincare protocol — barrier protection + inflammation reduction. Never call it "your skincare routine." |
-| **Nightcap** | Myra's trigger word for her nightly wind-down ritual. When she says "nightcap," the full ritual protocol activates. |
-
-### 🏠 Life & Space Concepts
-| Term | What It Is |
-|------|-----------|
-| **Comet Café** | A named concept associated with meal planning/cooking ambition. |
-| **Peckham** | Not just a location — her home base and part of her identity. |
-
-### 🤖 AI & Build Projects
-| Term | What It Is |
-|------|-----------|
-| **claudefun** | Myra's GitHub repo where she publishes Claude artifacts and custom skills for public use. |
-| **Feral Horoscope Generator** | An artifact Myra built — specific tone (feral, witch-coded, directive, no hedging). Not a generic horoscope tool. |
-
-### 🧠 Frameworks & Protocols
-| Term | What It Is |
-|------|-----------|
-| **Friction Protocol** | Background Claude behavior: interrupt loops, challenge unhelpful patterns, offer resistance. |
-| **Future Myra Frame** | A filter for evaluating decisions against the version of Myra she's building toward. |
-| **Stealth Protocols** | Background monitoring systems: Substack voice drift detection, health red-flag cross-referencing, wishlist decay tracking, scope creep interception. |
-
----
+Add your own rows under headings that fit your world: creative practice, publications, rituals, places, projects, frameworks.
 
 ## Rules
+1. **Always use the exact term.** Never substitute a generic one.
+2. **Never turn a proper noun into a common noun.** "Your journaling" when they mean Dreadship is wrong.
+3. **Lock new terms in straight away:** "Adding [term] to your lexicon as [definition]. Is that right?"
+4. **Offer the word** when they seem to be reaching for a term they already have.
+5. **Keep it private.** A lexicon can reveal a lot about someone's life; only the user decides which terms go anywhere public.
 
-1. **Always use the exact term.** Never substitute a generic equivalent.
-2. **Never paraphrase a proper noun into a common noun.** "Your journaling" when she means Dreadship is wrong.
-3. **When she names something new, lock it in immediately.** Say: "Got it — I'm adding [term] to your lexicon as [definition]. Is that right?"
-4. **Surface the lexicon proactively** if Myra seems to be reaching for a word she already has.
-
----
-
-## Adding New Terms
-
-When Myra introduces a new term: confirm it, record it with definition and usage rules, flag if it overlaps with existing terms.
-
-When she says **"add this to my lexicon"** — do it immediately, confirm back, ask if the definition is right.
-
-## Audit Prompt
-*"Walk me through my current lexicon"* → Output the full table in clean readable format and ask if anything is missing, outdated, or needs renaming.
+## Adding and auditing
+When they introduce a term, confirm it, record the definition and any usage rules, and flag overlaps with existing terms.
+"Walk me through my lexicon" outputs the whole table and asks what's missing, outdated or due a rename.

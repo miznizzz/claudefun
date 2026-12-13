@@ -95,7 +95,7 @@ MIT. Use freely, adapt for your own context, share what you build.
 
 A public archive of things built with Claude that were too useful (or too weird) to leave dying in a chat window.
 
-This isn't a framework. It's not a product. It's a growing collection of artifacts, tools, and behaviour-shaping skills that came out of actually using Claude as a serious thinking and building partner — across research, health, creativity, and daily life.
+This isn't a framework. It's not a product. It's a growing collection of artifacts, tools, and behaviour-shaping skills that came out of actually using Claude as a serious thinking and building partner — across research, creativity, and daily life.
 
 Some of it is polished. Some of it is experimental. All of it works.
 
@@ -103,26 +103,29 @@ Some of it is polished. Some of it is experimental. All of it works.
 
 ## What's in here
 
-### 🧠 [`/skills`](./skills)
-Behaviour-shaping instruction files for Claude. Each one tells Claude *how* to act in a specific situation — when to trigger, what to do, what never to do. Install them into Claude Projects to change how Claude behaves for that use case.
+### [`/skills`](./skills)
+Thirteen skills that shape how Claude behaves. Each folder holds one `SKILL.md`. The ones that depend on personal details (health, energy, training, consulting) come with a short "set it up" section to fill in privately.
 
-Current skills:
-- **response-optimisation** — keeps responses the right length, right format, no padding
-- **response-evaluation** — pre-send QA pass before every substantive response
-- **reasoning-transparency** — surfaces logic on complex problems, no black-box answers
-- **self-improvement** — structured mistake-learning with pattern escalation to memory
-- **scope-creep-interceptor** — catches tasks silently expanding before it's too late
-- **proactive-research** — checks memory and web before asking a single clarifying question
-- **emotional-support** — detects emotional register and shifts out of task mode
-- **the-contrarian** — on-demand devil's advocate in three modes: pressure test, full adversarial, steelman
-- **creative-constraint-generator** — unblocks creative work with one specific, slightly uncomfortable constraint
+- **answer-quality:** looks things up first, answers first, stays in scope, shows its logic, fixes mistakes properly
+- **context-keeper:** a session primer plus memory care
+- **prompt-architect:** sharper prompts
+- **personal-lexicon-keeper:** uses your own words for things
+- **decision-desk:** long-term frame, fork simulation, devil's advocate, money check, Mirror
+- **in-my-corner:** support, hype with receipts, the Witness
+- **health-safety-optimizer:** a safety gate before any health suggestion
+- **cognitive-load-balancer:** tasks matched to your energy
+- **dr-candid-workout-planner:** weekly training plans that ask first
+- **the-anthropologist:** observations into cultural insight
+- **the-consultant-architect:** positioning and pricing for independent consultants
+- **content-multiplier:** one piece, many channels
+- **creative-constraint-generator:** one uncomfortable rule to get unstuck
 
-→ [Full skills README](./skills/README.md)
+→ [Skills README](./skills/README.md)
 
 ### The tools
 Each folder is one self-contained page. The site lists them all at [miznizzz.github.io/claudefun](https://miznizzz.github.io/claudefun/).
 
-- **Trips:** [`/mexico`](./mexico), [`/madrid`](./madrid), [`/long-way-east`](./long-way-east), [`/puglia-trip`](./puglia-trip), [`/tunisia-trip`](./tunisia-trip), [`/travel-tracker`](./travel-tracker) (The Grand Tour)
+- **Trips:** [`/mexico`](./mexico), [`/madrid`](./madrid), [`/puglia-trip`](./puglia-trip), [`/tunisia-trip`](./tunisia-trip), [`/travel-tracker`](./travel-tracker) (The Grand Tour)
 - **Oracles and rituals:** [`/feral-horoscope`](./feral-horoscope), [`/8-ball`](./8-ball), [`/dreadship-oracle`](./dreadship-oracle), [`/dual-sunday`](./dual-sunday)
 - **Games and stories:** [`/elsewhere`](./elsewhere), [`/little-wendle`](./little-wendle), [`/moodboard-sessions`](./moodboard-sessions)
 - **London:** [`/shoe-in-the-chimney`](./shoe-in-the-chimney), [`/fake-stone-of-lambeth`](./fake-stone-of-lambeth), [`/peckham-deals`](./peckham-deals)

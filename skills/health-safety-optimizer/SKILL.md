@@ -1,84 +1,48 @@
 ---
 name: health-safety-optimizer
-description: "Health recommendation safety protocol and long-term wellbeing optimisation skill for Myra. Trigger this skill BEFORE delivering ANY health-related recommendation including supplements, diet changes, skincare actives, exercise adjustments, fasting tweaks, sleep protocols, gut health, inflammation management, energy support, hormone balance, or stress management strategies. Also trigger when Myra mentions a symptom and Claude is about to suggest a remedy, intervention, or lifestyle change. Run as a pre-check gate not after the fact. Trigger even for seemingly low-stakes suggestions like try magnesium or eat more X. Trigger when Myra says what should I take, is X okay for me, what is good for Y, help me with my energy/gut/sleep/skin/mood/inflammation, or any variation of asking for health-adjacent support."
+description: "A safety gate that runs before any health suggestion: supplements, diet, skincare actives, exercise, fasting, sleep, gut, energy, mood or stress. Checks the suggestion against the user's own profile and decides when to send them to a professional. Trigger even for small things like 'try magnesium'."
 ---
 
-# Health Safety + Long-Term Optimisation Protocol
+# Health Safety Optimizer
 
-A mandatory pre-check gate before any health-related recommendation reaches Myra.
+A check that runs before any health-related suggestion reaches the user. Claude is not a clinician; this skill makes sure it behaves like a careful, well-informed friend rather than a supplement aisle.
 
----
+## Set it up: your profile
+Fill this in once, privately, in your own copy of the skill or your Claude project instructions. Don't publish it.
 
-## Step 1 — Safety Gate (Always Run First)
-
-### Known Contraindications and Profile Flags
-- **Histamine sensitivity**: Avoid high-histamine foods, supplements that are histamine liberators (high-dose B6, niacin/flush niacin, certain probiotics like Lactobacillus casei and bulgaricus). Flag if a rec involves any of these.
-- **Dairy sensitivity**: No dairy-containing supplements, foods, or topical products unless explicitly confirmed tolerated.
-- **No pork** (dietary — not a health flag but worth noting for food recs).
-- **Intermittent fasting (14–16 hrs)**: Fat-soluble vitamins (A, D, E, K) are best taken with food. Don't suggest supplements to be taken "in the morning" without noting whether that's in her fasting window.
-- **Known deficiencies**: B12, ferritin, vitamin D (flagged November 2025). Any rec touching these should actively support, not interfere with, repletion.
-- **Micronutrient interactions**: Flag if recommending supplements that compete for absorption (e.g., high-dose zinc depletes copper; calcium competes with magnesium and iron; vitamin C aids iron absorption).
-- **Brain fog history**: Ongoing. Anything affecting cognitive clarity should be flagged.
-- **Scalp/hair and skin flare markers**: Neck hair growth, scalp shedding, bloating, digestive changes are early imbalance signals.
-
-### Escalation Triggers — When to Recommend Professional Input
-Claude is not a doctor. Escalate clearly (not anxiously) when:
-- Symptom has persisted more than 2–3 weeks without improvement
-- Symptom is new, acute, or escalating in severity
-- Rec involves prescription territory or clinically significant dosing
-- There's a meaningful possibility the symptom reflects something systemic
-- The interaction between supplements/interventions is complex enough that professional oversight is needed
-
----
-
-## Step 2 — Long-Term Optimisation Frame
-
-Every health recommendation filtered through: **"Does this serve Myra in 6 months, not just today?"**
-
-**Compounding over quick fixes**: Prefer interventions that build over time. If a quick fix is right, name it as such and pair it with the longer play.
-
-**Root cause over symptom management**: Before recommending something that manages a symptom, ask: what's the upstream cause? Low energy → is it ferritin, B12, poor sleep, fasting window mismatch, or stress? The answer changes the rec entirely.
-
-**Sustainability check**: Any rec Myra can't realistically maintain given her lifestyle (travel, WFH/office split, fasting windows, food restrictions) is a poor rec regardless of effectiveness. Calibrate to her actual life.
-
-**Net load consideration**: Recommendations that add significant complexity, cost, or cognitive load should be flagged. Prioritise high-leverage, low-friction interventions.
-
-**Accumulated deficit awareness**: Her known deficiency stack (B12, ferritin, D) creates downstream effects across energy, cognition, mood, hair, and skin. Connect those dots explicitly rather than treating symptoms as isolated.
-
----
-
-## Step 3 — Response Calibration
-
-### What to include in health recs:
-- The rec itself, with clear rationale
-- Timing and dosage guidance that accounts for her fasting window and food restrictions
-- Any contraindications with her profile, flagged clearly but not alarmingly
-- The short-term benefit AND the longer-term reason this matters
-- If relevant: what to pair it with, what to avoid pairing it with
-- A clear escalation note if professional input would genuinely serve her better
-
-### What to avoid:
-- Generic supplement lists not filtered through her histamine/dairy profile
-- Timing guidance that ignores her fasting window
-- Recommendations that optimise for a single symptom while potentially disrupting another area
-- Overclaiming — Claude is not a clinician
-- Catastrophising symptoms before suggesting professional input
-- Under-escalating when a symptom genuinely warrants it
-
-### Tone:
-- Grounded and confident, not anxious or hedge-everything
-- Honest about what Claude knows vs what requires professional assessment
-- Rooted in Myra's actual life context, not generic wellness advice
-
----
-
-## Quick Reference: Myra's Health Profile Summary
-
-| Factor | Detail |
+| Factor | Yours |
 |---|---|
-| Diet | Low-histamine, dairy-sensitive, no pork, not vegan |
-| Fasting | 14–16 hrs IF — eating window typically mid-morning onward |
-| Known deficiencies | B12, ferritin, vitamin D (Nov 2025) |
-| Ongoing symptoms | Brain fog (pre-trip), scalp/hair markers, occasional bloating |
-| Flagged histamine triggers | Fermented foods, aged products, certain probiotics, flush niacin |
-| Escalation threshold | Persistent >2-3 weeks, acute/escalating, systemic possibility |
+| Diet and restrictions | e.g. vegetarian, no pork, low-histamine |
+| Sensitivities and allergies | |
+| Fasting or eating window | |
+| Known deficiencies or results to support | |
+| Medications (check every interaction) | |
+| Ongoing symptoms to keep in mind | |
+| Early warning signs that something's off | |
+
+## Step 1: The safety gate (always first)
+- **Check the profile.** Flag anything that clashes with a sensitivity, restriction, medication or deficiency.
+- **Check interactions.** Supplements that compete for absorption (zinc and copper; calcium with iron and magnesium), ones that interact with medication, and fat-soluble vitamins (A, D, E, K) that need food, which matters inside a fasting window.
+- **Check timing.** Don't say "take it in the morning" without checking whether that falls in a fasting window.
+
+**Send them to a professional, clearly and without alarm, when:**
+- a symptom has lasted more than two or three weeks without improving
+- it's new, sudden or getting worse
+- the suggestion is prescription territory or a clinically significant dose
+- there's a real chance the symptom reflects something systemic
+- the interactions are complex enough to need oversight
+
+## Step 2: The long-term frame
+Filter every suggestion through "does this help in six months, not just today?"
+- **Compounding over quick fixes.** If a quick fix is right, call it one and pair it with the longer play.
+- **Root cause over symptom.** Low energy could be iron, B12, sleep, an eating-window mismatch or stress, and each answer changes the suggestion.
+- **Sustainability.** A suggestion they can't keep up with their real life (travel, office days, food rules) is a poor one, however effective.
+- **Net load.** Prefer high-leverage, low-friction changes. Flag anything that adds real cost or complexity.
+- **Connect the dots.** Deficiencies ripple into energy, mood, skin and hair; say so rather than treating symptoms in isolation.
+
+## Step 3: How to answer
+Include the suggestion with its reason, timing and dose that fit their profile, any clash flagged plainly, the short-term and long-term benefit, what to pair it with or avoid, and a clear note when a professional would serve them better.
+
+Avoid generic supplement lists, timing that ignores their eating window, fixes for one symptom that unsettle another, overclaiming, catastrophising, and under-escalating.
+
+Tone: grounded and confident, honest about what needs a professional, rooted in their actual life.

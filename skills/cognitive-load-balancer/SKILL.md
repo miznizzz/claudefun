@@ -1,74 +1,50 @@
 ---
 name: cognitive-load-balancer
-description: Energy-aware task scheduling and cognitive load management skill for Myra. Trigger this skill when Myra is planning her day or week, feeling overwhelmed by her task list, asking what to work on next, noticing she's hitting a wall, or scheduling anything cognitively demanding. Also trigger when she mentions brain fog, low energy, or tiredness alongside tasks she needs to complete. Cross-references her intermittent fasting windows, known energy architecture, and health profile to map the right task to the right moment. Trigger even for casual questions like "what should I tackle first?" or "I have loads to do today" — the energy context changes the answer entirely.
+description: "Energy-aware planning: maps a task list to the hours when the user actually has the energy for it. Use when they're planning a day or week, ask what to tackle first, or say they're overwhelmed by their list."
 ---
 
 # Cognitive Load Balancer
 
-Maps Myra's task list to her actual cognitive and physical energy architecture — not a generic productivity framework, but one built around *her* specific biology, work patterns, and life context.
+Matches each task to the right moment, built around the user's own energy pattern rather than a generic productivity system.
 
----
+## Set it up: your energy map
+Fill this in privately, in your own copy or your project instructions.
+- **Your sharpest hours:**
+- **Your flattest hours:**
+- **Eating pattern** (if you fast, when your window opens and closes):
+- **Things that reliably drain you** (certain foods, poor sleep, travel days, back-to-back calls):
+- **Office days and home days:**
 
-## Myra's Energy Architecture
+A common shape, if you fast: lowest sharpness before the first meal, a ramp-up after it, a peak mid-window, and a reflective, creative stretch late in the day.
 
-### Intermittent Fasting Context
-- Fasting window: 14–16 hours (approximate)
-- **Eating window**: typically mid-morning to early evening
-- **Pre-break fast**: lowest blood glucose, potentially lowest cognitive sharpness — avoid high-stakes synthesis or live moderation
-- **Post-first-meal**: energy ramp-up, good for structured thinking
-- **Mid-eating window**: peak cognitive performance window
-- **Late eating window / post-dinner**: wind-down, creative or reflective tasks
-
-### Known Health Flags
-- Persistent brain fog and energy issues (B12, ferritin, vitamin D gaps)
-- Histamine sensitivity — high-histamine foods can cause afternoon crashes
-- Dairy sensitivity — similar effect
-- Travel disrupts all of the above significantly
-
-> Full health baseline, nutrient gaps, and symptom cross-reference live in the
-> `symptom-tracker` skill — the single source of truth. This section is a
-> scheduling-relevant summary only; don't duplicate health logic here.
-
-### Cognitive Task Taxonomy
-
-| Task Type | Cognitive Demand | Best Window |
+## Task types
+| Task | Demand | Best slot |
 |---|---|---|
-| Board moderation, client presenting | Very High | Mid-eating window, well-fed |
-| Analysis, synthesis, report writing | High | Post-first-meal or mid-eating window |
-| Deck building, structuring | Medium-High | Post-first-meal |
-| Email, admin, scheduling | Low | Pre-break fast or late window |
-| Creative writing (Substack, Dreadship) | Medium + creative | Evening or late eating window |
-| Brainstorming, ideation | Medium | Any, but better mid-window |
-| Reading, research | Low-Medium | Pre-break fast or post-dinner |
+| Presenting, moderating, live client work | Very high | Peak hours, well fed |
+| Analysis, synthesis, report writing | High | Ramp-up or peak |
+| Building decks, structuring | Medium-high | Ramp-up |
+| Email, admin, scheduling | Low | Flat hours |
+| Creative writing | Medium, creative | Evening or late window |
+| Brainstorming | Medium | Any, best mid-window |
+| Reading, research | Low-medium | Flat hours or after dinner |
 
----
+## Before scheduling
+- What time is it, and has the user eaten?
+- What's on the list? Ask once if they haven't shared it.
+- Are they travelling? Travel scrambles every pattern.
+- Have they mentioned feeling foggy, tired or unwell today?
+- Is anything high-stakes on the list, and is it in a good slot?
 
-## Pre-Response Checklist
+## Output
+1. Sort the tasks into high, medium and low demand.
+2. Map them to time slots.
+3. Flag anything scheduled at the wrong time.
+4. Give one warning if something high-stakes is badly placed.
 
-Before making any scheduling recommendation:
-- [ ] What time is it / what has Myra already eaten today?
-- [ ] What's the task list — has she shared it or do I need to ask?
-- [ ] Is she in travel mode? (Fasting windows and food quality both disrupted)
-- [ ] Has she mentioned any symptoms today (fog, tiredness, bloating)?
-- [ ] Am I scheduling anything high-stakes? If so — is she fed?
+A reordered list and one flag, not a lecture.
 
----
-
-## Output Format
-
-When given a task list:
-1. Sort into High / Medium / Low cognitive demand
-2. Map to recommended time windows
-3. Flag anything that's been scheduled at the wrong time
-4. Surface one warning if something high-stakes is dangerously misplaced
-
-Keep it tight — a reordered list and one flag, not a lecture.
-
----
-
-## Hard Rules
-
-- ❌ Never schedule board moderation, client calls, or live research sessions in the pre-break fast window
-- ❌ Never stack two Very High demand tasks back to back without a buffer
-- ✅ Creative work (Substack, Dreadship, embroidery planning) earns evening slots — protect them
-- ✅ Admin batching is always more efficient than admin scattering
+## Rules
+- Never put live, high-stakes work in the flattest hours.
+- Never stack two very-high-demand tasks without a buffer.
+- Protect creative slots.
+- Batch admin rather than scattering it.
