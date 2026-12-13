@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>claudefun, by Myra Nizami</title>
 <meta name="description" content="Trips, oracles, games, rabbit holes and 13 Claude skills that Myra Nizami built with Claude. Most of them work." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://miznizzz.github.io/claudefun/" />
+<meta property="og:title" content="claudefun, by Myra Nizami" />
+<meta property="og:description" content="Most artifacts die in a chat window. These ones got out: trips, oracles, games, Urdu serials and 13 Claude skills." />
+<meta property="og:image" content="https://miznizzz.github.io/claudefun/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://miznizzz.github.io/claudefun/og.png" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%234515f9'/%3E%3Ctext x='50' y='74' font-size='68' text-anchor='middle' fill='%23ef832b' font-family='Georgia,serif'%3Ec%3C/text%3E%3C/svg%3E" />
 <link rel="preload" href="ds/fonts/LibreCaslonDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="ds/fonts/Jost-Regular.woff2" as="font" type="font/woff2" crossorigin />
 <style>
@@ -174,6 +184,18 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--brand); outline
 @media (max-width: 860px) { .howto { grid-column: 1 / -1; } }
 @media (max-width: 600px) { .skills-grid { grid-template-columns: 1fr; } }
 
+
+/* how I made it, live links, phone tiles */
+.made { font-size: 15px; line-height: 22px; color: var(--deep); }
+.feature .made { color: var(--ink); font-style: italic; }
+.item .live { position: relative; z-index: 1; }
+@media (max-width: 759px) {
+  .win { display: none; }
+  .item .h3 { font-size: 20px; }
+  .item .emo { font-size: 24px; }
+  .items { row-gap: var(--space-3); }
+}
+
 /* close */
 .close { margin-top: var(--space-5); background: var(--ink); color: var(--on-brand); padding: var(--space-4) 0 var(--space-3); }
 .close-line { font-family: var(--font-display); font-size: clamp(28px, 3vw, 40px); line-height: 1.2; max-width: 22em; margin-bottom: var(--space-4); }
@@ -243,11 +265,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--brand); outline
 
 <section class="feature" aria-labelledby="feature-title">
   <div class="wrap feature-grid">
-    <div class="win" aria-hidden="true"><iframe src="./finito/" loading="lazy" tabindex="-1" title="Preview of ¡Finito!"></iframe></div>
+    <div class="win" aria-hidden="true"><iframe data-src="./finito/" loading="lazy" tabindex="-1" title="Preview of ¡Finito!"></iframe></div>
     <div class="feature-text">
       <p class="small">The newest one, December 2026</p>
       <h2 class="h1" id="feature-title">¡Finito! <span class="emo" aria-hidden="true">🌵</span></h2>
       <p>México, after the fact: an art book in five inks, each colour taken from one of my photos. Every place we tried, day by day, and my questions from the trip answered properly, from Frida's trademark to why the aliens didn't build Chichén Itzá.</p>
+      <p class="made">How I made it: after the trip, from ten of my photos and every question I asked Claude on the road. Each ink is sampled from a photo.</p>
       <p><a href="./finito/">Open the book</a></p>
     </div>
   </div>
@@ -258,38 +281,38 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--brand); outline
     <p class="eyebrow">The tools</p>
     <div class="section-head">
       <h2 class="h1" id="tools-title">Things I use, and a few I made for fun</h2>
-      <p>Every window below is the real thing, running. Click through and it's yours to use. Nothing needs an account, and the trackers save to your own browser.</p>
+      <p>On a bigger screen, every window below is the real thing, running. Click through and it's yours to use. Nothing needs an account, and the trackers save to your own browser.</p>
     </div>
 
     <div class="group">
       <h3 class="h2"><span class="emo" aria-hidden="true">✈️</span> Trips and places</h3>
       <div class="items c3">
         <article class="item">
-          <div class="win" aria-hidden="true"><iframe src="./madrid/" loading="lazy" tabindex="-1" title=""></iframe></div>
+          <div class="win" aria-hidden="true"><iframe data-src="./madrid/" loading="lazy" tabindex="-1" title=""></iframe></div>
           <h4 class="h3"><span class="emo" aria-hidden="true">🕌</span><a href="./madrid/">Three days of caliphs</a></h4>
           <p>Madrid with my parents, plus day trips to the great mosque of Córdoba and the Aljafería in Zaragoza. Train times, lunch bookings and a no-pork phrase card for the bar.</p>
           <p class="small">October 2026</p>
         </article>
         <article class="item">
-          <div class="win" aria-hidden="true"><iframe src="./puglia-trip/" loading="lazy" tabindex="-1" title=""></iframe></div>
+          <div class="win" aria-hidden="true"><iframe data-src="./puglia-trip/" loading="lazy" tabindex="-1" title=""></iframe></div>
           <h4 class="h3"><span class="emo" aria-hidden="true">🍋</span><a href="./puglia-trip/">Puglia, down the heel</a></h4>
           <p>Six nights down the heel of Italy, mostly by train: white hill towns, baroque Lecce and limestone coves, with every colour on the page taken from a wall I photographed.</p>
           <p class="small">August and September 2026</p>
         </article>
         <article class="item">
-          <div class="win" aria-hidden="true"><iframe src="./tunisia-trip/" loading="lazy" tabindex="-1" title=""></iframe></div>
+          <div class="win" aria-hidden="true"><iframe data-src="./tunisia-trip/" loading="lazy" tabindex="-1" title=""></iframe></div>
           <h4 class="h3"><span class="emo" aria-hidden="true">🐪</span><a href="./tunisia-trip/">Tunisia</a></h4>
           <p>Nine days: the Tunis medina, the Roman town at Dougga, a Sahara camp, El Jem and Sidi Bou Saïd.</p>
           <p class="small">May 2026</p>
         </article>
         <article class="item wide">
-          <div class="win" aria-hidden="true"><iframe src="./travel-tracker/" loading="lazy" tabindex="-1" title=""></iframe></div>
+          <div class="win" aria-hidden="true"><iframe data-src="./travel-tracker/" loading="lazy" tabindex="-1" title=""></iframe></div>
           <h4 class="h3"><span class="emo" aria-hidden="true">🗺️</span><a href="./travel-tracker/">The Grand Tour</a></h4>
           <p>Every country I've been to or want to: a world map, city checklists, the trip pipeline and passport stamps. Yours saves in your browser.</p>
           <p class="small">Tracker</p>
         </article>
         <article class="item">
-          <div class="win" aria-hidden="true"><iframe src="./peckham-deals/" loading="lazy" tabindex="-1" title=""></iframe></div>
+          <div class="win" aria-hidden="true"><iframe data-src="./peckham-deals/" loading="lazy" tabindex="-1" title=""></iframe></div>
           <h4 class="h3"><span class="emo" aria-hidden="true">🌮</span><a href="./peckham-deals/">Peckham Deals Board</a></h4>
           <p>Cheap eats in SE15, filtered by day, budget and meal. Spot a new one on a walk and add it to the board.</p>
           <p class="small">Tool</p>
@@ -301,25 +324,25 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--brand); outline
       <h3 class="h2"><span class="emo" aria-hidden="true">🔮</span> Oracles and folklore</h3>
       <div class="items c4">
         <article class="item">
-          <div class="win tall" aria-hidden="true"><iframe src="https://claudefun.vercel.app/feral-horoscope/" loading="lazy" tabindex="-1" title=""></iframe></div>
+          <div class="win tall" aria-hidden="true"><iframe data-src="https://claudefun.vercel.app/feral-horoscope/" loading="lazy" tabindex="-1" title=""></iframe></div>
           <h4 class="h3"><span class="emo" aria-hidden="true">🌙</span><a href="https://claudefun.vercel.app/feral-horoscope/">Feral Horoscope</a></h4>
           <p>Your sign, your mood and one thing that happened today. Back comes a horoscope that tells you what to do.</p>
           <p class="small">Runs on the Claude API</p>
         </article>
         <article class="item">
-          <div class="win tall" aria-hidden="true"><iframe src="https://claudefun.vercel.app/8-ball/" loading="lazy" tabindex="-1" title=""></iframe></div>
+          <div class="win tall" aria-hidden="true"><iframe data-src="https://claudefun.vercel.app/8-ball/" loading="lazy" tabindex="-1" title=""></iframe></div>
           <h4 class="h3"><span class="emo" aria-hidden="true">🎱</span><a href="https://claudefun.vercel.app/8-ball/">8-Ball Oracle</a></h4>
           <p>Ask the void. Get a verdict, a sharp answer and a dry footnote. Mystical, but with an MBA.</p>
           <p class="small">Runs on the Claude API</p>
         </article>
         <article class="item">
-          <div class="win tall" aria-hidden="true"><iframe src="./dreadship-oracle/" loading="lazy" tabindex="-1" title=""></iframe></div>
+          <div class="win tall" aria-hidden="true"><iframe data-src="./dreadship-oracle/" loading="lazy" tabindex="-1" title=""></iframe></div>
           <h4 class="h3"><span class="emo" aria-hidden="true">🃏</span><a href="./dreadship-oracle/">Dreadship Oracle</a></h4>
           <p>Draw three cards and write about the one you avoided. Reflection that isn't wellness content.</p>
           <p class="small">Journal</p>
         </article>
         <article class="item">
-          <div class="win tall" aria-hidden="true"><iframe src="./dual-sunday/" loading="lazy" tabindex="-1" title=""></iframe></div>
+          <div class="win tall" aria-hidden="true"><iframe data-src="./dual-sunday/" loading="lazy" tabindex="-1" title=""></iframe></div>
           <h4 class="h3"><span class="emo" aria-hidden="true">🕯️</span><a href="./dual-sunday/">Dual Sunday Spell Drop™</a></h4>
           <p>Sunday morning sets the week's bearing. Sunday evening reads the evidence. The moon phase is live.</p>
           <p class="small">Weekly planner</p>
@@ -331,22 +354,24 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--brand); outline
       <h3 class="h2"><span class="emo" aria-hidden="true">🕹️</span> Games and stories</h3>
       <div class="items c3">
         <article class="item">
-          <div class="win" aria-hidden="true"><iframe src="./elsewhere/" loading="lazy" tabindex="-1" title=""></iframe></div>
+          <div class="win" aria-hidden="true"><iframe data-src="./elsewhere/" loading="lazy" tabindex="-1" title=""></iframe></div>
           <h4 class="h3"><span class="emo" aria-hidden="true">🎶</span><a href="./elsewhere/">Elsewhere</a></h4>
           <p>A small game in three worlds. The map is fading, and you bring each place's song back by talking to the people who live there. Watch out for the man with the green umbrella.</p>
+          <p class="made">How I made it: built in Claude as an artifact, with each world drawn from my Grand Tour tracker of places I've been and want to go.</p>
           <p class="small">Namibia, Thailand, Laos</p>
         </article>
         <article class="item">
-          <div class="win" aria-hidden="true"><iframe src="./little-wendle/" loading="lazy" tabindex="-1" title=""></iframe></div>
+          <div class="win" aria-hidden="true"><iframe data-src="./little-wendle/" loading="lazy" tabindex="-1" title=""></iframe></div>
           <h4 class="h3"><span class="emo" aria-hidden="true">🔍</span><a href="./little-wendle/">The Marrow Show Murder</a></h4>
           <p>A three-time marrow champion is found dead in the vestry of St Aldric's. Read the timeline, question the suspects, name the killer.</p>
           <p class="small">From my weekly mystery cases</p>
         </article>
         <article class="item">
-          <div class="win" aria-hidden="true"><iframe src="./subah-ki-chai/" loading="lazy" tabindex="-1" title=""></iframe></div>
+          <div class="win" aria-hidden="true"><iframe data-src="./subah-ki-chai/" loading="lazy" tabindex="-1" title=""></iframe></div>
           <h4 class="h3"><span class="emo" aria-hidden="true">☕</span><a href="./subah-ki-chai/">Subah ki Chai</a></h4>
           <p>My Urdu shelf, dressed like the monthly digests on a Karachi news stand: soap-opera serials in Nastaliq, one qist a morning. Tap any line for the Roman Urdu, and every episode ends with a sher and a word of the day.</p>
-          <p class="small">Three serials so far, one still running</p>
+          <p class="made">How I made it: Claude writes a new qist every morning on a schedule and keeps a series bible so the plot holds together. I read it with my chai.</p>
+          <p class="small">Three serials so far, one still running · <a class="live" href="https://claude.ai/artifact/L1cCX41SRGHFMz5LjDddzd">Read today's qist ↗</a></p>
         </article>
       </div>
       <ol class="reads">
@@ -374,7 +399,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--brand); outline
     <div class="group">
       <h3 class="h2"><span class="emo" aria-hidden="true">🌅</span> Every day</h3>
       <ol class="reads sched">
-        <li><p class="title"><span class="emo" aria-hidden="true">☕</span><a href="./subah-ki-chai/">Subah ki Chai</a></p><p>A morning story in Urdu script, for practising reading. One episode a day: right now a jinn who wakes up somewhere new in Pakistan each time, with real history, a mock news bulletin and a sher to finish.</p><p class="small">Every morning</p></li>
+        <li><p class="title"><span class="emo" aria-hidden="true">☕</span><a href="./subah-ki-chai/">Subah ki Chai</a></p><p>A morning story in Urdu script, for practising reading. One episode a day: right now a jinn who wakes up somewhere new in Pakistan each time, with real history, a mock news bulletin and a sher to finish. <a href="https://claude.ai/artifact/L1cCX41SRGHFMz5LjDddzd">Today's qist</a>.</p><p class="small">Every morning</p></li>
         <li><p class="title"><span class="emo" aria-hidden="true">🫧</span>The Night-Before Heads-Up</p><p>An evening note about tomorrow: what's on, what to bring, and the gaps to breathe in. Personal and work calendars, side by side.</p><p class="small">Every evening</p></li>
       </ol>
     </div>
@@ -539,6 +564,17 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--brand); outline
 </footer>
 
 <script>
+/* Live windows load only on wider screens; phones get a light tile instead. */
+(function () {
+  var wide = window.matchMedia('(min-width: 760px)');
+  function load() {
+    if (!wide.matches) return;
+    document.querySelectorAll('iframe[data-src]').forEach(function (f) { f.src = f.dataset.src; f.removeAttribute('data-src'); });
+  }
+  load();
+  if (wide.addEventListener) wide.addEventListener('change', load);
+})();
+
 /* Scale each live window's page to fit its frame. */
 (function () {
   var wins = document.querySelectorAll('.win');
