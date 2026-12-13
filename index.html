@@ -3,180 +3,430 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>claudefun — by Myra Nizami</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<title>claudefun, by Myra Nizami</title>
+<meta name="description" content="Trips, oracles, games, rabbit holes and 23 Claude skills that Myra Nizami built with Claude. Most of them work." />
+<link rel="preload" href="ds/fonts/LibreCaslonDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="ds/fonts/Jost-Regular.woff2" as="font" type="font/woff2" crossorigin />
 <style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* Myra Nizami design system, Electric theme. Tokens from project/tokens.json. */
+@font-face { font-family: "Libre Caslon Display"; src: url("ds/fonts/LibreCaslonDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Jost"; src: url("ds/fonts/Jost-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Jost"; src: url("ds/fonts/Jost-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+
 :root {
-  --cream: #F6F3EF; --warm-grey: #EDEBE6; --charcoal: #1E1E1E;
-  --slate: #6B7FA3; --navy: #2D3A52; --peach: #E8937A;
-  --teal: #4A7E87; --muted: #8A8580;
+  --brand: #4515f9; --cool: #8fe5e1; --deep: #7816f7; --warm: #ef832b;
+  --sand: #decbf4; --blush: #f7bc94; --surface: #ffffff; --surface-alt: #f5f3fa;
+  --ink: #1e1636; --muted: #66636e; --hairline: #d6d0e4; --on-brand: #ffffff;
+  --font-display: "Libre Caslon Display", Georgia, serif;
+  --font-sans: "Jost", system-ui, sans-serif;
+  --space-1: 8px; --space-2: 16px; --space-3: 32px; --space-4: 64px; --space-5: 128px;
+  --radius-none: 0; --radius-sm: 4px; --radius-pill: 999px;
+  --wrap: 1360px; --gutter: clamp(20px, 5vw, 64px);
 }
-html { scroll-behavior: smooth; }
-body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--charcoal); min-height: 100vh; }
-nav { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 2.5rem; border-bottom: 1px solid rgba(0,0,0,0.07); }
-.nav-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 500; color: var(--charcoal); text-decoration: none; letter-spacing: 0.01em; }
-.nav-links { display: flex; gap: 2rem; list-style: none; }
-.nav-links a { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
-.nav-links a:hover { color: var(--charcoal); }
-.hero { padding: 5rem 2.5rem 4rem; max-width: 820px; }
-.hero-eyebrow { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.5rem; }
-.hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 8vw, 5.5rem); font-weight: 400; line-height: 1.05; margin-bottom: 1.75rem; letter-spacing: -0.01em; }
-.hero h1 em { font-style: italic; color: var(--slate); }
-.hero p { font-size: 1.05rem; line-height: 1.75; color: #4A4844; max-width: 560px; margin-bottom: 2.5rem; }
-.hero-actions { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
-.btn-primary { display: inline-block; background: var(--navy); color: #fff; padding: 0.85rem 2rem; border-radius: 50px; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; font-weight: 500; transition: opacity 0.2s, transform 0.2s; }
-.btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
-.btn-ghost { font-size: 0.8rem; letter-spacing: 0.08em; color: var(--charcoal); text-decoration: none; display: flex; align-items: center; gap: 0.4rem; }
-.btn-ghost:hover { color: var(--slate); }
-.gradient-band { margin: 4rem 2.5rem; border-radius: 16px; background: linear-gradient(135deg, #E8937A 0%, #C97B85 30%, #7A8FA8 65%, #4A7E87 100%); padding: 3rem; color: white; max-width: 820px; }
-.gradient-band .label { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.75; margin-bottom: 1rem; }
-.gradient-band p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(1.3rem, 3vw, 1.75rem); line-height: 1.4; font-weight: 400; }
-.section { padding: 4rem 2.5rem; }
-.section-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2.5rem; border-bottom: 1px solid rgba(0,0,0,0.08); padding-bottom: 1rem; }
-.section-title { font-family: 'Cormorant Garamond', serif; font-size: 2.25rem; font-weight: 500; }
-.section-count { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-.project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
-.project-card { background: white; border-radius: 12px; padding: 1.75rem; text-decoration: none; color: inherit; border: 1px solid rgba(0,0,0,0.06); transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; gap: 0.75rem; }
-.project-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
-.card-tag { display: inline-block; font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 0.3rem 0.75rem; border-radius: 50px; font-weight: 500; }
-.tag-skill { background: #EBF0F7; color: var(--slate); }
-.tag-health { background: #F0EBF7; color: #8A6BA8; }
-.tag-ritual { background: #F7EFF0; color: #A86B75; }
-.tag-tool { background: #EBF7F4; color: var(--teal); }
-.tag-creative { background: #F7F2EB; color: #A8906B; }
-.tag-travel { background: #EBF7F0; color: #4A8A6B; }
-.tag-coming { background: var(--warm-grey); color: var(--muted); }
-.card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 500; line-height: 1.2; }
-.card-desc { font-size: 0.875rem; line-height: 1.65; color: #5A5754; flex: 1; }
-.card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; padding-top: 0.75rem; border-top: 1px solid rgba(0,0,0,0.06); }
-.card-status { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-.card-arrow { color: var(--slate); font-size: 1rem; transition: transform 0.2s; }
-.project-card:hover .card-arrow { transform: translate(3px, -3px); }
-.card-placeholder { border: 1.5px dashed rgba(0,0,0,0.12); background: transparent; }
-.card-placeholder:hover { transform: none; box-shadow: none; border-color: var(--slate); }
-.skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.75rem; }
-.skill-row { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem 1.25rem; background: white; border-radius: 8px; border: 1px solid rgba(0,0,0,0.06); text-decoration: none; color: inherit; transition: border-color 0.2s; }
-.skill-row:hover { border-color: var(--slate); }
-.skill-icon { font-size: 1.1rem; flex-shrink: 0; padding-top: 1px; }
-.skill-name { font-size: 0.85rem; font-weight: 500; }
-.skill-desc { font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
-.skills-category { margin-bottom: 2rem; }
-.skills-category-label { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(0,0,0,0.06); }
-.about-strip { margin: 2rem 2.5rem; padding: 2.5rem 3rem; background: var(--navy); color: white; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
-.about-strip p { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-style: italic; line-height: 1.4; max-width: 500px; opacity: 0.9; }
-.about-strip a { display: inline-block; border: 1px solid rgba(255,255,255,0.4); color: white; padding: 0.75rem 1.75rem; border-radius: 50px; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background 0.2s; flex-shrink: 0; }
-.about-strip a:hover { background: rgba(255,255,255,0.1); }
-footer { padding: 2.5rem; border-top: 1px solid rgba(0,0,0,0.07); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-footer p { font-size: 0.78rem; color: var(--muted); }
-footer a { color: var(--slate); text-decoration: none; }
-footer a:hover { text-decoration: underline; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: 17px; line-height: 28px; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--brand); color: var(--on-brand); }
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: var(--brand); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* type roles */
+.display { font-family: var(--font-display); font-weight: 400; font-size: clamp(42px, 5.6vw, 76px); line-height: 1.02; letter-spacing: -0.01em; color: var(--brand); overflow-wrap: break-word; min-width: 0; }
+.h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(34px, 3.4vw, 48px); line-height: 1.1; color: var(--brand); }
+.h2 { font-family: var(--font-display); font-weight: 400; font-size: 28px; line-height: 34px; color: var(--ink); }
+.h3 { font-family: var(--font-sans); font-weight: 500; font-size: 18px; line-height: 26px; color: var(--ink); }
+.small { font-size: 13px; line-height: 20px; color: var(--muted); }
+.eyebrow { font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); padding-bottom: var(--space-2); border-bottom: 1px solid var(--hairline); margin-bottom: var(--space-3); }
+
+/* header */
+.masthead { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); padding-top: var(--space-3); padding-bottom: var(--space-2); border-bottom: 1px solid var(--hairline); }
+.wordmark { font-family: var(--font-display); font-size: 30px; line-height: 1; color: var(--ink); text-decoration: none; }
+.wordmark span { font-family: var(--font-sans); font-size: 15px; color: var(--muted); margin-left: var(--space-1); }
+.masthead nav ul { display: flex; gap: var(--space-3); }
+.masthead nav a { color: var(--ink); text-decoration: none; font-size: 15px; }
+.masthead nav a:hover { color: var(--brand); text-decoration: underline; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-3); padding-top: clamp(48px, 8vw, 112px); padding-bottom: var(--space-4); align-items: end; }
+.hero-text { grid-column: 1 / span 8; }
+.hero .display { margin-bottom: var(--space-3); }
+.lede { max-width: 34em; margin-bottom: var(--space-3); }
+.actions { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border-radius: var(--radius-pill); background: var(--brand); color: var(--on-brand); font-weight: 500; font-size: 16px; text-decoration: none; white-space: nowrap; transition: background-color 0.15s ease-out; }
+.btn:hover { background: var(--deep); }
+.btn:active { background: var(--ink); }
+.count { grid-column: 10 / span 3; background: var(--warm); color: var(--ink); aspect-ratio: 1; display: flex; flex-direction: column; justify-content: space-between; padding: var(--space-3); }
+.count b { font-family: var(--font-display); font-weight: 400; font-size: clamp(88px, 10vw, 152px); line-height: 0.85; font-variant-numeric: lining-nums tabular-nums; }
+.count p { font-size: 17px; line-height: 24px; max-width: 13em; }
+
+/* live windows */
+.win { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-alt); border: 1px solid var(--hairline); border-radius: var(--radius-none); }
+.win iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; transform: scale(var(--s, 0.3)); pointer-events: none; background: var(--surface); }
+.win.tall { aspect-ratio: 4 / 5; }
+.win.tall iframe { width: 420px; height: 525px; }
+
+/* featured */
+.feature { background: var(--surface-alt); padding: var(--space-4) 0; margin-top: var(--space-4); }
+.feature-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-3); align-items: end; }
+.feature .win { grid-column: 1 / span 8; background: var(--surface); }
+.feature-text { grid-column: 9 / span 4; padding-bottom: var(--space-1); }
+.feature-text .small { margin-bottom: var(--space-2); }
+.feature-text .h1 { margin-bottom: var(--space-2); }
+.feature-text p + p { margin-top: var(--space-2); }
+
+/* sections */
+.section { padding-top: var(--space-5); }
+.section-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-3); margin-bottom: var(--space-4); }
+.section-head .h1 { grid-column: 1 / span 5; }
+.section-head p { grid-column: 7 / span 6; max-width: 36em; }
+.group { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--hairline); margin-bottom: var(--space-4); }
+.group > .h2 { grid-column: 1 / span 3; }
+.items { grid-column: 4 / span 9; display: grid; gap: var(--space-4) var(--space-3); }
+.items.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.items.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.items.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.item { position: relative; display: flex; flex-direction: column; gap: var(--space-1); }
+.item.wide { grid-column: span 2; }
+.item .win { margin-bottom: var(--space-1); }
+.item .h3 a { color: var(--ink); text-decoration: none; }
+.item .h3 a::after { content: ""; position: absolute; inset: 0; }
+.item:hover .h3 a { color: var(--brand); text-decoration: underline; }
+.item:hover .win { border-color: var(--brand); }
+.item p { max-width: 34em; }
+
+/* reading list, no windows */
+.reads { grid-column: 4 / span 9; }
+.reads li { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) minmax(0, 2fr); gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--hairline); align-items: baseline; }
+.reads li:first-child { padding-top: 0; }
+.reads .title { font-family: var(--font-display); font-size: 28px; line-height: 34px; }
+.reads .title a { color: var(--ink); text-decoration: none; }
+.reads .title a::after { content: ""; position: absolute; inset: 0; }
+.reads li:hover .title a { color: var(--brand); text-decoration: underline; }
+.reads .small { text-align: right; }
+
+/* skills index */
+.skills .group { margin-bottom: 0; padding-bottom: var(--space-4); }
+.skill-list { grid-column: 4 / span 9; }
+.skill-list li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-3); padding: 12px 0; border-bottom: 1px solid var(--hairline); }
+.skill-list li:first-child { padding-top: 0; }
+.skill-list a { font-weight: 500; color: var(--ink); text-decoration: none; }
+.skill-list a:hover { color: var(--brand); text-decoration: underline; }
+
+/* writing */
+.pubs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.pub { padding-bottom: var(--space-3); }
+.pub .h1 { margin-bottom: var(--space-2); }
+.pub p { max-width: 30em; margin-bottom: var(--space-2); }
+
+/* close */
+.close { margin-top: var(--space-5); background: var(--brand); color: var(--on-brand); padding: var(--space-4) 0 var(--space-3); }
+.close-line { font-family: var(--font-display); font-size: clamp(28px, 3vw, 40px); line-height: 1.2; max-width: 22em; margin-bottom: var(--space-4); }
+.close-foot { display: flex; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; padding-top: var(--space-2); border-top: 1px solid currentColor; font-size: 15px; }
+.close a { color: var(--on-brand); }
+.close a:focus-visible { outline-color: var(--on-brand); }
+.close-foot ul { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+
+@media (max-width: 1100px) {
+  .group > .h2, .items, .reads, .skill-list { grid-column: 1 / -1; }
+  .items.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .hero-text, .feature .win, .feature-text, .section-head .h1, .section-head p { grid-column: 1 / -1; }
+  .count { grid-column: 1 / -1; aspect-ratio: auto; flex-direction: row; align-items: flex-end; gap: var(--space-3); }
+  .items.c3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .item.wide { grid-column: 1 / -1; }
+  .pubs { grid-template-columns: 1fr; }
+  .reads li { grid-template-columns: 1fr; gap: var(--space-1); }
+  .reads .small { text-align: left; }
+}
 @media (max-width: 600px) {
-  nav { padding: 1.25rem 1.5rem; }
-  .hero, .section { padding-left: 1.5rem; padding-right: 1.5rem; }
-  .gradient-band, .about-strip { margin-left: 1.5rem; margin-right: 1.5rem; }
-  .about-strip { flex-direction: column; align-items: flex-start; }
-  footer { padding: 1.5rem; flex-direction: column; align-items: flex-start; }
+  .masthead { flex-direction: column; gap: var(--space-2); }
+  .masthead nav ul { gap: var(--space-2) var(--space-3); flex-wrap: wrap; }
+  .wordmark span { display: block; margin: 6px 0 0; }
+  .items.c3, .items.c2, .items.c4 { grid-template-columns: 1fr; }
+  .skill-list li { grid-template-columns: 1fr; gap: 2px; }
+  .count b { font-size: 88px; }
 }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-<nav>
-  <a class="nav-brand" href="#">claudefun</a>
-  <ul class="nav-links">
-    <li><a href="#tools">Tools</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="https://github.com/miznizzz/claudefun" target="_blank">GitHub →</a></li>
-  </ul>
-</nav>
-<div class="hero">
-  <p class="hero-eyebrow">A creative lab by Myra Nizami</p>
-  <h1>Tools built.<br />Things made.<br /><em>Mostly with Claude.</em></h1>
-  <p>A growing collection of useful, strange, and occasionally brilliant things built with AI — across research, health, ritual, and creativity. All code lives on GitHub. Most things actually work.</p>
-  <div class="hero-actions">
-    <a class="btn-primary" href="https://github.com/miznizzz/claudefun" target="_blank">View on GitHub</a>
-    <a class="btn-ghost" href="#tools">See what's here →</a>
-  </div>
+
+<div class="wrap">
+  <header class="masthead">
+    <a class="wordmark" href="./">claudefun<span>by Myra Nizami</span></a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#writing">Writing</a></li>
+        <li><a href="https://github.com/miznizzz/claudefun">GitHub</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+  <section class="hero" aria-labelledby="top">
+    <div class="hero-text">
+      <h1 class="display" id="top">Most artifacts die in a chat window. These ones got out.</h1>
+      <p class="lede">I'm Myra, a qualitative researcher in London. This is what I've built with Claude that was good enough to keep: trip planners we used on the road, oracles with an MBA, a murder mystery, a small video game, and 23 skills you can install.</p>
+      <div class="actions">
+        <a class="btn" href="#tools">See the tools</a>
+        <a href="https://github.com/miznizzz/claudefun">Read the code on GitHub</a>
+      </div>
+    </div>
+    <div class="count">
+      <b>16</b>
+      <p>tools, trips, games and rabbit holes. Most of them work.</p>
+    </div>
+  </section>
+  </main>
 </div>
-<div class="gradient-band">
-  <p class="label">The idea</p>
-  <p>Most artifacts die in a chat window. This is where the good ones live.</p>
-</div>
-<section class="section" id="tools">
-  <div class="section-header">
-    <h2 class="section-title">Tools &amp; Artifacts</h2>
-    <span class="section-count">9 live · more coming</span>
-  </div>
-  <div class="project-grid">
-    <a class="project-card" href="./health-os/"><span class="card-tag tag-health">Health</span><h3 class="card-title">Health OS Dashboard</h3><p class="card-desc">A personal health operating system. Tracks metrics, flags patterns, and surfaces the connections between sleep, nutrition, energy, and output.</p><div class="card-footer"><span class="card-status">Live</span><span class="card-arrow">↗</span></div></a>
-    <a class="project-card" href="https://claudefun.vercel.app/feral-horoscope/"><span class="card-tag tag-creative">Creative</span><h3 class="card-title">Feral Horoscope Generator</h3><p class="card-desc">Chaotic, witchy, AI-powered. Your sign, your mood, one thing that happened today — and a horoscope that actually tells you what to do.</p><div class="card-footer"><span class="card-status">Live</span><span class="card-arrow">↗</span></div></a>
-    <a class="project-card" href="https://claudefun.vercel.app/8-ball/"><span class="card-tag tag-ritual">Ritual</span><h3 class="card-title">8-Ball Oracle</h3><p class="card-desc">Pose a question to the void. Get a verdict, a sharp answer, and a dry footnote. Mystical, but with an MBA.</p><div class="card-footer"><span class="card-status">Live</span><span class="card-arrow">↗</span></div></a>
-    <a class="project-card" href="./tunisia-trip/"><span class="card-tag tag-travel">Travel</span><h3 class="card-title">Tunisia, May 2026</h3><p class="card-desc">9 days across Tunisia — Tunis medina, Roman ruins at Dougga, Sahara desert camp under the Milky Way, El Jem amphitheatre, and Sidi Bou Saïd. A living travel document built to actually use on the ground.</p><div class="card-footer"><span class="card-status">Live</span><span class="card-arrow">↗</span></div></a>
-    <a class="project-card" href="./puglia-trip/"><span class="card-tag tag-travel">Travel</span><h3 class="card-title">Puglia Itinerary</h3><p class="card-desc">A Claude-refined travel itinerary for Puglia — structured, opinionated, and built to actually use on the ground.</p><div class="card-footer"><span class="card-status">Live</span><span class="card-arrow">↗</span></div></a>
-    <a class="project-card" href="./dreadship-oracle/"><span class="card-tag tag-ritual">Ritual</span><h3 class="card-title">Dreadship Oracle</h3><p class="card-desc">A journaling tool with shifting aesthetics and a living prompt bank. For the kind of reflection that isn't wellness content.</p><div class="card-footer"><span class="card-status">Live</span><span class="card-arrow">↗</span></div></a>
-    <a class="project-card" href="./travel-tracker/"><span class="card-tag tag-travel">Travel</span><h3 class="card-title">The Grand Tour</h3><p class="card-desc">A personal travel tracker — world map, country-by-country status, city checklists, trip pipeline, stats, and passport stamps. Saves state locally.</p><div class="card-footer"><span class="card-status">Live</span><span class="card-arrow">↗</span></div></a>
-    <a class="project-card" href="./peckham-deals/"><span class="card-tag tag-tool">Tool</span><h3 class="card-title">Peckham Deals Board</h3><p class="card-desc">A live deals board for SE15. Filter by day, budget, meal time. Spot a new deal walking around and it saves to the board.</p><div class="card-footer"><span class="card-status">Live</span><span class="card-arrow">↗</span></div></a>
-    <a class="project-card" href="./dual-sunday/"><span class="card-tag tag-ritual">Ritual</span><h3 class="card-title">Dual Sunday Spell Drop™</h3><p class="card-desc">A weekly planning ritual. Sunday morning sets the bearing, evening reads the evidence. Live moon phases, AM/PM intentions, archived spells.</p><div class="card-footer"><span class="card-status">Live</span><span class="card-arrow">↗</span></div></a>
+
+<section class="feature" aria-labelledby="feature-title">
+  <div class="wrap feature-grid">
+    <div class="win" aria-hidden="true"><iframe src="./mexico/" loading="lazy" tabindex="-1" title="Preview of México 2026"></iframe></div>
+    <div class="feature-text">
+      <p class="small">The newest one, December 2026</p>
+      <h2 class="h1" id="feature-title">México 2026</h2>
+      <p>Fourteen nights, four cities, one ten-kilo backpack. Day plans, where to eat, what to pack, and the history and gossip for every stop. Built before the trip and rewritten on the road when the museum ran long.</p>
+      <p><a href="./mexico/">Open the trip</a></p>
+    </div>
   </div>
 </section>
-<section class="section" id="skills">
-  <div class="section-header">
-    <h2 class="section-title">Claude Skills</h2>
-    <span class="section-count">23 published · MIT licence</span>
-  </div>
-  <div class="skills-category"><p class="skills-category-label">Response Quality</p><div class="skills-grid">
-    <a class="skill-row" href="https://github.com/miznizzz/claudefun/tree/main/skills/response-optimisation" target="_blank"><span class="skill-icon">⚡</span><div><div class="skill-name">Response Optimisation</div><div class="skill-desc">Right length. Right format. No padding.</div></div></a>
-    <a class="skill-row" href="https://github.com/miznizzz/claudefun/tree/main/skills/response-evaluation" target="_blank"><span class="skill-icon">✓</span><div><div class="skill-name">Response Evaluation</div><div class="skill-desc">Pre-send QA. Catch failures before they land.</div></div></a>
-    <a class="skill-row" href="https://github.com/miznizzz/claudefun/tree/main/skills/reasoning-transparency" target="_blank"><span class="skill-icon">🔍</span><div><div class="skill-name">Reasoning Transparency</div><div class="skill-desc">Show the logic. No black-box answers.</div></div></a>
-  </div></div>
-  <div class="skills-category"><p class="skills-category-label">Behaviour &amp; Self-Correction</p><div class="skills-grid">
-    <a class="skill-row" href="https://github.com/miznizzz/claudefun/tree/main/skills/self-improvement" target="_blank"><span class="skill-icon">↺</span><div><div class="skill-name">Self-Improvement</div><div class="skill-desc">Diagnose → Correct → Log → Learn.</div></div></a>
-    <a class="skill-row" href="https://github.com/miznizzz/claudefun/tree/main/skills/scope-creep-interceptor" target="_blank"><span class="skill-icon">✂</span><div><div class="skill-name">Scope Creep Interceptor</div><div class="skill-desc">Flags quietly. Catches early. Never too late.</div></div></a>
-    <a class="skill-row" href="https://github.com/miznizzz/claudefun/tree/main/skills/proactive-research" target="_blank"><span class="skill-icon">🔎</span><div><div class="skill-name">Proactive Research</div><div class="skill-desc">Look it up first. Ask only if necessary.</div></div></a>
-    <a class="skill-row" href="https://github.com/miznizzz/claudefun/tree/main/skills/prompt-architect" target="_blank"><span class="skill-icon">🏗</span><div><div class="skill-name">Prompt Architect</div><div class="skill-desc">Write sharper prompts. Get better outputs.</div></div></a>
-    <a class="skill-row" href="https://github.com/miznizzz/claudefun/tree/main/skills/memory-curator" target="_blank"><span class="skill-icon">🗄</span><div><div class="skill-name">Memory Curator</div><div class="skill-desc">Keeps long-term memory accurate, non-redundant, useful.</div></div></a>
-  </div></div>
-  <div class="skills-category"><p class="skills-category-label">Interaction Style</p><div class="skills-grid">
-    <a class="skill-row" href="https://github.com/miznizzz/claudefun/tree/main/skills/emotional-support" target="_blank"><span class="skill-icon">◯</span><div><div class="skill-name">Emotional Support</div><div class="skill-desc">Detects register. Shifts out of task mode.</div></div></a>
-    <a class="skill-row" href="https://github.com/miznizzz/claudefun/tree/main/skills/the-contrarian" target="_blank"><span class="skill-icon">⚔</span><div><div class="skill-name">The Contrarian</div><div class="skill-desc">On-demand devil's advocate. Three modes.</div></div></a>
-    <a class="skill-row" href="https://github.com/miznizzz/claudefun/tree/main/skills/creative-constraint-generator" target="_blank"><span class="skill-icon">◈</span><div><div class="skill-name">Creative Constraint Generator</div><div class="skill-desc">One constraint. Slightly uncomfortable. That's the point.</div></div></a>
-    <a class="skill-row" href="https://github.com/miznizzz/claudefun/tree/main/skills/session-primer" target="_blank"><span class="skill-icon">📍</span><div><div class="skill-name">Session Primer</div><div class="skill-desc">Live context snapshot. Orient before you work.</div></div></a>
-  </div></div>
-  <div class="skills-category"><p class="skills-category-label">Personal Operating System</p><div class="skills-grid">
-    <a class="skill-row" href="https://github.com/miznizzz/claudefun/tree/main/skills/future-myra-frame" target="_blank"><span class="skill-icon">🔭</span><div><div class="skill-name">Future Myra Frame</div><div class="skill-desc">Every recommendation filtered through your long-term arc.</div></div></a>
-    <a class="skill-row" href="https://github.com/miznizzz/claudefun/tree/main/skills/cognitive-load-balancer" target="_blank"><span class="skill-icon">🧠</span><div><div class="skill-name">Cognitive Load Balancer</div><div class="skill-desc">Maps the right task to your actual energy right now.</div></div></a>
-    <a class="skill-row" href="https://github.com/miznizzz/claudefun/tree/main/skills/health-safety-optimizer" target="_blank"><span class="skill-icon">🛡</span><div><div class="skill-name">Health Safety Optimizer</div><div class="skill-desc">Pre-check gate before any health recommendation lands.</div></div></a>
-    <a class="skill-row" href="https://github.com/miznizzz/claudefun/tree/main/skills/personal-lexicon-keeper" target="_blank"><span class="skill-icon">📖</span><div><div class="skill-name">Personal Lexicon Keeper</div><div class="skill-desc">Your vocabulary, intact. No AI-speak substitutions.</div></div></a>
-    <a class="skill-row" href="https://github.com/miznizzz/claudefun/tree/main/skills/the-hype-dossier" target="_blank"><span class="skill-icon">🏆</span><div><div class="skill-name">The Hype Dossier</div><div class="skill-desc">Grounded delulu. Confidence backed by receipts.</div></div></a>
-    <a class="skill-row" href="https://github.com/miznizzz/claudefun/tree/main/skills/the-witness" target="_blank"><span class="skill-icon">🌙</span><div><div class="skill-name">The Witness</div><div class="skill-desc">Holds your arc. Reflects patterns back. No advice, just witnessing.</div></div></a>
-    <a class="skill-row" href="https://github.com/miznizzz/claudefun/tree/main/skills/parallel-lives-simulator" target="_blank"><span class="skill-icon">🌐</span><div><div class="skill-name">Parallel Lives Simulator</div><div class="skill-desc">Two or three futures. Honest projections. Not optimism, not doom.</div></div></a>
-  </div></div>
-  <div class="skills-category"><p class="skills-category-label">Work &amp; Creative</p><div class="skills-grid">
-    <a class="skill-row" href="https://github.com/miznizzz/claudefun/tree/main/skills/the-anthropologist" target="_blank"><span class="skill-icon">👁</span><div><div class="skill-name">The Anthropologist</div><div class="skill-desc">Turns observations into properly framed cultural insights.</div></div></a>
-    <a class="skill-row" href="https://github.com/miznizzz/claudefun/tree/main/skills/the-consultant-architect" target="_blank"><span class="skill-icon">💼</span><div><div class="skill-name">The Consultant Architect</div><div class="skill-desc">Freelance positioning and consulting strategy skill.</div></div></a>
-    <a class="skill-row" href="https://github.com/miznizzz/claudefun/tree/main/skills/content-multiplier" target="_blank"><span class="skill-icon">📡</span><div><div class="skill-name">Content Multiplier</div><div class="skill-desc">One piece of content. Multiple channels. Voice intact.</div></div></a>
-    <a class="skill-row" href="https://github.com/miznizzz/claudefun/tree/main/skills/dr-candid-workout-planner" target="_blank"><span class="skill-icon">💪</span><div><div class="skill-name">Dr. Candid Workout Planner</div><div class="skill-desc">Weekly workout planning. Interrogates context before prescribing.</div></div></a>
-  </div></div>
-</section>
-<section class="section" id="writing">
-  <div class="section-header">
-    <h2 class="section-title">Writing</h2>
-    <span class="section-count">2 publications</span>
-  </div>
-  <div class="project-grid">
-    <a class="project-card" href="https://qualiteathoughts.substack.com" target="_blank"><span class="card-tag tag-skill">Research</span><h3 class="card-title">QualiTEA Thoughts</h3><p class="card-desc">A newsletter about the craft of qualitative research — written from the inside, for researchers and the clients who commission them.</p><div class="card-footer"><span class="card-status">Substack</span><span class="card-arrow">↗</span></div></a>
-    <a class="project-card" href="https://baseerat.substack.com" target="_blank"><span class="card-tag tag-creative">Culture</span><h3 class="card-title">Baseerat</h3><p class="card-desc">Cultural commentary and consumer insight essays. Observations about how people behave, what it means, and what it signals.</p><div class="card-footer"><span class="card-status">Substack</span><span class="card-arrow">↗</span></div></a>
-  </div>
-</section>
-<div class="about-strip">
-  <p>Built by a qualitative researcher who got a bit carried away with Claude.</p>
-  <a href="https://myranizami.com" target="_blank">myranizami.com →</a>
+
+<div class="wrap">
+  <section class="section" id="tools" aria-labelledby="tools-title">
+    <p class="eyebrow">The tools</p>
+    <div class="section-head">
+      <h2 class="h1" id="tools-title">Things I use, and a few I made for fun</h2>
+      <p>Every window below is the real thing, running. Click through and it's yours to use. Nothing needs an account, and the trackers save to your own browser.</p>
+    </div>
+
+    <div class="group">
+      <h3 class="h2">Trips</h3>
+      <div class="items c3">
+        <article class="item wide">
+          <div class="win" aria-hidden="true"><iframe src="./long-way-east/" loading="lazy" tabindex="-1" title=""></iframe></div>
+          <h4 class="h3"><a href="./long-way-east/">The Long Way East</a></h4>
+          <p>Ninety-three days from Hanoi to Karachi for my 2027 sabbatical: Vietnam, Japan and the Stans, with the visas, the money and a to-do list that knows its deadlines.</p>
+          <p class="small">Spring 2027, still being planned</p>
+        </article>
+        <article class="item">
+          <div class="win" aria-hidden="true"><iframe src="./madrid/" loading="lazy" tabindex="-1" title=""></iframe></div>
+          <h4 class="h3"><a href="./madrid/">Three days of caliphs</a></h4>
+          <p>Madrid with my parents, plus day trips to the great mosque of Córdoba and the Aljafería in Zaragoza. Train times, lunch bookings and a no-pork phrase card for the bar.</p>
+          <p class="small">October 2026</p>
+        </article>
+        <article class="item">
+          <div class="win" aria-hidden="true"><iframe src="./puglia-trip/" loading="lazy" tabindex="-1" title=""></iframe></div>
+          <h4 class="h3"><a href="./puglia-trip/">Puglia</a></h4>
+          <p>An opinionated plan for the heel of Italy, with a recap of how it went written after we got home.</p>
+          <p class="small">August and September 2026</p>
+        </article>
+        <article class="item">
+          <div class="win" aria-hidden="true"><iframe src="./tunisia-trip/" loading="lazy" tabindex="-1" title=""></iframe></div>
+          <h4 class="h3"><a href="./tunisia-trip/">Tunisia</a></h4>
+          <p>Nine days: the Tunis medina, the Roman town at Dougga, a Sahara camp, El Jem and Sidi Bou Saïd.</p>
+          <p class="small">May 2026</p>
+        </article>
+        <article class="item">
+          <div class="win" aria-hidden="true"><iframe src="./travel-tracker/" loading="lazy" tabindex="-1" title=""></iframe></div>
+          <h4 class="h3"><a href="./travel-tracker/">The Grand Tour</a></h4>
+          <p>Every country I've been to or want to: a world map, city checklists, the trip pipeline and passport stamps. Yours saves in your browser.</p>
+          <p class="small">Tracker</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3 class="h2">Oracles and rituals</h3>
+      <div class="items c4">
+        <article class="item">
+          <div class="win tall" aria-hidden="true"><iframe src="https://claudefun.vercel.app/feral-horoscope/" loading="lazy" tabindex="-1" title=""></iframe></div>
+          <h4 class="h3"><a href="https://claudefun.vercel.app/feral-horoscope/">Feral Horoscope</a></h4>
+          <p>Your sign, your mood and one thing that happened today. Back comes a horoscope that tells you what to do.</p>
+          <p class="small">Runs on the Claude API</p>
+        </article>
+        <article class="item">
+          <div class="win tall" aria-hidden="true"><iframe src="https://claudefun.vercel.app/8-ball/" loading="lazy" tabindex="-1" title=""></iframe></div>
+          <h4 class="h3"><a href="https://claudefun.vercel.app/8-ball/">8-Ball Oracle</a></h4>
+          <p>Ask the void. Get a verdict, a sharp answer and a dry footnote. Mystical, but with an MBA.</p>
+          <p class="small">Runs on the Claude API</p>
+        </article>
+        <article class="item">
+          <div class="win tall" aria-hidden="true"><iframe src="./dreadship-oracle/" loading="lazy" tabindex="-1" title=""></iframe></div>
+          <h4 class="h3"><a href="./dreadship-oracle/">Dreadship Oracle</a></h4>
+          <p>Draw three cards and write about the one you avoided. Reflection that isn't wellness content.</p>
+          <p class="small">Journal</p>
+        </article>
+        <article class="item">
+          <div class="win tall" aria-hidden="true"><iframe src="./dual-sunday/" loading="lazy" tabindex="-1" title=""></iframe></div>
+          <h4 class="h3"><a href="./dual-sunday/">Dual Sunday Spell Drop™</a></h4>
+          <p>Sunday morning sets the week's bearing. Sunday evening reads the evidence. The moon phase is live.</p>
+          <p class="small">Weekly planner</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3 class="h2">Games and stories</h3>
+      <div class="items c3">
+        <article class="item">
+          <div class="win" aria-hidden="true"><iframe src="./elsewhere/" loading="lazy" tabindex="-1" title=""></iframe></div>
+          <h4 class="h3"><a href="./elsewhere/">Elsewhere</a></h4>
+          <p>A small game in three worlds. The map is fading, and you bring each place's song back by talking to the people who live there. Watch out for the man with the green umbrella.</p>
+          <p class="small">Namibia, Thailand, Laos</p>
+        </article>
+        <article class="item">
+          <div class="win" aria-hidden="true"><iframe src="./little-wendle/" loading="lazy" tabindex="-1" title=""></iframe></div>
+          <h4 class="h3"><a href="./little-wendle/">The Marrow Show Murder</a></h4>
+          <p>A three-time marrow champion is found dead in the vestry of St Aldric's. Read the timeline, question the suspects, name the killer.</p>
+          <p class="small">From my weekly mystery cases</p>
+        </article>
+        <article class="item">
+          <div class="win" aria-hidden="true"><iframe src="./moodboard-sessions/" loading="lazy" tabindex="-1" title=""></iframe></div>
+          <h4 class="h3"><a href="./moodboard-sessions/">The Moodboard Sessions</a></h4>
+          <p>Eight moodboards from one lazy Sunday, each with my prompt and its lore. By the third, a ghost who wants croissants had started a cinematic universe.</p>
+          <p class="small">October 2026</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3 class="h2">London</h3>
+      <ol class="reads">
+        <li>
+          <p class="title"><a href="./shoe-in-the-chimney/">The Shoe in the Chimney</a></p>
+          <p>Why people in Britain bricked worn-out shoes into their houses for six hundred years, and why builders still find them.</p>
+          <p class="small">Rabbit hole, December 2026</p>
+        </li>
+        <li>
+          <p class="title"><a href="./fake-stone-of-lambeth/">The Fake Stone of Lambeth</a></p>
+          <p>Half of Georgian London's stone lions are pottery, made by a woman everyone called Mrs. You walk past her biggest cat on Westminster Bridge.</p>
+          <p class="small">Rabbit hole, November 2026</p>
+        </li>
+        <li>
+          <p class="title"><a href="./peckham-deals/">Peckham Deals Board</a></p>
+          <p>Cheap eats in SE15, filtered by day, budget and meal. Spot a new one on a walk and add it to the board.</p>
+          <p class="small">Tool</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section skills" id="skills" aria-labelledby="skills-title">
+    <p class="eyebrow">The skills</p>
+    <div class="section-head">
+      <h2 class="h1" id="skills-title">Twenty-three skills you can give Claude</h2>
+      <p>Each one is a folder on GitHub under the MIT licence. Most started because I needed them myself, so they're opinionated. Take what's useful.</p>
+    </div>
+
+    <div class="group">
+      <h3 class="h2">Better answers</h3>
+      <ul class="skill-list">
+        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/response-optimisation">Response Optimisation</a><span>Picks the right length and format for each answer, and cuts the padding.</span></li>
+        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/response-evaluation">Response Evaluation</a><span>A check before sending, to catch the answer that misses the question.</span></li>
+        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/reasoning-transparency">Reasoning Transparency</a><span>Shows how it got there, so you can argue with a step instead of the whole conclusion.</span></li>
+      </ul>
+    </div>
+
+    <div class="group">
+      <h3 class="h2">Behaviour and self-correction</h3>
+      <ul class="skill-list">
+        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/self-improvement">Self-Improvement</a><span>When Claude gets something wrong, it works out why, fixes it and logs the lesson.</span></li>
+        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/scope-creep-interceptor">Scope Creep Interceptor</a><span>Notices a small ask turning into a big one, and says so while it's still cheap.</span></li>
+        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/proactive-research">Proactive Research</a><span>Looks it up first. Asks you only for what it can't find.</span></li>
+        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/prompt-architect">Prompt Architect</a><span>Turns a vague prompt into one that gets a better answer.</span></li>
+        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/memory-curator">Memory Curator</a><span>Keeps long-term memory accurate and free of duplicates.</span></li>
+      </ul>
+    </div>
+
+    <div class="group">
+      <h3 class="h2">How it talks to you</h3>
+      <ul class="skill-list">
+        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/emotional-support">Emotional Support</a><span>Hears when you aren't asking for a task, and drops the task voice.</span></li>
+        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/the-contrarian">The Contrarian</a><span>A devil's advocate on request, in three strengths.</span></li>
+        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/creative-constraint-generator">Creative Constraint Generator</a><span>One slightly uncomfortable rule to get you unstuck. That's the point.</span></li>
+        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/session-primer">Session Primer</a><span>A quick read of where things stand before you start work.</span></li>
+      </ul>
+    </div>
+
+    <div class="group">
+      <h3 class="h2">A personal operating system</h3>
+      <ul class="skill-list">
+        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/future-myra-frame">Future Myra Frame</a><span>Weighs each recommendation against your long-term plans, not just this week.</span></li>
+        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/cognitive-load-balancer">Cognitive Load Balancer</a><span>Matches the task to the energy you have today.</span></li>
+        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/health-safety-optimizer">Health Safety Optimizer</a><span>A safety check that runs before any health suggestion gets made.</span></li>
+        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/personal-lexicon-keeper">Personal Lexicon Keeper</a><span>Keeps your own words for things instead of swapping in AI-speak.</span></li>
+        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/the-hype-dossier">The Hype Dossier</a><span>Grounded delulu. Confidence backed by receipts.</span></li>
+        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/the-witness">The Witness</a><span>Reflects your patterns back to you. No advice.</span></li>
+        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/parallel-lives-simulator">Parallel Lives Simulator</a><span>Two or three honest projections of where a choice could lead. Neither cheerful nor doomy.</span></li>
+      </ul>
+    </div>
+
+    <div class="group">
+      <h3 class="h2">Work and creative</h3>
+      <ul class="skill-list">
+        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/the-anthropologist">The Anthropologist</a><span>Turns something you noticed into a properly framed cultural insight.</span></li>
+        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/the-consultant-architect">The Consultant Architect</a><span>Positioning, pricing and pitching for independent consultants.</span></li>
+        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/content-multiplier">Content Multiplier</a><span>Takes one piece of writing to several channels without losing your voice.</span></li>
+        <li><a href="https://github.com/miznizzz/claudefun/tree/main/skills/dr-candid-workout-planner">Dr. Candid Workout Planner</a><span>Plans the week's workouts after asking what your week really looks like.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="writing" aria-labelledby="writing-title">
+    <p class="eyebrow">The writing</p>
+    <h2 class="visually-hidden" id="writing-title">Writing</h2>
+    <div class="pubs">
+      <article class="pub">
+        <h3 class="h1">QualiTEA Thoughts</h3>
+        <p>On the craft of qualitative research, written from the inside for researchers and the people who hire them.</p>
+        <a href="https://qualiteathoughts.substack.com">Read QualiTEA Thoughts</a>
+      </article>
+      <article class="pub">
+        <h3 class="h1">Baseerat</h3>
+        <p>Essays that read pop culture as sociology: how people behave, and what it says about them.</p>
+        <a href="https://baseerat.substack.com">Read Baseerat</a>
+      </article>
+    </div>
+  </section>
 </div>
-<footer>
-  <p>claudefun · by <a href="https://myranizami.com">Myra Nizami</a> · MIT licence</p>
-  <p><a href="https://github.com/miznizzz/claudefun" target="_blank">github.com/miznizzz/claudefun</a></p>
+
+<footer class="close">
+  <div class="wrap">
+    <p class="close-line">Built by a qualitative researcher who got carried away with Claude.</p>
+    <div class="close-foot">
+      <ul>
+        <li><a href="https://myranizami.com">myranizami.com</a></li>
+        <li><a href="https://github.com/miznizzz/claudefun">GitHub</a></li>
+        <li><a href="https://qualiteathoughts.substack.com">QualiTEA Thoughts</a></li>
+        <li><a href="https://baseerat.substack.com">Baseerat</a></li>
+      </ul>
+      <p>Code and skills under the MIT licence</p>
+    </div>
+  </div>
 </footer>
+
+<script>
+/* Scale each live window's page to fit its frame. */
+(function () {
+  var wins = document.querySelectorAll('.win');
+  if (!('ResizeObserver' in window)) return;
+  var ro = new ResizeObserver(function (entries) {
+    entries.forEach(function (e) {
+      var f = e.target.querySelector('iframe');
+      if (f) e.target.style.setProperty('--s', e.contentRect.width / f.offsetWidth);
+    });
+  });
+  wins.forEach(function (w) { ro.observe(w); });
+})();
+</script>
 </body>
 </html>

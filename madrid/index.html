@@ -1,0 +1,754 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Three days of caliphs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400;1,6..96,600&family=Syne:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --stock:#fbf9f3;
+  --ink:#2343a0;        /* riso medium blue */
+  --ink-soft:#5468aa;
+  --sun:#ffc21a;        /* riso sunflower */
+  --pink:#ff4fa0;       /* riso fluorescent pink */
+  --note-ink:#24305e;
+  --line:rgba(35,67,160,.2);
+  --blend:multiply;
+  --tint:rgba(255,194,26,.22);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --stock:#101a3f; --ink:#eef1fb; --ink-soft:#a9b5dc; --sun:#ffc21a; --pink:#ff6fb3;
+    --line:rgba(238,241,251,.2); --blend:screen; --tint:rgba(255,194,26,.14);
+  }
+}
+:root[data-theme="dark"]{
+  --stock:#101a3f; --ink:#eef1fb; --ink-soft:#a9b5dc; --sun:#ffc21a; --pink:#ff6fb3;
+  --line:rgba(238,241,251,.2); --blend:screen; --tint:rgba(255,194,26,.14);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--stock);color:var(--ink);font-family:'Syne',system-ui,sans-serif;font-size:15px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;mix-blend-mode:var(--blend);
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.page{max-width:660px;margin:0 auto;padding:0 18px}
+.bm{font-family:'Bodoni Moda',Didot,serif;font-optical-sizing:auto}
+.bc{font-family:'Barlow Condensed','Arial Narrow',sans-serif}
+
+/* misregistered riso type */
+.riso{position:relative;display:inline-block;isolation:isolate}
+.riso::after{content:attr(data-t);position:absolute;left:.045em;top:.035em;color:var(--sun);mix-blend-mode:var(--blend);z-index:-1;white-space:pre}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:var(--stock);border-bottom:1.5px solid var(--ink);padding-top:env(safe-area-inset-top,0px)}
+.nav .row{max-width:660px;margin:0 auto;padding:8px 18px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.nav .mark{font-family:'Bodoni Moda',serif;font-style:italic;font-size:1rem;white-space:nowrap}
+.nav .links{display:flex;gap:12px;overflow-x:auto}
+.nav a{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.95rem;text-decoration:none;white-space:nowrap}
+.nav a:hover{color:var(--pink)}
+@media(max-width:440px){.nav .mark{display:none}.nav .row{justify-content:center}}
+
+/* cover */
+.cover{padding:26px 0 8px;text-align:center}
+.cover .for{font-family:'Bodoni Moda',serif;font-style:italic;font-size:1.05rem;color:var(--ink-soft)}
+.astro{width:min(92vw,420px);height:auto;display:block;margin:14px auto 0;overflow:visible}
+.cover h1{font-family:'Bodoni Moda',serif;font-optical-sizing:auto;font-weight:400;font-size:clamp(3rem,14vw,5.8rem);
+  line-height:.86;letter-spacing:-.025em;margin-top:6px}
+.cover h1 i{font-style:italic}
+.cover .dek{margin:18px auto 0;max-width:36ch;font-size:.98rem}
+.cover .dates{margin-top:16px;display:inline-block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.15rem;
+  background:var(--pink);color:#fff;padding:3px 12px;transform:rotate(-2deg)}
+
+/* part openers */
+.part{margin-top:56px;display:flex;align-items:center;gap:14px}
+.part .star{width:30px;height:30px;flex:0 0 auto}
+.part h2{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:400;font-size:2.4rem;line-height:1}
+.part::after{content:"";flex:1;height:1.5px;background:var(--ink)}
+
+/* sticky note */
+.note{position:relative;margin:28px 6px 0;background:var(--sun);color:var(--note-ink);padding:22px 18px 16px;transform:rotate(-1deg);
+  box-shadow:3px 4px 0 rgba(35,67,160,.18)}
+.note::before{content:"";position:absolute;top:-11px;left:50%;width:96px;height:22px;transform:translateX(-50%) rotate(3deg);
+  background:rgba(255,255,255,.55);border:1px solid rgba(36,48,94,.15)}
+.note h3{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:400;font-size:1.6rem;line-height:1}
+.note ol{margin-top:12px;padding-left:1.25em;display:grid;gap:9px}
+.note li{font-size:.9rem}
+.note li b{font-weight:700}
+
+/* phrase card */
+.card{margin-top:22px;border:1.5px dashed var(--ink);padding:16px 16px 14px;position:relative}
+.card .snip{position:absolute;top:-12px;left:14px;background:var(--stock);padding:0 6px;font-size:1rem;color:var(--pink)}
+.card h3{font-family:'Bodoni Moda',serif;font-weight:400;font-size:1.45rem;line-height:1.05}
+.card .sub{font-size:.8rem;color:var(--ink-soft);margin-top:3px}
+.card dl{margin-top:12px;display:grid;gap:10px}
+.card dt{font-family:'Bodoni Moda',serif;font-style:italic;font-size:1.2rem;line-height:1.2}
+.card dd{font-size:.8rem;color:var(--ink-soft)}
+
+/* packing */
+details{margin-top:12px;border:1.5px solid var(--ink)}
+summary{cursor:pointer;list-style:none;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;font-family:'Bodoni Moda',serif;font-size:1.2rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.5rem;line-height:1;color:var(--pink)}
+details[open] summary::after{content:"–"}
+details[open] summary{border-bottom:1px solid var(--line)}
+.packlist{list-style:none;padding:6px 14px 12px;columns:2;column-gap:20px}
+@media(max-width:460px){.packlist{columns:1}}
+.packlist li{font-size:.84rem;padding:5px 0 5px 16px;position:relative;break-inside:avoid}
+.packlist li::before{content:"";position:absolute;left:0;top:11px;width:7px;height:7px;background:var(--sun);transform:rotate(45deg)}
+.packlist li b{font-weight:700}
+.liq{margin-top:14px;font-size:.84rem;background:var(--ink);color:var(--stock);padding:12px 14px}
+.liq b{color:var(--sun)}
+
+/* weather */
+.wx{margin-top:22px;display:grid;grid-template-columns:repeat(5,1fr);border:1.5px solid var(--ink)}
+.wx div{padding:10px 4px;text-align:center;border-right:1px solid var(--line)}
+.wx div:last-child{border-right:0}
+.wx .d{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.9rem}
+.wx .t{font-family:'Bodoni Moda',serif;font-size:1.55rem;line-height:1.1}
+.wx .t small{font-size:.75rem;color:var(--ink-soft)}
+.wx .s{font-size:.7rem;color:var(--ink-soft);line-height:1.25}
+.wx .soft .t{color:var(--ink-soft)}
+.wxnote{font-size:.78rem;color:var(--ink-soft);margin-top:7px}
+
+/* days */
+.day{margin-top:52px;scroll-margin-top:58px}
+.dhead{display:grid;grid-template-columns:1fr 112px;gap:10px;align-items:end;border-bottom:1.5px solid var(--ink);padding-bottom:8px}
+.dhead .when{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:1rem;color:var(--ink-soft)}
+.dhead h3{font-family:'Bodoni Moda',serif;font-optical-sizing:auto;font-weight:400;font-size:clamp(3rem,14vw,5.4rem);line-height:.9;letter-spacing:-.02em}
+.dhead h3 i{font-style:italic}
+.day.quiet .dhead h3{font-size:clamp(2.4rem,10vw,3.6rem)}
+.dial{width:112px;height:112px;overflow:visible}
+.vibe{font-family:'Bodoni Moda',serif;font-style:italic;font-size:1.1rem;line-height:1.5;margin-top:12px;max-width:48ch}
+
+/* ticket stub */
+.tk{margin-top:16px;display:grid;grid-template-columns:1fr 84px;border:1.5px solid var(--ink)}
+.tk .main{padding:11px 13px}
+.tk .what{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.92rem;color:var(--ink-soft)}
+.tk .times{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.25rem;line-height:1.25;margin-top:2px}
+.tk .fine{font-size:.75rem;color:var(--ink-soft);margin-top:4px;line-height:1.45}
+.tk .stub{border-left:1.5px dashed var(--ink);display:grid;place-items:center;position:relative}
+.tk .stub::before,.tk .stub::after{content:"";position:absolute;left:-9px;width:16px;height:16px;border-radius:50%;background:var(--stock);border:1.5px solid var(--ink)}
+.tk .stub::before{top:-9px}.tk .stub::after{bottom:-9px}
+.stamp{width:60px;height:60px;border-radius:50%;border:2px solid var(--pink);color:var(--pink);display:grid;place-items:center;text-align:center;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.78rem;line-height:1.05;transform:rotate(-14deg)}
+.stamp span{display:block;font-size:1rem}
+
+.plan{margin-top:16px;list-style:none;border-top:1.5px solid var(--ink)}
+.plan li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.plan .tm{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem}
+.plan .tx{font-size:.88rem}
+.plan .tx b{font-weight:700}
+.plan .tx em{display:block;font-style:normal;font-size:.78rem;color:var(--ink-soft);margin-top:1px}
+.plan li.move .tm{color:var(--pink)}
+
+.eat{margin-top:14px;padding:14px 15px;background:var(--tint)}
+.eat h4{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:400;font-size:1.3rem;line-height:1}
+.eat p{font-size:.86rem;margin-top:6px}
+.eat p b{font-weight:700}
+.eat .order{margin-top:9px;font-size:.83rem;border-top:1.5px dashed var(--line);padding-top:8px}
+.eat .order b{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.98rem}
+.eat .ask{margin-top:6px;font-size:.8rem;color:var(--ink-soft)}
+
+/* marginalia lore */
+.lore{margin-top:18px;display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start}
+.lore .star{width:20px;height:20px;margin-top:4px}
+.lore p{font-family:'Bodoni Moda',serif;font-style:italic;font-size:1.06rem;line-height:1.45}
+
+/* money */
+.money{margin-top:14px;width:100%;border-collapse:collapse;font-size:.88rem}
+.money td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.money td:last-child{text-align:right;font-family:'Bodoni Moda',serif;font-size:1.1rem;white-space:nowrap;padding-left:12px}
+.money tr.sum td{border-top:2px solid var(--ink);border-bottom:0;padding-top:12px;font-weight:700}
+.money tr.sum td:last-child{font-size:1.6rem;color:var(--pink)}
+.money .paid{color:var(--ink-soft)}
+
+.colo{margin-top:56px;padding:22px 0 44px;border-top:1.5px solid var(--ink);display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.colo .sig{font-family:'Bodoni Moda',serif;font-style:italic;font-size:2rem;line-height:1}
+.colo p{font-size:.74rem;color:var(--ink-soft);max-width:32ch;text-align:right}
+/* food tab */
+.plates{margin-top:16px;border:1.5px solid var(--ink)}
+.plates .r{display:grid;grid-template-columns:48px 1fr;border-bottom:1px solid var(--line)}
+.plates .r:last-child{border-bottom:0}
+.plates .d{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;padding:9px 8px;border-right:1px solid var(--line)}
+.plates .m{padding:8px 10px;font-size:.84rem;display:grid;gap:2px}
+.plates .m span b{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.92rem;color:var(--pink);display:inline-block;width:20px}
+.ftabs{display:flex;gap:6px;overflow-x:auto;margin-top:22px;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.ftabs button{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;border:1.5px solid var(--ink);background:var(--stock);color:var(--ink);padding:6px 12px;cursor:pointer;white-space:nowrap}
+.ftabs button[aria-selected="true"]{background:var(--ink);color:var(--stock)}
+.fpanel{margin-top:6px}
+.fpanel[hidden]{display:none}
+.fpanel .area{font-size:.8rem;color:var(--ink-soft);margin:8px 0 2px}
+.spot{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}
+.spot .nm{font-weight:700;font-size:.96rem;line-height:1.3}
+.spot .ad{font-size:.78rem;color:var(--ink-soft)}
+.spot .ds{font-size:.84rem;margin-top:4px}
+.spot .ds i{color:var(--ink-soft)}
+.chips{margin-top:3px}
+.chip{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.82rem;background:var(--sun);color:var(--note-ink);padding:0 7px;margin:2px 4px 0 0}
+.chip.pick{background:var(--pink);color:#fff}
+.go{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;text-decoration:none;border:1.5px solid var(--pink);color:var(--pink);padding:5px 11px;white-space:nowrap;margin-top:2px}
+.go:hover{background:var(--pink);color:#fff}
+/* my list */
+.mine-count{font-weight:700;font-size:1.25rem;margin-top:6px}
+.mine-filters{display:grid;gap:6px;margin:10px 0 4px}
+.mf-row{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mf{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.92rem;border:1.5px solid var(--line);background:var(--stock);color:var(--ink);padding:3px 10px;cursor:pointer;white-space:nowrap}
+.mf.on{border-color:var(--ink);background:var(--ink);color:var(--stock)}
+.mrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+.mstate{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.95rem;min-width:78px;border:1.5px solid var(--line);background:var(--stock);color:var(--ink-soft);padding:5px 10px;cursor:pointer;white-space:nowrap}
+.mstate[aria-pressed="true"]{border-color:var(--pink);background:var(--pink);color:#fff}
+.mrow .nm{font-weight:700;font-size:.96rem;line-height:1.3}
+.mrow .ad{font-size:.78rem;color:var(--ink-soft)}
+.mrow.done .nm{color:var(--ink-soft)}
+.tick{width:30px;height:30px;border-radius:50%;border:2px solid var(--pink);background:transparent;color:#fff;font-weight:700;font-size:1rem;cursor:pointer;margin-top:1px}
+.tick[aria-pressed="true"]{background:var(--pink)}
+.mnote{width:100%;margin-top:5px;font:inherit;font-size:.82rem;color:var(--ink);background:transparent;border:0;border-bottom:1px dashed var(--line);padding:3px 0}
+.mnote::placeholder{color:var(--ink-soft);opacity:.7}
+.mnote:focus{outline:none;border-bottom-color:var(--pink)}
+.macts{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.macts .row{display:flex;gap:6px;align-items:center}
+.mfav,.mdel{background:none;border:0;color:var(--pink);font-size:1.15rem;line-height:1;cursor:pointer;padding:2px 4px}
+.mdel{color:var(--ink-soft);font-size:.85rem;font-family:'Barlow Condensed',sans-serif}
+.heart{color:var(--pink)}
+.mtag{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.74rem;padding:0 6px;margin-left:4px;background:var(--sun);color:var(--note-ink);vertical-align:1px}
+.mine-add{margin-top:16px;border:1.5px dashed var(--ink);padding:12px;display:grid;gap:8px}
+.mine-add[hidden]{display:none}
+.ma-h{font-style:italic;font-size:1.2rem}
+.mine-add input,.mine-add select{font:inherit;font-size:.88rem;color:var(--ink);background:var(--stock);border:1.5px solid var(--line);padding:6px 8px;min-width:0}
+.ma-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+.mine-add button{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;background:var(--pink);color:#fff;border:0;padding:6px 14px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star8" viewBox="-50 -50 100 100">
+    <rect x="-30" y="-30" width="60" height="60" fill="none" stroke="currentColor" stroke-width="5"/>
+    <rect x="-30" y="-30" width="60" height="60" fill="none" stroke="currentColor" stroke-width="5" transform="rotate(45)"/>
+    <circle r="9" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<nav class="nav" aria-label="Sections"><div class="row">
+  <span class="mark">Caliphs, vol. 1</span>
+  <span class="links"><a href="#before">Before</a><a href="#wed">Wed</a><a href="#cordoba">Córdoba</a><a href="#madrid">Madrid</a><a href="#zaragoza">Zaragoza</a><a href="#food">Food</a></span>
+</div></nav>
+
+<div class="page">
+
+<header class="cover">
+  <p class="for">a pocket astrolabe for Myra &amp; her parents</p>
+  <svg class="astro" id="astro" viewBox="-210 -210 420 420" role="img" aria-label="An astrolabe plotting Madrid at the centre, Córdoba to the south-west and Zaragoza to the north-east, at their real relative positions"></svg>
+  <h1><span class="riso" data-t="Three days">Three days</span><br><i class="riso" data-t="of caliphs.">of caliphs.</i></h1>
+  <p class="dek">One base in Madrid, two day trips into Al-Andalus: the great mosque of Córdoba and the palace of the kings of Zaragoza.</p>
+  <span class="dates">14–18 October</span>
+</header>
+
+<!-- ═════════ BEFORE ═════════ -->
+<div class="part" id="before"><svg class="star" style="color:var(--pink)"><use href="#star8"/></svg><h2>Before</h2></div>
+
+<aside class="note">
+  <h3>Three things, then you're done</h3>
+  <ol>
+    <li><b>Book Saturday lunch in Zaragoza</b>: La Ternasca 876 11 58 63 or Casa Lac 976 29 90 25.</li>
+    <li><b>Book Mawey Taco Bar for Saturday dinner</b>, three, after 20:00: 918 78 52 01. San Bernardo 5, 7 min from the hotel.</li>
+    <li><b>Put everyone's train and Mezquita QR codes on your phone</b>, via the Omio app or Wallet.</li>
+    <li><b>Aljafería booked for 13:00</b> ✓</li>
+  </ol>
+</aside>
+
+<div class="card">
+  <span class="snip">✂</span>
+  <h3>Say it at the bar</h3>
+  <p class="sub">Screenshot this for your parents.</p>
+  <dl>
+    <div><dt>Sin cerdo y sin vino, por favor.</dt><dd>No pork and no wine, please.</dd></div>
+    <div><dt>¿Lleva jamón, vino o manteca de cerdo?</dt><dd>Does it have ham, wine or lard in it? Lard hides in pastries and roasts.</dd></div>
+    <div><dt>Un mosto, por favor.</dt><dd>A chilled grape juice — the classic non-drinker's order.</dd></div>
+    <div><dt>Salmorejo sin jamón.</dt><dd>The cold tomato soup, without the ham on top.</dd></div>
+  </dl>
+</div>
+
+<div class="wx" aria-label="Forecast">
+  <div><div class="d">Wed</div><div class="t">24°<small>/12</small></div><div class="s">Sunny</div></div>
+  <div><div class="d">Thu</div><div class="t">24°<small>/12</small></div><div class="s">Sunny</div></div>
+  <div><div class="d">Fri</div><div class="t">23°<small>/12</small></div><div class="s">Sunny</div></div>
+  <div class="soft"><div class="d">Sat</div><div class="t">~21°</div><div class="s">Not out yet</div></div>
+  <div class="soft"><div class="d">Sun</div><div class="t">~22°</div><div class="s">Not out yet</div></div>
+</div>
+<p class="wxnote">Madrid forecast from the Met Office, checked 8 Oct. Córdoba usually runs a few degrees warmer. Saturday and Sunday are October averages until the forecast reaches them.</p>
+
+<p class="liq"><b>The liquids rule that matters is Madrid's.</b> Gatwick now allows up to 2 litres, but Madrid still limits each container to 100ml on the way home.</p>
+<details open>
+  <summary>Essentials</summary>
+  <ul class="packlist">
+    <li>Passports, boarding passes, train QRs</li>
+    <li>Meds in your cabin bag</li>
+    <li>Tees and one or two long sleeves</li>
+    <li>A warm layer for evenings</li>
+    <li>Light scarf for the Mezquita</li>
+    <li>Your best walking shoes</li>
+    <li>Sunglasses</li>
+    <li>Water bottle each</li>
+    <li>Chargers and a power bank</li>
+    <li>A day tote for the trains</li>
+    <li>Some cash for small bars</li>
+  </ul>
+</details>
+<details>
+  <summary>Skincare</summary>
+  <ul class="packlist">
+    <li>LRP Toleriane cleanser, <b>decanted</b></li>
+    <li>Avène Thermal Water, <b>the 50ml can only</b></li>
+    <li>The Ordinary HA 2% + B5</li>
+    <li>HERcosmetics Vit C, mornings</li>
+    <li>Avène Hydrance Rich</li>
+    <li>Cicaplast B5</li>
+    <li>Cabana Glow SPF</li>
+    <li>Bioderma Photoderm for reapplying</li>
+    <li>Banana Bright eye cream</li>
+    <li>Rosehip oil, <b>small decant</b></li>
+    <li>Kora Bakuchiol, settled nights only</li>
+    <li>Antihistamines</li>
+  </ul>
+</details>
+
+<!-- ═════════ THERE ═════════ -->
+<div class="part"><svg class="star" style="color:var(--pink)"><use href="#star8"/></svg><h2>There</h2></div>
+
+<!-- WED -->
+<article class="day quiet" id="wed">
+  <div class="dhead">
+    <div><div class="when">Wednesday 14, arrival</div><h3><i>Land softly.</i></h3></div>
+    <svg class="dial" data-stops="21.25,21.75" data-move="17.1-20.6"></svg>
+  </div>
+  <div class="tk"><div class="main">
+    <div class="what">easyJet EZY8017, Gatwick North to Madrid T1</div>
+    <div class="times">17:05 → 20:35</div>
+    <div class="fine">Ref KD9WFL6, cabin bags only. Taxi waiting at arrivals, ref 983070158. Hotel: Casón del Tormes, Calle del Río 7.</div>
+  </div><div class="stub"><div class="stamp">Paid<span>✈</span></div></div></div>
+  <ul class="plan">
+    <li><span class="tm">21:45</span><span class="tx"><b>Esfahan</b>, Calle de San Bernardino 1, five minutes across Plaza de España. Persian: grilled kebabs, saffron rice, yogurt dishes. About €16–30 each, kitchen till midnight.<em>The low-energy pick. La Ardosa and La Manuela move to Friday.</em></span></li>
+  </ul>
+  <div class="eat">
+    <h4>Eat</h4>
+    <p>At La Ardosa: the tortilla (they'll make it without onion), salmorejo and bacalao. About €10–15 each. Skip the croquetas, which are ham.</p>
+    <p class="ask">La Ardosa is a famous beer bar, so late evening means a loud room of pints. Ordering a mosto is completely normal, but if the crowd isn't your parents' scene, move it to Friday lunch.</p>
+    <div class="order"><b>Also nearby, all serving food past midnight</b></div>
+    <p><b>Casa Macareno</b>, San Vicente Ferrer 44 — on La Manuela's street, with a proper dining room and tables you can book. Salmorejo sin jamón, bacalao fritters, confit artichokes. Skip the ham, croquetas, huevos rotos and suckling pig. Open till 1:30.</p>
+    <p><b>Café Comercial</b>, Glorieta de Bilbao 7 — a grand café from 1887 with the original mirrors and marble, about 10 minutes' walk away. The most parent-friendly room of the lot. Bravas, shrimp tortilla, ensaladilla. Skip the meatballs, which come in a sherry sauce. Open till 2am.</p>
+    <p><b>Pez Tortilla</b>, Calle del Pez 36 — gourmet tortilla and croquetas, kitchen till midnight. Stick to the boletus, pisto or garlic-prawn croquetas. Lots of high stools and a beer-heavy crowd, so it's the least comfortable for your parents.</p>
+  </div>
+</article>
+
+<!-- THU -->
+<article class="day" id="cordoba">
+  <div class="dhead">
+    <div><div class="when">Thursday 15, day trip</div><h3><span class="riso" data-t="Córdoba">Córdoba</span></h3></div>
+    <svg class="dial" data-stops="13.67,14.5,15.6,16.5" data-move="11.67-13.42,17.33-19.7"></svg>
+  </div>
+  <p class="vibe">The great mosque first. Breakfast at Federal Café, a taxi from the station, then a tortilla before your 14:30 slot.</p>
+  <div class="tk"><div class="main">
+    <div class="what">Ouigo, Atocha to Córdoba and back</div>
+    <div class="times">11:40 → 13:25<br>17:47 → 19:42</div>
+    <div class="fine">Seats booked together.</div>
+  </div><div class="stub"><div class="stamp">Paid<span>£68</span></div></div></div>
+  <ul class="plan">
+    <li class="move"><span class="tm">10:50</span><span class="tx">Leave the hotel for Atocha.</span></li>
+    <li class="move"><span class="tm">13:25</span><span class="tx"><b>Taxi from the rank outside the station</b>, 5–10 minutes and about €8. Save the walk for later; this buys you your buffer.</span></li>
+    <li><span class="tm">13:40</span><span class="tx"><b>A wedge of tortilla at Bar Santos</b>, by the mosque wall. Standing, fifteen minutes, done.</span></li>
+    <li><span class="tm">14:30</span><span class="tx"><b>The Mezquita</b>, booked. Be at the gate by 14:20. Give it an unhurried hour; the forest of red-and-white arches needs time to land.<em>✓ Tickets bought.</em></span></li>
+    <li><span class="tm">15:35</span><span class="tx"><b>Proper lunch</b>, sitting down. Still Spanish lunchtime, but most kitchens wind down around 16:00–16:30, so sit down by 15:45.</span></li>
+    <li><span class="tm">16:30</span><span class="tx"><b>The Judería</b>: whitewashed lanes, flower-pot patios, Calleja de las Flores.</span></li>
+    <li class="move"><span class="tm">17:20</span><span class="tx"><b>Taxi back to the station</b>, about 10 minutes and roughly €8. Don't walk it — the 17:47 won't wait.</span></li>
+  </ul>
+  <div class="eat">
+    <h4>Eat</h4>
+    <p><b>Before the mosque:</b> the giant tortilla at <b>Bar Santos</b>. A few euros each.</p>
+    <p><b>After the mosque:</b> you ended up at <b>Andalusia Coffee</b> in the Judería: tagines, pastela and Pakistani chai. Parent-approved. ✓</p>
+    <p><b>Dinner:</b> metro home (Line 1 to Sol, Line 3 to Plaza de España), then <b>Rambutan Thai</b>, San Bernardino 1. <i>Moo = pork; skip it.</i></p>
+    <div class="order"><b>Order</b> salmorejo sin jamón, berenjenas con miel (fried aubergine with honey, the Córdoba classic), tortilla, bacalao. Skip the rabo de toro, which is braised in wine.</div>
+  </div>
+  <div class="lore"><svg class="star" style="color:var(--pink)"><use href="#star8"/></svg>
+    <p>Abd al-Rahman I, the Umayyad prince who escaped a massacre in Damascus and founded this city's emirate, planted a palm tree in Córdoba and wrote it a poem: you're a stranger here too, far from where you were born, just like me.</p></div>
+</article>
+
+<!-- FRI -->
+<article class="day" id="madrid">
+  <div class="dhead">
+    <div><div class="when">Friday 16, no trains</div><h3><i class="riso" data-t="Madrid">Madrid</i></h3></div>
+    <svg class="dial" data-stops="9.5,10,11.5,14,15.5,17.75,20.5" data-move="18.5-19,20-20.4"></svg>
+  </div>
+  <p class="vibe">The breathing day, all downhill from the hotel. Options in brackets; decide as you go.</p>
+  <ul class="plan">
+    <li><span class="tm">10:00</span><span class="tx"><b>Druni</b>, Gran Vía 61, 5 min from the hotel — travel-size shampoo and conditioner. Ines's tip.</span></li>
+    <li><span class="tm">10:20</span><span class="tx"><b>Geisha Specialty Coffee</b>, Navas de Tolosa 6, by Callao — 5 min further down Gran Vía. 4.8 from ~1,400 reviews; cappuccino, croissants, bagels.<em>Backups: Federal Café, Comendadoras 9, or Café de Oriente by the palace.</em></span></li>
+    <li><span class="tm">11:00</span><span class="tx"><b>Mango flagship, Plaza de España</b> — the newest and nicest in Madrid: 1,500 m², three floors, women, men, teen and kids. Shaun's list and Mum's list. 12 min back up Gran Vía.</span></li>
+    <li class="move"><span class="tm">12:00</span><span class="tx">Drop the shopping bags at the hotel, 2 min away.</span></li>
+    <li><span class="tm">12:15</span><span class="tx"><b>Royal Palace</b> gardens, 5 min from the hotel. (Optional: Campo del Moro, named after the Almoravid army camped there in 1109.)</span></li>
+    <li><span class="tm">12:45</span><span class="tx"><b>Calle Mayor to Plaza Mayor.</b> (Optional: one <b>bocadillo de calamares</b> at Casa Rúa, Ciudad Rodrigo 3, shared three ways.) (Optional: baklava at Sueño de Estambul, Calle de Santiago 16, on the way.)<em>Look at the square, don't eat on it.</em></span></li>
+    <li><span class="tm">13:30</span><span class="tx"><b>Turrón for Shaun at Casa Mira</b>, Carrera de San Jerónimo 30, since 1855. Ask for Jijona (soft) and Alicante (hard almond). Closes 14:00–17:00, so go before lunch. Next door-ish: violet sweets at La Violeta, Plaza de Canalejas 6.<em>Skip polvorones and convent biscuits — traditionally made with lard.</em></span></li>
+    <li><span class="tm">13:30</span><span class="tx">(While you're there) <b>Call Naomi</b> for tonight: +34 915 72 23 04. Reminder is set.</span></li>
+    <li><span class="tm">14:00</span><span class="tx"><b>Lunch at Indian Aroma</b>, Ventura de la Vega 6. Book on TheFork. 10 min downhill through the Barrio de las Letras.</span></li>
+    <li><span class="tm">15:10</span><span class="tx">(Optional) <b>Espresso at Ambu Coffee</b>, Calle de las Huertas 17 — 2 min from lunch, on the way to the Prado. Coffee-nerd heaven: guest roasters, a frozen-milk espresso menu. Opens till 20:00.<em>Other Ambus: Calle del Pez 36 (Malasaña), San Bartolomé (Chueca).</em></span></li>
+    <li><span class="tm">15:30</span><span class="tx"><b>The Prado</b>, about 2 hours: Las Meninas, Goya's Black Paintings, Bosch's Garden of Earthly Delights. €15 for you, €7.50 each for over-65s (bring ID). Buy on museodelprado.es to skip the ticket queue.<em>Free 18:00–20:00, but the queue isn't worth it with tired legs.</em></span></li>
+    <li><span class="tm">17:45</span><span class="tx"><b>Churros at Chocolat</b>, Barrio de las Letras — the locals' pick: light porras, real chocolate, less sweet. Closed Tuesdays only. Merienda time, so you're doing it the Spanish way.<em>⚠️ Address unconfirmed; search "Chocolat Madrid" in Maps. San Ginés is the famous one but not the best.</em></span></li>
+    <li class="move"><span class="tm">18:30</span><span class="tx">Taxi to the hotel. Feet up.</span></li>
+    <li><span class="tm">21:00</span><span class="tx"><b>La Manduca de Azagra</b>, Sagasta 14 — booked. Navarrese grill: pimientos de cristal, alcachofas, merluza. Ask "¿lleva jamón o vino?" about the chilindrón and cardo; skip rabo de toro, croquetas and cochinillo.<em>Naomi was full both nights — next trip.</em></span></li>
+  </ul>
+  <div class="eat">
+    <h4>Eat</h4>
+    <p><b>Morning:</b> hotel breakfast, then the Royal Palace, Calle Mayor and Plaza Mayor (look, don't eat on it). Coffee at <b>Ruda Café</b>, Calle de la Ruda 11, opens 8:00. Churros come later, at Chocolat after the Prado.</p>
+    <p><b>Lunch, ~14:00:</b> <b>Indian Aroma</b>, Calle Ventura de la Vega 6 — Madrid's top-rated Indian (9.3 from ~5,000 reviews), relaxed and family-friendly, 10 min downhill from Plaza Mayor and 5 from the Prado. Share a chicken tikka masala, a dal, rice and naan. Always full: book on TheFork or call 913 69 23 33.</p>
+    <p><b>Dinner, 20:30:</b> <b>Naomi</b>, Calle Ávila 14, Tetuán — family-run Japanese with a tatami room, 9.4 on Google. 15–20 min Uber each way. Call +34 915 72 23 04 or use Google Maps "Reserve".</p>
+    <div class="order"><b>Order</b> sashimi, grilled fish, tempura to share. Ask "¿lleva sake o mirin?" — both turn up in sauces.</div>
+    <p class="ask">For something cheaper and more casual, Souksou in Lavapiés does excellent couscous and an award-winning pastela.</p>
+    <p><b>After dinner:</b> <b>La Manuela</b>, San Vicente Ferrer 29, in Malasaña — an art nouveau café from the Movida days, stacked with board games. Mint tea and a round of Connect Four. Open till 2am. A short taxi from Al-Mounia.</p>
+  </div>
+  <div class="lore"><svg class="star" style="color:var(--pink)"><use href="#star8"/></svg>
+    <p>Madrid began as Mayrit, a 9th-century Muslim fortress town. Its first famous son was Maslama al-Majriti — "the one from Madrid" — an astronomer in Córdoba around 1000 AD, who worked on the astrolabe and the star tables you're holding a cartoon of.</p></div>
+</article>
+
+<!-- SAT -->
+<article class="day" id="zaragoza">
+  <div class="dhead">
+    <div><div class="when">Saturday 17, day trip</div><h3><span class="riso" data-t="Zaragoza">Zaragoza</span></h3></div>
+    <svg class="dial" data-stops="11.5,14,15.5" data-move="9.52-11.15,17.45-19.27"></svg>
+  </div>
+  <p class="vibe">Córdoba's northern echo, with almost no one else there.</p>
+  <div class="tk"><div class="main">
+    <div class="what">Ouigo out, iryo back, Atocha to Zaragoza-Delicias</div>
+    <div class="times">09:31 → 11:09<br>17:27 → 19:16</div>
+    <div class="fine">Seats booked together.</div>
+  </div><div class="stub"><div class="stamp">Paid<span>£159</span></div></div></div>
+  <ul class="plan">
+    <li><span class="tm">07:45</span><span class="tx">Breakfast at the hotel. Book the Uber for 08:30.</span></li>
+    <li class="move"><span class="tm">08:40</span><span class="tx">Uber to Atocha, 10–15 minutes. Leave by 08:45 at the latest: there are bag scanners and boarding closes about 2 minutes before departure.</span></li>
+    <li class="move"><span class="tm">11:15</span><span class="tx">Taxi from the rank outside Delicias into the old town, about 10 minutes. No booking needed, they queue there. The Uber app works too.</span></li>
+    <li><span class="tm">11:30</span><span class="tx">Coffee at <b>Justicia</b>, Manifestación 11, then the <b>Basílica del Pilar</b> next door.</span></li>
+    <li class="move"><span class="tm">12:35</span><span class="tx">Walk west to the Aljafería, about 20 minutes, flat.</span></li>
+    <li><span class="tm">13:00</span><span class="tx"><b>The Aljafería, booked ✓.</b> It shuts for lunch at 14:00, and an hour is enough. Find the tiny octagonal prayer room.</span></li>
+    <li><span class="tm">14:30</span><span class="tx">Walk back for <b>lunch in El Tubo</b>, the old tapas lanes. Half two is peak Spanish lunchtime anyway.</span></li>
+    <li><span class="tm">16:00</span><span class="tx"><b>Fantoba</b>, Don Jaime I 21, for Shaun's Frutas de Aragón, then a slow wander by the river.</span></li>
+    <li class="move"><span class="tm">16:55</span><span class="tx">Taxi to Delicias for the 17:27.</span></li>
+  </ul>
+  <div class="eat">
+    <h4>Eat</h4>
+    <p><b>Lunch, light:</b> graze the bars of El Tubo, or sit at <b>La Ternasca</b> and share one ternasco plus a couple of small plates between the three of you. Book ahead — number in the Food tab.</p>
+    <p><b>Dinner:</b> early and easy near the hotel. Flight tomorrow morning.</p>
+    <div class="order"><b>Order</b> ternasco (Aragonese roast lamb), El Champi's grilled mushrooms, borraja (a very Aragonese green). Skip the huevos rotos, which usually come with ham.</div>
+    <p class="ask">Ternasco can be roasted with lard or a splash of white wine. Ask "¿lleva vino o manteca?" before ordering.</p>
+  </div>
+  <div class="lore"><svg class="star" style="color:var(--pink)"><use href="#star8"/></svg>
+    <p>The little prayer room was modelled on the Mezquita you saw on Thursday. And the palace's Troubadour Tower is where Verdi set the opera <i>Il Trovatore</i>.</p></div>
+</article>
+
+<!-- SUN -->
+<article class="day quiet" id="home">
+  <div class="dhead">
+    <div><div class="when">Sunday 18, home</div><h3><i>Wheels up.</i></h3></div>
+    <svg class="dial" data-stops="7.75" data-move="10.25-11.67"></svg>
+  </div>
+  <div class="tk"><div class="main">
+    <div class="what">easyJet EZY8018, Madrid T1 to Gatwick North</div>
+    <div class="times">10:15 → 11:40</div>
+    <div class="fine">Hand luggage only, so no bag drop. Uber or taxi at 07:30 to T1 (about 25 min). A rank taxi is a flat fare of about €33. Gate closes at 09:45.</div>
+  </div><div class="stub"><div class="stamp">Paid<span>✈</span></div></div></div>
+</article>
+
+<!-- MONEY -->
+<!-- ═════════ FOOD ═════════ -->
+<div class="part" id="food" style="scroll-margin-top:58px"><svg class="star" style="color:var(--pink)"><use href="#star8"/></svg><h2>Food</h2></div>
+<p class="vibe">Where to eat, sorted by where you'll be. Tap Go to open it in Maps.</p>
+
+<div class="plates" aria-label="Your plates">
+  <div class="r"><div class="d">Thu</div><div class="m"><span><b>B</b>Federal Café</span><span><b>L</b>Bar Santos, then Andalusia Coffee (Córdoba)</span><span><b>D</b>Rambutan Thai, San Bernardino 1</span></div></div>
+  <div class="r"><div class="d">Fri</div><div class="m"><span><b>B</b>Hotel, then coffee at Geisha</span><span><b>L</b>Indian Aroma, Barrio de las Letras</span><span><b>D</b>La Manduca de Azagra, 21:00 ✓ booked</span></div></div>
+  <div class="r"><div class="d">Sat</div><div class="m"><span><b>B</b>Hotel, then Justicia coffee on arrival</span><span><b>L</b>Tapas in El Tubo, one ternasco to share (Zaragoza)</span><span><b>D</b>Mawey Taco Bar, San Bernardo 5 (skip al pastor, carnitas, oreja)</span></div></div>
+  <div class="r"><div class="d">Sun</div><div class="m"><span><b>B</b>Coffee at Barajas</span></div></div>
+</div>
+
+<div class="ftabs" role="tablist">
+  <button role="tab" aria-selected="true" data-p="f-mine">My list ✓</button>
+  <button role="tab" aria-selected="false" data-p="f-hotel">By the hotel</button>
+  <button role="tab" aria-selected="false" data-p="f-prado">Atocha &amp; Prado</button>
+  <button role="tab" aria-selected="false" data-p="f-cor">Córdoba</button>
+  <button role="tab" aria-selected="false" data-p="f-zar">Zaragoza</button>
+</div>
+
+<div class="fpanel" id="f-mine" role="tabpanel">
+  <p class="area" id="mine-status">Your whole Notion Madrid list plus this trip. Tap "Not tried" to flip it to "Tried".</p>
+  <div class="mine-count bc" id="mine-count"></div>
+  <div class="mine-filters" id="mine-filters">
+    <div class="mf-row"><button class="mf on" data-f="state" data-v="all">All</button><button class="mf" data-f="state" data-v="todo">To try</button><button class="mf" data-f="state" data-v="tried">Tried</button></div>
+    <div class="mf-row"><button class="mf on" data-f="kind" data-v="all">Everything</button><button class="mf" data-f="kind" data-v="coffee">Coffee</button><button class="mf" data-f="kind" data-v="meal">Meals</button><button class="mf" data-f="kind" data-v="sweet">Sweet</button></div>
+    <div class="mf-row"><button class="mf on" data-f="city" data-v="all">All cities</button><button class="mf" data-f="city" data-v="Madrid">Madrid</button><button class="mf" data-f="city" data-v="Córdoba">Córdoba</button><button class="mf" data-f="city" data-v="Zaragoza">Zaragoza</button></div>
+  </div>
+  <div id="mine-list"></div>
+  <form class="mine-add" id="mine-add" hidden>
+    <div class="ma-h bm">Add a place</div>
+    <input name="name" placeholder="Name" maxlength="80" required>
+    <input name="area" placeholder="Street or area (optional)" maxlength="80">
+    <div class="ma-row"><select name="kind"><option value="meal">Meal</option><option value="coffee">Coffee</option><option value="sweet">Sweet</option></select><select name="city"><option>Madrid</option><option>Córdoba</option><option>Zaragoza</option></select><button type="submit">Add</button></div>
+  </form>
+</div>
+
+<div class="fpanel" id="f-hotel" role="tabpanel" hidden>
+  <p class="area">Plaza de España, Conde Duque, Malasaña and the Royal Palace — all walkable from Calle del Río.</p>
+  <div class="spot"><div><div class="nm">Misión Café</div><div class="ad">Calle de los Reyes 5 · 3 min walk</div><div class="chips"><span class="chip pick">Fri breakfast</span></div>
+    <div class="ds">Specialty coffee with its own bakery: toast with homemade jam, porridge, pastries. Opens 8:00 weekdays, but not until 10:00 on Saturday.</div></div>
+    <a class="go" href="https://www.google.com/maps/search/?api=1&query=Mision+Cafe+Calle+de+los+Reyes+5+Madrid" target="_blank" rel="noopener">Go</a></div>
+  <div class="spot"><div><div class="nm">Federal Café</div><div class="ad">Plaza de las Comendadoras 9 · 10 min walk</div><div class="chips"><span class="chip">Thu breakfast</span><span class="chip">Fri breakfast</span></div>
+    <div class="ds">Bright brunch café: baked eggs with spinach and parmesan, toast, smoothies, big coffees. Opens 9:00.</div></div>
+    <a class="go" href="https://www.google.com/maps/search/?api=1&query=Federal+Cafe+Plaza+de+las+Comendadoras+9+Madrid" target="_blank" rel="noopener">Go</a></div>
+  <div class="spot"><div><div class="nm">Bodega de la Ardosa</div><div class="ad">Calle de Colón 13 · 15 min walk</div><div class="chips"><span class="chip">Fri brunch</span></div>
+    <div class="ds">Ines's pick. The runny tortilla is at its calmest in the morning — it opens at 9, long before the evening crush. <i>Skip the croquetas (ham).</i></div></div>
+    <a class="go" href="https://www.google.com/maps/search/?api=1&query=Bodega+de+la+Ardosa+Calle+de+Colon+13+Madrid" target="_blank" rel="noopener">Go</a></div>
+  <div class="spot"><div><div class="nm">Café de Oriente</div><div class="ad">Plaza de Oriente 2 · 10 min walk</div><div class="chips"><span class="chip">Fri coffee</span></div>
+    <div class="ds">Grand old café with a terrace facing the Royal Palace. Opens 8:30. Coffee before or after the palace.</div></div>
+    <a class="go" href="https://www.google.com/maps/search/?api=1&query=Cafe+de+Oriente+Plaza+de+Oriente+2+Madrid" target="_blank" rel="noopener">Go</a></div>
+  <div class="spot"><div><div class="nm">La Dichosa</div><div class="ad">Calle de Bernardo López García 11 · 7 min walk</div><div class="chips"><span class="chip pick">Thu dinner</span></div>
+    <div class="ds">Modern tapas taberna with real tables. Dinner Tuesday–Sunday, 20:00–midnight. Call to book: +34 915 41 88 16.</div></div>
+    <a class="go" href="https://www.google.com/maps/search/?api=1&query=La+Dichosa+Bernardo+Lopez+Garcia+11+Madrid" target="_blank" rel="noopener">Go</a></div>
+  <div class="spot"><div><div class="nm">Casa Macareno</div><div class="ad">Calle de San Vicente Ferrer 44 · 15 min walk</div><div class="chips"><span class="chip pick">Sat dinner</span></div>
+    <div class="ds">Tiled old-school taberna with a proper dining room; book online. Open till 1:30. Salmorejo sin jamón, bacalao fritters, confit artichokes. <i>Skip the ham, croquetas, huevos rotos and suckling pig.</i></div></div>
+    <a class="go" href="https://www.google.com/maps/search/?api=1&query=Casa+Macareno+San+Vicente+Ferrer+44+Madrid" target="_blank" rel="noopener">Go</a></div>
+  <div class="spot"><div><div class="nm">La Manuela</div><div class="ad">Calle de San Vicente Ferrer 29</div><div class="chips"><span class="chip">Fri after dinner</span></div>
+    <div class="ds">Ines's other pick. Art nouveau café stacked with board games. Mint tea and Connect Four, open till 2am.</div></div>
+    <a class="go" href="https://www.google.com/maps/search/?api=1&query=La+Manuela+San+Vicente+Ferrer+29+Madrid" target="_blank" rel="noopener">Go</a></div>
+  <div class="spot"><div><div class="nm">Café Comercial</div><div class="ad">Glorieta de Bilbao 7 · 20 min walk</div><div class="chips"><span class="chip">Late backup</span></div>
+    <div class="ds">Grand café from 1887, kitchen till 2am every night. Bravas, shrimp tortilla, ensaladilla. <i>Skip the meatballs (sherry sauce).</i></div></div>
+    <a class="go" href="https://www.google.com/maps/search/?api=1&query=Cafe+Comercial+Glorieta+de+Bilbao+7+Madrid" target="_blank" rel="noopener">Go</a></div>
+</div>
+
+<div class="fpanel" id="f-prado" role="tabpanel" hidden>
+  <p class="area">Atocha station, the Barrio de las Letras by the Prado, and Retiro.</p>
+  <div class="spot"><div><div class="nm">Cafetería Alfe</div><div class="ad">Paseo de Santa María de la Cabeza 11 · 5 min walk from Atocha</div><div class="chips"><span class="chip pick">Sat breakfast</span></div>
+    <div class="ds">Opens at 7:00, even on Saturday. Tortilla, eggs, fresh orange juice; 9.2 on Google from over 1,200 reviews. <i>Skip the ham and bacon plates.</i></div></div>
+    <a class="go" href="https://www.google.com/maps/search/?api=1&query=Cafeteria+Alfe+Paseo+Santa+Maria+de+la+Cabeza+11+Madrid" target="_blank" rel="noopener">Go</a></div>
+  <div class="spot"><div><div class="nm">Hola Coffee</div><div class="ad">Calle del Doctor Fourquet 33 · 10 min walk from Atocha</div><div class="chips"><span class="chip">Weekday coffee</span></div>
+    <div class="ds">One of Madrid's best specialty roasters, by the Reina Sofía. Toast and pastries. Opens 8:00 weekdays, 9:00 Saturday — too late for the Zaragoza train.</div></div>
+    <a class="go" href="https://www.google.com/maps/search/?api=1&query=Hola+Coffee+Doctor+Fourquet+33+Madrid" target="_blank" rel="noopener">Go</a></div>
+  <div class="spot"><div><div class="nm">Indian Aroma</div><div class="ad">Calle Ventura de la Vega 6 · 5 min walk from the Prado</div><div class="chips"><span class="chip pick">Fri lunch</span></div>
+    <div class="ds">Madrid's best-rated Indian: 9.3 from ~5,000 reviews, 9.5 on TheFork. Relaxed, quiet street, good for families. Chicken tikka masala is the crowd favourite. About €30–45 each, less if you share. Book on TheFork or call 913 69 23 33.</div></div>
+    <a class="go" href="https://www.google.com/maps/search/?api=1&query=Indian+Aroma+Ventura+de+la+Vega+6+Madrid" target="_blank" rel="noopener">Go</a></div>
+  <div class="spot"><div><div class="nm">Marina Ventura</div><div class="ad">Calle Ventura de la Vega 13 · 10 min walk from the Prado</div><div class="chips"><span class="chip">Rice backup</span></div>
+    <div class="ds">Rice specialist, open daily from 13:15, about €31–45. Order octopus rice or the brothy rice with lobster, monkfish and prawns. Ask "¿lleva vino o cerdo?" — some bases use either. Call to check: +34 91 429 38 10 (listing last updated 2019).</div></div>
+    <a class="go" href="https://www.google.com/maps/search/?api=1&query=Marina+Ventura+Ventura+de+la+Vega+13+Madrid" target="_blank" rel="noopener">Go</a></div>
+  <div class="spot"><div><div class="nm">Al-Mounia</div><div class="ad">Calle de Recoletos 5 · near Retiro and Cibeles</div><div class="chips"><span class="chip pick">Fri dinner</span></div>
+    <div class="ds">The big Moroccan dinner: harira, chicken pastela, lamb tagine, mint tea. About €45–60 each. Book: +34 91 435 08 28. Taxi to La Manuela after.</div></div>
+    <a class="go" href="https://www.google.com/maps/search/?api=1&query=Al-Mounia+Calle+de+Recoletos+5+Madrid" target="_blank" rel="noopener">Go</a></div>
+</div>
+
+<div class="fpanel" id="f-cor" role="tabpanel" hidden>
+  <p class="area">All within a few minutes of the Mezquita. Most kitchens wind down by 16:00–16:30, so sit down by 15:45.</p>
+  <div class="spot"><div><div class="nm">Bar Santos</div><div class="ad">Calle Magistral González Francés 3 · by the mosque's east wall</div><div class="chips"><span class="chip pick">Before the mosque</span></div>
+    <div class="ds">The famous giant tortilla, served by the wedge. Standing room only — eat it on the wall opposite. Fifteen minutes.</div></div>
+    <a class="go" href="https://www.google.com/maps/search/?api=1&query=Bar+Santos+Magistral+Gonzalez+Frances+3+Cordoba" target="_blank" rel="noopener">Go</a></div>
+  <div class="spot"><div><div class="nm">Andalusia Coffee</div><div class="ad">Tea room &amp; restaurant in the Judería</div><div class="chips"><span class="chip pick">Where we actually ate ✓</span></div>
+    <div class="ds">Moroccan and Levantine: chicken tagine, pastela with almonds, harira, falafel, kibbeh, plus a long list of teas (Pakistani chai among them) and almond or pistachio batidos. Mains about €15–21. Approved by the parents. <i>Skip the rabo de toro.</i></div></div>
+    <a class="go" href="https://www.google.com/maps/search/?api=1&query=Andalusia+Coffee+Cordoba" target="_blank" rel="noopener">Go</a></div>
+  <div class="spot"><div><div class="nm">Bodegas Mezquita</div><div class="ad">Calle Céspedes, next to the mosque</div><div class="chips"><span class="chip">Lunch after the mosque</span></div>
+    <div class="ds">Sit-down Córdoba classics: salmorejo sin jamón, berenjenas con miel, bacalao. About €15–25 each. <i>Skip the rabo de toro (wine) and flamenquín (pork).</i></div></div>
+    <a class="go" href="https://www.google.com/maps/search/?api=1&query=Bodegas+Mezquita+Cespedes+Cordoba" target="_blank" rel="noopener">Go</a></div>
+  <div class="spot"><div><div class="nm">La Viuda</div><div class="ad">Calle San Basilio 52 · 10 min walk, quieter quarter</div><div class="chips"><span class="chip">Lunch backup</span></div>
+    <div class="ds">Family-run taberna in the San Basilio patio quarter, about €20–25 each. Salmorejo, aubergine with honey, scrambled eggs with cod.</div></div>
+    <a class="go" href="https://www.google.com/maps/search/?api=1&query=Restaurante+La+Viuda+San+Basilio+52+Cordoba" target="_blank" rel="noopener">Go</a></div>
+</div>
+
+<div class="fpanel" id="f-zar" role="tabpanel" hidden>
+  <p class="area">Both in the old town, near the Basílica del Pilar. Both say book — Saturday lunch fills up.</p>
+  <div class="spot"><div><div class="nm">La Ternasca</div><div class="ad">Calle Cinegia 3 · El Tubo</div><div class="chips"><span class="chip pick">Sat lunch</span></div>
+    <div class="ds">All about ternasco, Aragon's roast lamb, in the old tapas lanes. Takes card. Book: 876 11 58 63. <i>Skip the torreznos, callos and croquetas (pork).</i></div></div>
+    <a class="go" href="https://www.google.com/maps/search/?api=1&query=La+Ternasca+Calle+Cinegia+3+Zaragoza" target="_blank" rel="noopener">Go</a></div>
+  <div class="spot"><div><div class="nm">Casa Lac</div><div class="ad">Calle Mártires 12 · 2 min from La Ternasca</div><div class="chips"><span class="chip">Calmer lunch</span></div>
+    <div class="ds">One of Spain's oldest restaurants (1825), a proper sit-down. Vegetables are the thing here — borraja and chard — plus cod and a famous torrija. About €30–45 each. Book: 976 29 90 25.</div></div>
+    <a class="go" href="https://www.google.com/maps/search/?api=1&query=Casa+Lac+Calle+Martires+12+Zaragoza" target="_blank" rel="noopener">Go</a></div>
+</div>
+
+<div class="part"><svg class="star" style="color:var(--pink)"><use href="#star8"/></svg><h2>Money</h2></div>
+<table class="money">
+  <tr class="paid"><td>Flights and trains, already paid</td><td>£443</td></tr>
+  <tr><td>Mezquita and Aljafería entry</td><td>~£53</td></tr>
+  <tr><td>Taxis: Córdoba station, Sunday airport</td><td>~£35</td></tr>
+  <tr><td>Food and coffee, no drinks, with Al-Mounia as the big night</td><td>~£500–700</td></tr>
+  <tr class="sum"><td>Still to spend, all three of you</td><td>~£590–790</td></tr>
+</table>
+
+<footer class="colo">
+  <div class="sig">Buen viaje.</div>
+  <p>Bookings pulled from your inbox. Forecast, walking times and restaurants checked 8 October. Prices are estimates.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+  var css=getComputedStyle(document.documentElement);
+  function v(n){return css.getPropertyValue(n).trim();}
+
+  /* ── cover astrolabe ── */
+  var A=document.getElementById('astro');
+  if(A){
+    var ink='var(--ink)',sun='var(--sun)',pink='var(--pink)';
+    el('circle',{r:198,fill:'none',stroke:ink,'stroke-width':2.5},A);
+    el('circle',{r:184,fill:'none',stroke:ink,'stroke-width':1},A);
+    for(var i=0;i<360;i+=5){
+      var big=i%30===0,r1=big?170:177,a=i*Math.PI/180;
+      el('line',{x1:Math.cos(a)*r1,y1:Math.sin(a)*r1,x2:Math.cos(a)*184,y2:Math.sin(a)*184,stroke:ink,'stroke-width':big?2:1},A);
+    }
+    /* rete: eight-pointed star of two squares, overprinted in sunflower */
+    var rete=el('g',{style:'mix-blend-mode:'+v('--blend')},A);
+    el('rect',{x:-118,y:-118,width:236,height:236,fill:'none',stroke:sun,'stroke-width':9},rete);
+    el('rect',{x:-118,y:-118,width:236,height:236,fill:'none',stroke:sun,'stroke-width':9,transform:'rotate(45)'},rete);
+    el('circle',{r:120,fill:'none',stroke:ink,'stroke-width':1,'stroke-dasharray':'2 5'},A);
+    el('circle',{r:62,fill:'none',stroke:ink,'stroke-width':1},A);
+    /* real geography, Madrid at centre (lat/lon deltas, cos-lat corrected) */
+    var C={Madrid:[40.42,-3.70],Córdoba:[37.88,-4.78],Zaragoza:[41.65,-0.88]},S=48,k=Math.cos(40*Math.PI/180);
+    function xy(c){return [(c[1]-C.Madrid[1])*k*S,-(c[0]-C.Madrid[0])*S];}
+    ['Córdoba','Zaragoza'].forEach(function(n){
+      var p=xy(C[n]);
+      el('line',{x1:0,y1:0,x2:p[0],y2:p[1],stroke:pink,'stroke-width':2.5,'stroke-dasharray':'7 6','stroke-linecap':'round'},A);
+    });
+    Object.keys(C).forEach(function(n){
+      var p=xy(C[n]),g=el('g',{transform:'translate('+p[0]+','+p[1]+')'},A);
+      var u=el('use',{href:'#star8',x:-14,y:-14,width:28,height:28},g);u.style.color=n==='Madrid'?'var(--pink)':'var(--ink)';
+      var t=el('text',{x:n==='Córdoba'?-20:20,y:n==='Madrid'?40:6,'text-anchor':n==='Córdoba'?'end':(n==='Madrid'?'middle':'start'),
+        fill:ink,'font-family':'Bodoni Moda, serif','font-style':'italic','font-size':22},g);t.textContent=n;
+      t.style.paintOrder='stroke';t.style.stroke='var(--stock)';t.style.strokeWidth='7px';t.style.strokeLinejoin='round';
+    });
+    /* hour letters on the limb, like an astrolabe's mater */
+    ['N','E','S','W'].forEach(function(l,i){var a=(i*90-90)*Math.PI/180;
+      var t=el('text',{x:Math.cos(a)*152,y:Math.sin(a)*152+7,'text-anchor':'middle',fill:ink,'font-family':'Barlow Condensed, sans-serif','font-weight':700,'font-size':20},A);t.textContent=l;});
+  }
+
+  /* ── day dials: 24-hour clock, midnight at top ── */
+  document.querySelectorAll('.dial').forEach(function(d){
+    d.setAttribute('viewBox','-60 -60 120 120');d.setAttribute('aria-hidden','true');
+    var ink='var(--ink)';
+    el('circle',{r:52,fill:'none',stroke:ink,'stroke-width':1.5},d);
+    for(var h=0;h<24;h++){var a=(h/24*360-90)*Math.PI/180,r=h%6===0?44:48;
+      el('line',{x1:Math.cos(a)*r,y1:Math.sin(a)*r,x2:Math.cos(a)*52,y2:Math.sin(a)*52,stroke:ink,'stroke-width':h%6===0?1.8:1},d);}
+    function pt(h,r){var a=(h/24*360-90)*Math.PI/180;return [Math.cos(a)*r,Math.sin(a)*r];}
+    function arc(h1,h2,r){var p1=pt(h1,r),p2=pt(h2,r),large=(h2-h1)>12?1:0;return 'M'+p1[0]+' '+p1[1]+' A'+r+' '+r+' 0 '+large+' 1 '+p2[0]+' '+p2[1];}
+    (d.dataset.move||'').split(',').filter(Boolean).forEach(function(s){var q=s.split('-').map(Number);
+      el('path',{d:arc(q[0],q[1],38),fill:'none',stroke:'var(--pink)','stroke-width':6,'stroke-linecap':'round'},d);});
+    (d.dataset.stops||'').split(',').filter(Boolean).forEach(function(s){var p=pt(Number(s),38);
+      el('circle',{cx:p[0],cy:p[1],r:4.5,fill:'var(--sun)',stroke:ink,'stroke-width':1.2},d);});
+    var u=el('use',{href:'#star8',x:-11,y:-11,width:22,height:22},d);u.style.color='var(--ink)';
+    [['0',0],['6',6],['12',12],['18',18]].forEach(function(t){var p=pt(t[1],31);
+      var x=el('text',{x:p[0],y:p[1]+3.5,'text-anchor':'middle',fill:ink,'font-family':'Barlow Condensed, sans-serif','font-size':10,'font-weight':600},d);x.textContent=t[0];});
+  });
+})();
+</script>
+<script>
+(function(){
+  var KIND={coffee:'Coffee',meal:'Meal',sweet:'Sweet'};
+  var CITY={'Madrid':0,'Córdoba':1,'Zaragoza':2};
+  var listEl=document.getElementById('mine-list'),countEl=document.getElementById('mine-count'),
+      statusEl=document.getElementById('mine-status'),form=document.getElementById('mine-add'),
+      filtersEl=document.getElementById('mine-filters');
+  var rows=[],col=null,busy={},needRender=false,readOnly=false;
+  var filt={state:'all',kind:'all',city:'all'};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function byId(id){for(var i=0;i<rows.length;i++)if(rows[i].id===id)return rows[i];return null;}
+  function cityRank(c){return Object.prototype.hasOwnProperty.call(CITY,c)?CITY[c]:9;}
+  function maps(r){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([r.name,r.area,r.city].filter(Boolean).join(' '));}
+  function rowHtml(r){
+    return '<div class="mrow'+(r.tried?' done':'')+'" data-id="'+esc(r.id)+'">'+
+      '<div><div class="nm">'+esc(r.name)+(r.flag?'<span class="mtag">'+esc(r.flag)+'</span>':'')+'</div>'+
+      '<div class="ad">'+esc([r.area,r.city,KIND[r.kind]||''].filter(Boolean).join(' · '))+'</div>'+
+      (r.note?'<div class="ad"><i>'+esc(r.note)+'</i></div>':'')+'</div>'+
+      '<div class="macts"><div class="row"><button class="mstate" data-a="tried" aria-pressed="'+(r.tried?'true':'false')+'">'+(r.tried?'Tried':'Not tried')+'</button>'+
+      '<a class="go" href="'+maps(r)+'" target="_blank" rel="noopener">Go</a></div>'+
+      '<button class="mdel" data-a="del" aria-label="Remove">remove</button></div></div>';
+  }
+  function render(){
+    var a=document.activeElement;
+    if(a&&a.classList&&a.classList.contains('mnote')&&listEl.contains(a)){needRender=true;return;}
+    needRender=false;
+    var tried=0;rows.forEach(function(r){if(r.tried)tried++;});
+    countEl.textContent=rows.length?(tried+' tried · '+(rows.length-tried)+' to try'):'';
+    var vis=rows.filter(function(r){
+      if(filt.state==='tried'&&!r.tried)return false;
+      if(filt.state==='todo'&&r.tried)return false;
+      if(filt.state==='fav'&&!r.fav)return false;
+      if(filt.kind!=='all'&&r.kind!==filt.kind)return false;
+      if(filt.city!=='all'&&r.city!==filt.city)return false;
+      return true;});
+    vis.sort(function(x,y){return cityRank(x.city)-cityRank(y.city)||((x.tried?1:0)-(y.tried?1:0))||String(x.name).localeCompare(String(y.name));});
+    listEl.innerHTML=vis.length?vis.map(rowHtml).join(''):'<p class="area">'+(rows.length?'Nothing matches those filters.':'Your list is empty — add a place below.')+'</p>';
+  }
+  function fail(e){
+    if(e&&e.code==='invalid_argument'){readOnly=true;form.hidden=true;statusEl.textContent='This list is view-only for you.';render();return;}
+    statusEl.textContent=e&&e.code==='quota_exceeded'?'The list is full — remove a few places first.':'That didn’t save — try again in a moment.';
+  }
+  function write(id,patch){
+    if(!col||readOnly||busy[id])return;busy[id]=1;
+    var ref=col.doc(id),p=patch?ref.update(patch):ref.delete();
+    p.catch(fail).then(function(){delete busy[id];});
+  }
+  filtersEl.addEventListener('click',function(e){
+    var b=e.target.closest('.mf');if(!b)return;
+    filt[b.dataset.f]=b.dataset.v;
+    filtersEl.querySelectorAll('.mf[data-f="'+b.dataset.f+'"]').forEach(function(x){x.classList.toggle('on',x===b);});
+    render();
+  });
+  listEl.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-a]');if(!b||!col||readOnly)return;
+    var row=b.closest('.mrow'),r=row&&byId(row.dataset.id);if(!r)return;
+    var a=b.dataset.a;
+    if(a==='del'){
+      if(b.dataset.sure){write(r.id,null);}
+      else{b.dataset.sure='1';b.textContent='tap again';setTimeout(function(){if(b.isConnected){delete b.dataset.sure;b.textContent='remove';}},3000);}
+      return;
+    }
+    var patch={};patch[a]=!r[a];write(r.id,patch);
+  });
+  listEl.addEventListener('change',function(e){
+    var i=e.target;if(!i.classList.contains('mnote'))return;
+    var row=i.closest('.mrow'),r=row&&byId(row.dataset.id);if(!r)return;
+    var v=i.value.trim().slice(0,300);if(v!==(r.note||''))write(r.id,{note:v});
+  });
+  listEl.addEventListener('focusout',function(){setTimeout(function(){if(needRender)render();},0);});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();if(!col||readOnly)return;
+    var name=form.elements.name.value.trim();if(!name)return;
+    var id=(name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'place')+'-'+Date.now().toString(36);
+    var btn=form.querySelector('button');btn.disabled=true;
+    col.doc(id).set({name:name,area:form.elements.area.value.trim(),kind:form.elements.kind.value,city:form.elements.city.value,tried:false,fav:false,note:'',src:'you'})
+      .then(function(){form.reset();}).catch(fail).then(function(){btn.disabled=false;});
+  });
+  var u=(window.claude&&window.claude.use)?window.claude.use('db'):Promise.resolve(null);
+  u.then(function(db){
+    if(!db){statusEl.textContent='Open this zine in Claude to see your list and mark what you've tried.';return;}
+    col=db.collection('food');form.hidden=false;
+    col.onSnapshot(function(snap){
+      rows=snap.docs.map(function(d){var o=Object.assign({},d.data());o.id=d.id;return o;});render();
+    },function(){statusEl.textContent='Your list couldn’t load right now — reopen the zine to try again.';});
+  });
+})();
+</script>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.ftabs button');
+  tabs.forEach(function(b){b.addEventListener('click',function(){
+    tabs.forEach(function(t){t.setAttribute('aria-selected',t===b?'true':'false');
+      document.getElementById(t.dataset.p).hidden=(t!==b);});
+  });});
+})();
+</script>
+</body>
+</html>
+
+</body></html>

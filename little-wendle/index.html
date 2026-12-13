@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Wendle Murder Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* one visual world: a cork board in a village hall back room */
+  --cork:#b98a57; --cork-dark:#8f6538; --paper:#fbf6e9; --ink:#2a2118;
+  --string:#c0262d; --pin:#d9342b; --tape:#efe3b8cc; --faded:#6e5f4c;
+  --display:"Special Elite","Courier New",monospace;
+  --hand:"Caveat","Comic Sans MS",cursive;
+  --body:"Courier Prime","Courier New",monospace;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background-color:var(--cork);
+  background-image:
+    radial-gradient(circle at 20% 30%, #0000001a 1px, transparent 2px),
+    radial-gradient(circle at 70% 60%, #ffffff14 1px, transparent 2px),
+    radial-gradient(circle at 40% 80%, #0000001f 1.5px, transparent 2.5px);
+  background-size:13px 11px, 17px 19px, 23px 21px;
+  color:var(--ink); font-family:var(--body); font-size:15px; line-height:1.45;
+  padding:20px 16px 60px;
+}
+main{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.pin{position:absolute;top:-9px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#ff8a80,var(--pin) 55%,#7a1712);box-shadow:1px 3px 3px #0006;z-index:2}
+.tape{position:absolute;top:-10px;left:50%;width:84px;height:22px;margin-left:-42px;background:var(--tape);transform:rotate(-3deg);box-shadow:0 1px 2px #0002}
+.paper{position:relative;background:var(--paper);box-shadow:2px 5px 10px #0005;padding:18px}
+header.paper{transform:rotate(-0.6deg);text-align:left}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(26px,6vw,40px);margin:4px 0 6px;text-wrap:balance;letter-spacing:.5px}
+.stamp{display:inline-block;font-family:var(--display);color:var(--string);border:3px double var(--string);padding:2px 10px;transform:rotate(-4deg);font-size:14px;letter-spacing:2px}
+.sub{color:var(--faded);margin:6px 0 0}
+h2{font-family:var(--display);font-weight:400;font-size:22px;margin:0 0 12px;color:var(--paper);text-shadow:1px 2px 0 #0007;text-wrap:balance}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px 20px}
+.card{display:flex;flex-direction:column;gap:10px}
+.card:nth-child(odd){transform:rotate(-1.2deg)} .card:nth-child(even){transform:rotate(1deg)}
+.card.prime{outline:4px solid var(--string);outline-offset:3px}
+.who{display:flex;gap:12px;align-items:center}
+.mug{flex:none;width:84px;height:96px;background:#fff;padding:4px 4px 14px;box-shadow:1px 2px 4px #0004;transform:rotate(-3deg)}
+.mug svg{display:block;width:100%;height:100%}
+.who h3{margin:0;font-family:var(--display);font-weight:400;font-size:18px}
+.who p{margin:2px 0 0;font-size:13px;color:var(--faded)}
+.fact{font-size:13.5px;margin:0}
+.meter{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.meter span.l{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--faded)}
+.meter button{background:none;border:none;font-size:20px;padding:2px;cursor:pointer;filter:grayscale(1) opacity(.35);transition:filter .15s}
+.meter button.on{filter:none}
+textarea{width:100%;min-height:70px;resize:vertical;border:none;border-top:1px dashed #b9ab8c;background:repeating-linear-gradient(var(--paper) 0 25px,#d9cfb5 25px 26px);font-family:var(--hand);font-size:21px;line-height:26px;color:#1d3a8a;padding:4px 2px}
+textarea:focus,input:focus,button:focus-visible{outline:2px solid var(--string);outline-offset:2px}
+.btn{font-family:var(--display);background:var(--ink);color:var(--paper);border:none;padding:8px 14px;cursor:pointer;font-size:14px;letter-spacing:1px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.red{background:var(--string)}
+.timeline{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;border-left:3px solid var(--string);margin-left:8px}
+.timeline li{position:relative;padding:6px 0 10px 18px}
+.timeline li::before{content:"";position:absolute;left:-9px;top:10px;width:13px;height:13px;border-radius:50%;background:var(--pin);box-shadow:1px 2px 2px #0005}
+.timeline b{font-variant-numeric:tabular-nums;font-family:var(--display);font-weight:400}
+.clues{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.clue{background:#fffdf3;font-family:var(--hand);font-size:22px;line-height:1.15;padding:22px 14px 12px;min-height:110px;position:relative;box-shadow:2px 4px 8px #0004}
+.clue:nth-child(3n){transform:rotate(2deg);background:#fff6c9}
+.clue:nth-child(3n+1){transform:rotate(-1.5deg)}
+.clue .x{position:absolute;bottom:4px;right:8px;background:none;border:none;font-family:var(--body);color:var(--faded);cursor:pointer;font-size:12px}
+.add{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.add input{flex:1 1 200px;font-family:var(--hand);font-size:21px;padding:6px 10px;border:none;background:var(--paper);box-shadow:inset 0 1px 3px #0003}
+.exhibits{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.ex{background:#d8c3a0;border-radius:0 0 4px 4px;padding:16px;position:relative;box-shadow:2px 4px 8px #0004;min-height:110px}
+.ex::before{content:"";position:absolute;top:-12px;left:0;width:40%;height:12px;background:#d8c3a0;border-radius:6px 6px 0 0}
+.ex h4{margin:0 0 6px;font-family:var(--display);font-weight:400;font-size:17px}
+.ex p{margin:0;font-size:13.5px}
+.ex .state{display:inline-block;margin-top:10px;font-family:var(--display);font-size:12px;letter-spacing:2px;padding:2px 8px;border:2px solid currentColor}
+.ex.locked .state{color:#6b5536}
+.ex.open .state{color:var(--string)}
+.verdict{transform:rotate(-0.4deg)}
+.verdict select{font-family:var(--display);font-size:16px;padding:6px;background:var(--paper);border:1.5px solid var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.small{font-size:12.5px;color:var(--faded)}
+.note{font-family:var(--hand);font-size:20px;color:var(--paper);text-shadow:1px 1px 0 #0006;text-align:right;transform:rotate(-2deg)}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-family:var(--display);padding:8px 16px;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.show{opacity:1}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+@media (max-width:420px){.card:nth-child(n){transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <header class="paper">
+    <div class="tape"></div>
+    <span class="stamp">CASE NO. 31/10 · OPEN</span>
+    <h1>The Marrow Show Murder</h1>
+    <p class="sub">St Aldric's church hall, Little Wendle. Cedric Pomfrey, 71, three-time marrow champion and head judge of preserves, found dead in the vestry at 6:25pm.</p>
+  </header>
+
+  <section>
+    <h2>Suspects</h2>
+    <div class="grid" id="suspects"></div>
+  </section>
+
+  <section class="paper">
+    <div class="pin"></div>
+    <h2 style="color:var(--ink);text-shadow:none">Saturday, as stated</h2>
+    <ol class="timeline">
+      <li><b>5:30</b> · Delia does the big wash-up in the hall kitchen.</li>
+      <li><b>5:45</b> · Cedric brews his own herbal tea into his flask, from the tin on the kitchen windowsill. He never drinks from the urn.</li>
+      <li><b>6:00</b> · Judges' deliberation begins in the vestry: Cedric and Bernard, alone.</li>
+      <li><b>6:10</b> · Bernard says he went out to his car to fetch the scoring sheets.</li>
+      <li><b>6:15</b> · Marjorie is seen by the vestry window. She won't say why.</li>
+      <li><b>6:25</b> · Bernard says he came back and found Cedric on the floor, and raised the alarm.</li>
+      <li><b>after</b> · The Revd is first in after Bernard. Bernard tells police: "It looks like his digoxin."</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Clues &amp; hunches</h2>
+    <div class="clues" id="clues"></div>
+    <form class="add" id="clueForm">
+      <label for="clueIn" class="small" style="flex-basis:100%;color:var(--paper)">Pin a new index card</label>
+      <input id="clueIn" placeholder="e.g. why does nobody drink the urn tea" maxlength="160" autocomplete="off">
+      <button class="btn" type="submit">Pin it</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Evidence lockers</h2>
+    <div class="exhibits" id="exhibits"></div>
+  </section>
+
+  <section class="paper verdict">
+    <div class="pin"></div>
+    <h2 style="color:var(--ink);text-shadow:none">My accusation, in pencil</h2>
+    <div class="row">
+      <label for="who">The killer is</label>
+      <select id="who"></select>
+    </div>
+    <p class="small" style="margin:10px 0 4px">Motive · method · why it couldn't be anyone else</p>
+    <textarea id="theory" aria-label="Your theory" placeholder="It was ... because ..."></textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="btn red" id="copy" type="button">Copy accusation for the chat</button>
+      <button class="btn ghost" id="reset" type="button">Wipe the board</button>
+    </div>
+    <p class="small" id="resetAsk" hidden>Really wipe every note and card? <button class="btn ghost" id="resetYes" type="button">Yes, wipe</button> <button class="btn ghost" id="resetNo" type="button">Keep</button></p>
+    <p class="small">Sealed solution fingerprint: <b>2892c7569f1aecf7</b>. Accusations open Sunday 8 November.</p>
+  </section>
+
+  <p class="note">fig. 1: a board that has never once been dusted</p>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const SUSPECTS=[
+ {id:"marjorie",ini:"MT",name:"Marjorie Thwaite",role:"Three-time marrow runner-up",fact:"Last month, at the Fox & Ferret: “I'll see that man composted.” Seen near the vestry window at 6:15."},
+ {id:"pippa",ini:"PL",name:"Pippa Lowe",role:"Niece and live-in carer",fact:"Manages his pills. Inherits the cottage. Jumpy all day, according to everyone."},
+ {id:"delia",ini:"DO",name:"Delia Okafor-Price",role:"Runs the tea urn",fact:"Cedric publicly called her damson jam shop-bought last year. Entered again anyway."},
+ {id:"bernard",ini:"BF",name:"Bernard Fenn",role:"Co-judge, treasurer, retired pharmacist",fact:"Brings Cedric fresh comfrey for his tea every year. Says he was at his car 6:10 to 6:25."},
+ {id:"simon",ini:"SA",name:"Revd Simon Achebe",role:"The new vicar",fact:"First in after Bernard raised the alarm. Village's most reliable narrator, allegedly."}
+];
+const eye=(x,y)=>`<circle cx="${x}" cy="${y}" r="2.2" fill="#2a2118"/>`;
+const svg=(bg,body)=>`<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><rect width="80" height="80" fill="${bg}"/>${body}</svg>`;
+const FACES={
+ // Marjorie: wax jacket, grey bob, straw hat, scheming brows, holds a tiny marrow
+ marjorie:svg("#c9d6a3",`
+  <path d="M8 80 Q10 58 40 56 Q70 58 72 80Z" fill="#4d6b3a"/>
+  <path d="M33 56 L40 66 L47 56Z" fill="#3a5229"/>
+  <ellipse cx="40" cy="38" rx="17" ry="18" fill="#b8b5ae"/>
+  <rect x="35" y="48" width="10" height="9" fill="#f1c9a8"/>
+  <ellipse cx="40" cy="38" rx="13" ry="15" fill="#f1c9a8"/>
+  <path d="M27 34 Q40 22 53 34 L53 28 Q40 18 27 28Z" fill="#b8b5ae"/>
+  <ellipse cx="40" cy="24" rx="24" ry="5" fill="#d9b56a"/>
+  <path d="M28 24 Q30 10 40 10 Q50 10 52 24Z" fill="#e6c47e"/>
+  <rect x="28" y="20" width="24" height="3" fill="#a3423a"/>
+  <path d="M31 33 L37 35 M49 33 L43 35" stroke="#2a2118" stroke-width="1.6" stroke-linecap="round"/>
+  ${eye(35,38)}${eye(45,38)}
+  <path d="M35 47 Q40 44 45 47" stroke="#8a3b2c" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <ellipse cx="62" cy="68" rx="10" ry="5" fill="#5f8a3a" transform="rotate(-25 62 68)"/>
+  <path d="M55 70 L68 64" stroke="#9cc46a" stroke-width="1.2"/>`),
+ // Pippa: mustard cardigan, ponytail, worried brows, pill organiser
+ pippa:svg("#e8c4c4",`
+  <path d="M8 80 Q10 58 40 56 Q70 58 72 80Z" fill="#d4a23c"/>
+  <path d="M34 56 L40 62 L46 56Z" fill="#f4efe4"/>
+  <circle cx="55" cy="30" r="7" fill="#6b4325"/>
+  <rect x="35" y="48" width="10" height="9" fill="#e7b48c"/>
+  <ellipse cx="40" cy="37" rx="13" ry="15" fill="#e7b48c"/>
+  <path d="M27 36 Q27 20 40 20 Q53 20 53 36 Q48 26 40 27 Q32 26 27 36Z" fill="#6b4325"/>
+  <path d="M32 33 L37 31 M48 33 L43 31" stroke="#2a2118" stroke-width="1.5" stroke-linecap="round"/>
+  ${eye(35,37)}${eye(45,37)}
+  <ellipse cx="40" cy="46" rx="2" ry="2.6" fill="#8a3b2c"/>
+  <path d="M27 31 Q25 34 27 38" stroke="#7fb3d5" stroke-width="1.4" fill="none"/>
+  <rect x="50" y="64" width="22" height="9" rx="2" fill="#7fb3d5"/>
+  <path d="M55.5 64v9M61 64v9M66.5 64v9" stroke="#fff" stroke-width="1"/>`),
+ // Delia: plum blouse, white apron, high bun, pearls, tiny teacup, pursed polite smile
+ delia:svg("#c4d7e8",`
+  <path d="M8 80 Q10 58 40 56 Q70 58 72 80Z" fill="#6d2f5c"/>
+  <path d="M28 80 L30 62 Q40 66 50 62 L52 80Z" fill="#fbf6e9"/>
+  <circle cx="40" cy="17" r="8" fill="#1e1612"/>
+  <rect x="35" y="48" width="10" height="9" fill="#8a5a3c"/>
+  <ellipse cx="40" cy="37" rx="13" ry="15" fill="#8a5a3c"/>
+  <path d="M27 34 Q28 21 40 21 Q52 21 53 34 Q48 26 40 26 Q32 26 27 34Z" fill="#1e1612"/>
+  <circle cx="27.5" cy="42" r="1.8" fill="#fff"/><circle cx="52.5" cy="42" r="1.8" fill="#fff"/>
+  <path d="M32 33 Q35 31 38 33 M42 33 Q45 31 48 33" stroke="#1e1612" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  ${eye(35,37)}${eye(45,37)}
+  <path d="M36 46 Q40 48 44 46" stroke="#4a1f2c" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <path d="M57 64 h12 v5 q0 5 -6 5 q-6 0 -6 -5Z" fill="#fff" stroke="#6d2f5c" stroke-width="1"/>
+  <path d="M69 66 q4 0 3 3 q-1 2 -3 1" stroke="#6d2f5c" stroke-width="1" fill="none"/>
+  <path d="M61 61 q1 -3 0 -5 M65 61 q1 -3 0 -5" stroke="#8aa0b4" stroke-width="1" fill="none"/>`),
+ // Bernard: brown cardigan, bow tie, bald with white tufts, round specs, enormous kindly grin
+ bernard:svg("#e6d9b8",`
+  <path d="M8 80 Q10 58 40 56 Q70 58 72 80Z" fill="#7a5a3a"/>
+  <path d="M33 56 L40 72 L47 56Z" fill="#f4efe4"/>
+  <path d="M34 60 L40 63 L34 66Z M46 60 L40 63 L46 66Z" fill="#c0262d"/><circle cx="40" cy="63" r="1.6" fill="#8f1a20"/>
+  <rect x="35" y="48" width="10" height="9" fill="#f3d2b6"/>
+  <ellipse cx="40" cy="36" rx="14" ry="16" fill="#f3d2b6"/>
+  <path d="M26 34 q-3 -4 1 -8 q0 5 3 6Z M54 34 q3 -4 -1 -8 q0 5 -3 6Z" fill="#f4f1ea"/>
+  <path d="M33 23 q3 -2 6 0" stroke="#e8b99a" stroke-width="1" fill="none"/>
+  <circle cx="34.5" cy="37" r="5" fill="none" stroke="#2a2118" stroke-width="1.4"/>
+  <circle cx="45.5" cy="37" r="5" fill="none" stroke="#2a2118" stroke-width="1.4"/>
+  <path d="M39.5 37 h1" stroke="#2a2118" stroke-width="1.4"/>
+  ${eye(34.5,37)}${eye(45.5,37)}
+  <path d="M33 45 Q40 52 47 45" stroke="#8a3b2c" stroke-width="1.8" fill="#fff" stroke-linecap="round"/>
+  <circle cx="30" cy="43" r="2.5" fill="#f0a49a" opacity=".6"/><circle cx="50" cy="43" r="2.5" fill="#f0a49a" opacity=".6"/>`),
+ // Revd Simon: clerical collar, close crop, raised eyebrow of gentle concern
+ simon:svg("#d6cde6",`
+  <path d="M8 80 Q10 58 40 56 Q70 58 72 80Z" fill="#26232b"/>
+  <rect x="35" y="48" width="10" height="9" fill="#5b3a26"/>
+  <path d="M33 57 Q40 60 47 57 L47 61 Q40 64 33 61Z" fill="#26232b"/>
+  <rect x="37.5" y="57.5" width="5" height="4" fill="#fff"/>
+  <ellipse cx="40" cy="37" rx="13" ry="15" fill="#5b3a26"/>
+  <path d="M27 33 Q27 21 40 21 Q53 21 53 33 Q50 26 40 26 Q30 26 27 33Z" fill="#120c08"/>
+  <path d="M31 31 Q34 28 37 31 M43 32 L49 32" stroke="#120c08" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  ${eye(35,36)}${eye(45,36)}
+  <path d="M36 45 Q40 48 44 45" stroke="#2c1a10" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <rect x="56" y="62" width="14" height="16" rx="1" fill="#3b2f24"/>
+  <path d="M63 65 v8 M60 68 h6" stroke="#d9b56a" stroke-width="1.4"/>`)
+};
+const EXHIBITS=[
+ {t:"Exhibit B",d:"Something from Cedric's jacket pocket.",at:"2026-11-03T08:12:00Z"},
+ {t:"Exhibit C",d:"The lab, the GP and a furious gardener.",at:"2026-11-05T08:12:00Z"},
+ {t:"Exhibit D",d:"Two late statements and an evidence log.",at:"2026-11-07T09:47:00Z"}
+];
+const KEY="wendle-board-v1";
+let S={sus:{},clues:["Cedric only drinks from his own flask","What was Marjorie doing at that window?"],who:"",theory:""};
+try{const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),1800);}
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function renderSuspects(){
+  const g=document.getElementById("suspects"); g.innerHTML="";
+  SUSPECTS.forEach(p=>{
+    const st=S.sus[p.id]||{lvl:0,note:""};
+    const el=document.createElement("article");
+    el.className="paper card"+(S.who===p.id?" prime":"");
+    el.innerHTML=`<div class="pin"></div>
+      <div class="who"><div class="mug" aria-hidden="true">${FACES[p.id]}</div>
+      <div><h3>${p.name}</h3><p>${p.role}</p></div></div>
+      <p class="fact">${esc(p.fact)}</p>
+      <div class="meter" role="group" aria-label="Suspicion level for ${p.name}"><span class="l">Suspicion</span>
+      ${[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" aria-label="${n} of 5" class="${n<=st.lvl?"on":""}">🔍</button>`).join("")}</div>
+      <textarea id="note-${p.id}" aria-label="Notes on ${p.name}" placeholder="notes...">${esc(st.note)}</textarea>`;
+    el.querySelectorAll(".meter button").forEach(b=>b.addEventListener("click",()=>{
+      const n=+b.dataset.n; const cur=(S.sus[p.id]||{}).lvl||0;
+      S.sus[p.id]=Object.assign({note:""},S.sus[p.id],{lvl: n===cur?0:n}); save(); renderSuspects();
+    }));
+    el.querySelector("textarea").addEventListener("input",e=>{S.sus[p.id]=Object.assign({lvl:0},S.sus[p.id],{note:e.target.value});save();});
+    g.appendChild(el);
+  });
+}
+function renderClues(){
+  const c=document.getElementById("clues"); c.innerHTML="";
+  S.clues.forEach((txt,i)=>{
+    const d=document.createElement("div"); d.className="clue";
+    d.innerHTML=`<div class="pin"></div>${esc(txt)}<button class="x" type="button" aria-label="Unpin this card">unpin</button>`;
+    d.querySelector(".x").addEventListener("click",()=>{S.clues.splice(i,1);save();renderClues();});
+    c.appendChild(d);
+  });
+}
+function renderExhibits(){
+  const e=document.getElementById("exhibits"); e.innerHTML=""; const now=Date.now();
+  EXHIBITS.forEach(x=>{
+    const open=now>=Date.parse(x.at);
+    const day=new Date(x.at).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"short",timeZone:"Europe/London"});
+    const d=document.createElement("div"); d.className="ex "+(open?"open":"locked");
+    d.innerHTML=`<h4>${x.t}</h4><p>${x.d}</p><span class="state">${open?"ARRIVED · SEE CHAT":"SEALED UNTIL "+day.toUpperCase()}</span>`;
+    e.appendChild(d);
+  });
+}
+function renderVerdict(){
+  const s=document.getElementById("who");
+  s.innerHTML=`<option value="">— undecided —</option>`+SUSPECTS.map(p=>`<option value="${p.id}" ${S.who===p.id?"selected":""}>${p.name}</option>`).join("");
+  document.getElementById("theory").value=S.theory;
+}
+document.getElementById("who").addEventListener("change",e=>{S.who=e.target.value;save();renderSuspects();});
+document.getElementById("theory").addEventListener("input",e=>{S.theory=e.target.value;save();});
+document.getElementById("clueForm").addEventListener("submit",e=>{
+  e.preventDefault(); const i=document.getElementById("clueIn"); const v=i.value.trim(); if(!v) return;
+  S.clues.push(v); i.value=""; save(); renderClues(); toast("Pinned.");
+});
+document.getElementById("copy").addEventListener("click",async()=>{
+  const p=SUSPECTS.find(x=>x.id===S.who);
+  const txt=`J'ACCUSE: ${p?p.name:"(undecided)"}\n\n${S.theory||"(theory pending)"}`;
+  try{await navigator.clipboard.writeText(txt);toast("Copied. Paste it in the chat on Sunday.");}
+  catch(err){toast("Copy blocked here. Select the text and copy by hand.");}
+});
+document.getElementById("reset").addEventListener("click",()=>{document.getElementById("resetAsk").hidden=false;});
+document.getElementById("resetNo").addEventListener("click",()=>{document.getElementById("resetAsk").hidden=true;});
+document.getElementById("resetYes").addEventListener("click",()=>{
+  S={sus:{},clues:[],who:"",theory:""};save();document.getElementById("resetAsk").hidden=true;
+  renderSuspects();renderClues();renderVerdict();toast("Board wiped. Very suspicious of you.");
+});
+renderSuspects();renderClues();renderExhibits();renderVerdict();
+</script>
+</body>
+</html>

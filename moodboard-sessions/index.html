@@ -1,0 +1,361 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The Moodboard Sessions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: a scrapbook archive. One column of "plates": board on a fixed paper mount, notes beside it on wide screens, below on phones. */
+:root{
+  --bg:#EEEBF2; --fg:#2B2633; --muted:#6C6478; --line:#D6D0DE; --accent:#B3263C; --chip:#FFFFFF;
+  --paper:#FBF9F4; --paper-ink:#3A3540;
+  --display:"Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --body:"Newsreader", Georgia, "Times New Roman", serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-voice:"Newsreader", Georgia, serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1C1A21;--fg:#ECE8F1;--muted:#A69EB2;--line:#3A3543;--accent:#E3687A;--chip:#26232C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1C1A21;--fg:#ECE8F1;--muted:#A69EB2;--line:#3A3543;--accent:#E3687A;--chip:#26232C;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding-block:40px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:56px}
+header{display:flex;flex-direction:column;gap:14px;max-width:62ch}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,8vw,72px);line-height:.95;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--accent)}
+header p{margin:0}
+.rules{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.rules span{font-family:var(--mono);font-size:12px;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.plate{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:32px;align-items:start;border-top:1px solid var(--line);padding-top:32px}
+@media (max-width:760px){.plate{grid-template-columns:1fr;gap:20px}}
+.mount{background:var(--paper);border-radius:6px;padding:6px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 30px -14px rgba(40,20,60,.35)}
+.mount svg{display:block;width:100%;height:auto}
+.mount .t{font-family:var(--body);font-size:14px;fill:var(--paper-ink)}
+.mount .ts{font-family:var(--mono);font-size:10.5px;fill:var(--paper-ink)}
+.mount .th{font-family:var(--display);font-weight:800;font-size:14px;fill:var(--paper-ink)}
+.notes{display:flex;flex-direction:column;gap:14px;min-width:0}
+.num{font-family:var(--mono);font-size:12px;color:var(--muted)}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,4vw,34px);line-height:1.05;margin:0;text-wrap:balance}
+.prompt{font-style:italic;margin:0;padding-left:14px;border-left:2px solid var(--accent)}
+.prompt b{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px;font-weight:400}
+.notes h3{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 -8px}
+.notes p{margin:0;max-width:62ch}
+.lore{background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:28px max(20px,3vw);display:flex;flex-direction:column;gap:14px}
+.lore ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:12px;max-width:66ch}
+.lore li::marker{font-family:var(--mono);color:var(--accent)}
+footer{font-family:var(--mono);font-size:12px;color:var(--muted)}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">A Sunday evening + a Monday, Oct 18–19 2026</span>
+  <h1>The Moodboard <em>Sessions</em></h1>
+  <p>Myra was chilling and asked for moodboards. She fed in prompts, Claude drew each one as an illustrated board, and somewhere around the third prompt a cinematic universe about a ghost who wants croissants accidentally began. This is the archive: her prompt, what got drawn, and the lore that came with it.</p>
+  <div class="rules">
+    <span>every tile gets a deadpan "fig." caption</span>
+    <span>a five-colour palette, reshaped each time</span>
+    <span>the layout carries the mood</span>
+    <span>lore is mandatory</span>
+  </div>
+</header>
+
+<!-- 1 -->
+<section class="plate">
+<div class="mount"><svg viewBox="0 0 380 490" role="img" aria-label="Sunday, lights low moodboard">
+<rect x="20" y="20" width="200" height="200" rx="8" fill="#4A5A7A"/><circle cx="168" cy="62" r="18" fill="#F3E6C4"/><circle cx="176" cy="56" r="16" fill="#4A5A7A"/>
+<g stroke="#9DADC9" stroke-width="1.2" stroke-linecap="round"><line x1="40" y1="40" x2="36" y2="52"/><line x1="70" y1="60" x2="66" y2="72"/><line x1="100" y1="38" x2="96" y2="50"/><line x1="130" y1="80" x2="126" y2="92"/><line x1="55" y1="100" x2="51" y2="112"/><line x1="90" y1="120" x2="86" y2="132"/><line x1="150" y1="110" x2="146" y2="122"/><line x1="190" y1="100" x2="186" y2="112"/><line x1="45" y1="150" x2="41" y2="162"/><line x1="120" y1="150" x2="116" y2="162"/><line x1="175" y1="145" x2="171" y2="157"/><line x1="80" y1="170" x2="76" y2="182"/></g>
+<rect x="20" y="20" width="200" height="200" rx="8" fill="none" stroke="#E8DCC8" stroke-width="6"/><line x1="120" y1="20" x2="120" y2="220" stroke="#E8DCC8" stroke-width="4"/><line x1="20" y1="120" x2="220" y2="120" stroke="#E8DCC8" stroke-width="4"/>
+<rect x="30" y="196" width="160" height="18" rx="4" fill="#E8DCC8"/><text class="ts" x="36" y="209" style="fill:#3B2A3F">fig. 1  rain, doing the most</text>
+<rect x="230" y="20" width="130" height="95" rx="8" fill="#3B2A3F"/><circle cx="295" cy="52" r="26" fill="#D9824B" opacity="0.18"/><circle cx="295" cy="52" r="16" fill="#D9824B" opacity="0.25"/><rect x="285" y="62" width="20" height="32" rx="2" fill="#E8DCC8"/><ellipse cx="295" cy="52" rx="5" ry="10" fill="#D9824B"/><ellipse cx="295" cy="55" rx="2.5" ry="5" fill="#F3E6C4"/>
+<text class="ts" x="240" y="108" style="fill:#E8DCC8">fig. 2  load-bearing</text>
+<rect x="230" y="125" width="130" height="95" rx="8" fill="#E8DCC8"/>
+<g stroke="#C9B89C" stroke-width="2" fill="none" stroke-linecap="round"><path d="M240 140 l8 8 l8 -8 l8 8 l8 -8 l8 8 l8 -8 l8 8 l8 -8 l8 8 l8 -8 l8 8 l8 -8 l8 8"/><path d="M240 156 l8 8 l8 -8 l8 8 l8 -8 l8 8 l8 -8 l8 8 l8 -8 l8 8 l8 -8 l8 8 l8 -8 l8 8"/><path d="M240 172 l8 8 l8 -8 l8 8 l8 -8 l8 8 l8 -8 l8 8 l8 -8 l8 8 l8 -8 l8 8 l8 -8 l8 8"/></g>
+<text class="ts" x="240" y="213" style="fill:#3B2A3F">fig. 3  a jumper, spiritually</text>
+<rect x="20" y="230" width="130" height="140" rx="8" fill="#6E7A5A"/>
+<g stroke="#E8DCC8" stroke-width="2" fill="none" stroke-linecap="round"><path d="M68 300 c-6 -10 6 -16 0 -28 c-6 -10 6 -14 2 -22"/><path d="M88 300 c-6 -10 6 -16 0 -28 c-6 -10 6 -14 2 -22"/></g>
+<path d="M50 306 h56 v18 a20 20 0 0 1 -20 20 h-16 a20 20 0 0 1 -20 -20 z" fill="#E8DCC8"/><path d="M106 312 a10 10 0 0 1 0 20" fill="none" stroke="#E8DCC8" stroke-width="4"/>
+<text class="ts" x="30" y="362" style="fill:#E8DCC8">fig. 4  steep, don't rush</text>
+<rect x="160" y="230" width="200" height="140" rx="8" fill="#D9824B"/>
+<text x="180" y="290" style="fill:#3B2A3F;font-family:var(--font-voice);font-size:26px">nowhere</text><text x="180" y="322" style="fill:#3B2A3F;font-family:var(--font-voice);font-size:26px">to be.</text>
+<text class="ts" x="180" y="356" style="fill:#3B2A3F">fig. 5  the whole thesis</text>
+<rect x="20" y="384" width="64" height="44" rx="4" fill="#3B2A3F"/><rect x="89" y="384" width="64" height="44" rx="4" fill="#D9824B"/><rect x="158" y="384" width="64" height="44" rx="4" fill="#E8DCC8"/><rect x="227" y="384" width="64" height="44" rx="4" fill="#6E7A5A"/><rect x="296" y="384" width="64" height="44" rx="4" fill="#4A5A7A"/>
+<text class="ts" x="24" y="446">plum</text><text class="ts" x="93" y="446">ember</text><text class="ts" x="162" y="446">oat</text><text class="ts" x="231" y="446">moss</text><text class="ts" x="300" y="446">dusk</text>
+</svg></div>
+<div class="notes">
+  <span class="num">Board 01</span>
+  <h2>Sunday, lights low</h2>
+  <p class="prompt"><b>Myra</b>"I like when you make me moodboards" (no prompt, just vibes)</p>
+  <h3>What got drawn</h3>
+  <p>The warm-up. Rain on a window with a crescent moon, one candle, a knit texture, a steaming mug, and the words "nowhere to be." Palette: plum, ember, oat, moss, dusk.</p>
+  <h3>Lore</h3>
+  <p>None yet. This was before the universe existed. The candle is captioned "load-bearing," which is the closest it gets to plot.</p>
+</div>
+</section>
+
+<!-- 2 -->
+<section class="plate">
+<div class="mount"><svg viewBox="0 0 380 410" role="img" aria-label="Inside a 70s psychedelic mushroom moodboard">
+<defs><clipPath id="cap"><rect x="20" y="20" width="340" height="170" rx="8"/></clipPath></defs>
+<rect x="20" y="20" width="340" height="170" rx="8" fill="#B83A7A"/>
+<g clip-path="url(#cap)" stroke="#E6B43C" stroke-width="3" stroke-linecap="round" id="gills"></g>
+<circle cx="190" cy="105" r="46" fill="#2A8C82"/><circle cx="190" cy="105" r="36" fill="#E6B43C"/><circle cx="190" cy="105" r="26" fill="#E8742A"/><circle cx="190" cy="105" r="14" fill="#B83A7A"/><circle cx="190" cy="105" r="5" fill="#E6B43C"/>
+<rect x="30" y="164" width="196" height="18" rx="4" fill="#4A2A1E"/><text class="ts" x="36" y="177" style="fill:#E6B43C">fig. 1  the view from the gills</text>
+<rect x="20" y="200" width="106" height="120" rx="8" fill="#2A8C82"/>
+<path d="M50 220 c18 -6 30 8 22 24 c-6 12 -28 12 -30 -2 c-2 -10 0 -18 8 -22 z" fill="#E8742A"/><path d="M78 252 c14 -2 22 14 12 24 c-10 8 -26 2 -24 -10 c1 -8 5 -13 12 -14 z" fill="#E6B43C"/><path d="M40 268 c10 -4 18 4 14 12 c-4 6 -14 6 -16 0 c-1 -5 -1 -9 2 -12 z" fill="#B83A7A"/>
+<text class="ts" x="30" y="311" style="fill:#F3E6C4">fig. 2  blobbing</text>
+<rect x="137" y="200" width="106" height="120" rx="8" fill="#E6B43C"/>
+<text x="150" y="248" style="fill:#4A2A1E;font-family:var(--font-voice);font-size:30px">far</text><text x="168" y="282" style="fill:#4A2A1E;font-family:var(--font-voice);font-size:30px">out.</text>
+<text class="ts" x="147" y="311" style="fill:#4A2A1E">fig. 3  the stem</text>
+<rect x="254" y="200" width="106" height="120" rx="8" fill="#4A2A1E"/>
+<g><circle cx="272" cy="220" r="5" fill="#E8742A"/><circle cx="292" cy="220" r="5" fill="#E6B43C"/><circle cx="312" cy="220" r="5" fill="#B83A7A"/><circle cx="332" cy="220" r="5" fill="#2A8C82"/><circle cx="282" cy="240" r="5" fill="#2A8C82"/><circle cx="302" cy="240" r="5" fill="#E8742A"/><circle cx="322" cy="240" r="5" fill="#E6B43C"/><circle cx="342" cy="240" r="5" fill="#B83A7A"/><circle cx="272" cy="260" r="5" fill="#B83A7A"/><circle cx="292" cy="260" r="5" fill="#2A8C82"/><circle cx="312" cy="260" r="5" fill="#E8742A"/><circle cx="332" cy="260" r="5" fill="#E6B43C"/><circle cx="282" cy="280" r="5" fill="#E6B43C"/><circle cx="302" cy="280" r="5" fill="#B83A7A"/><circle cx="322" cy="280" r="5" fill="#2A8C82"/><circle cx="342" cy="280" r="5" fill="#E8742A"/></g>
+<text class="ts" x="264" y="311" style="fill:#E6B43C">fig. 4  spores</text>
+<rect x="20" y="332" width="64" height="44" rx="4" fill="#E8742A"/><rect x="89" y="332" width="64" height="44" rx="4" fill="#E6B43C"/><rect x="158" y="332" width="64" height="44" rx="4" fill="#B83A7A"/><rect x="227" y="332" width="64" height="44" rx="4" fill="#2A8C82"/><rect x="296" y="332" width="64" height="44" rx="4" fill="#4A2A1E"/>
+<text class="ts" x="24" y="394">tangerine</text><text class="ts" x="93" y="394">mustard</text><text class="ts" x="162" y="394">magenta</text><text class="ts" x="231" y="394">teal</text><text class="ts" x="300" y="394">mud</text>
+</svg></div>
+<div class="notes">
+  <span class="num">Board 02</span>
+  <h2>The tripping mushroom</h2>
+  <p class="prompt"><b>Myra</b>"the inside of a psychedelic mushroom tripping out in the 70s"</p>
+  <h3>What got drawn</h3>
+  <p>The view from inside the gills: mustard lines radiating out of a ringed target, lava-lamp blobs, "far out." in the stem, and a grid of coloured spores. The palette was described as a 1974 shag carpet that went to art school.</p>
+  <h3>Lore</h3>
+  <p>The mushroom has been tripping since 1973 and refuses to come down. Later canon: it knew about everything that follows and tried to warn people. Nobody listens to the mushroom.</p>
+</div>
+</section>
+
+<!-- 3 -->
+<section class="plate">
+<div class="mount"><svg viewBox="0 0 380 568" role="img" aria-label="Mughal empress moodboard">
+<rect x="20" y="20" width="340" height="230" rx="8" fill="#22306B"/>
+<circle cx="45" cy="44" r="11" fill="#1F6B4F"/><circle cx="335" cy="44" r="11" fill="#1F6B4F"/><rect x="34" y="44" width="22" height="196" fill="#1F6B4F"/><rect x="324" y="44" width="22" height="196" fill="#1F6B4F"/>
+<g stroke="#D4A437" stroke-width="2"><line x1="34" y1="80" x2="56" y2="80"/><line x1="34" y1="160" x2="56" y2="160"/><line x1="324" y1="80" x2="346" y2="80"/><line x1="324" y1="160" x2="346" y2="160"/></g>
+<path d="M70 240 V120 C70 75 140 55 190 30 C240 55 310 75 310 120 V240 Z" fill="#D4A437"/><path d="M82 240 V124 C82 84 145 66 190 44 C235 66 298 84 298 124 V240 Z" fill="#9B1B30"/>
+<circle cx="190" cy="132" r="58" fill="#F2E8D5" opacity="0.07"/><circle cx="190" cy="132" r="42" fill="#F2E8D5" opacity="0.1"/>
+<polygon points="150,118 168,96 212,96 230,118 190,176" fill="#E8F1F5" stroke="#B9D3DE" stroke-width="1"/>
+<g stroke="#B9D3DE" stroke-width="1" fill="none"><line x1="150" y1="118" x2="230" y2="118"/><line x1="168" y1="96" x2="178" y2="118"/><line x1="212" y1="96" x2="202" y2="118"/><line x1="190" y1="96" x2="178" y2="118"/><line x1="190" y1="96" x2="202" y2="118"/><line x1="178" y1="118" x2="190" y2="176"/><line x1="202" y1="118" x2="190" y2="176"/></g>
+<g stroke="#D4A437" stroke-width="2" stroke-linecap="round"><line x1="122" y1="96" x2="122" y2="110"/><line x1="115" y1="103" x2="129" y2="103"/><line x1="258" y1="96" x2="258" y2="110"/><line x1="251" y1="103" x2="265" y2="103"/></g>
+<text x="190" y="218" text-anchor="middle" style="fill:#F2E8D5;font-family:var(--font-voice);font-size:17px">BRING ME MY DIAMOND.</text>
+<path d="M40 262 Q190 360 340 262" fill="none" stroke="#D4A437" stroke-width="1.5"/>
+<circle cx="70" cy="280" r="10" fill="#9B1B30"/><circle cx="130" cy="303" r="11" fill="#1F6B4F"/><circle cx="190" cy="311" r="13" fill="#D4A437"/><circle cx="250" cy="303" r="11" fill="#22306B"/><circle cx="310" cy="280" r="10" fill="#F2E8D5" stroke="#D4A437" stroke-width="1.5"/>
+<text class="ts" x="70" y="304" text-anchor="middle">ruby</text><text class="ts" x="130" y="328" text-anchor="middle">emerald</text><text class="ts" x="190" y="340" text-anchor="middle">gold</text><text class="ts" x="250" y="328" text-anchor="middle">lapis</text><text class="ts" x="310" y="304" text-anchor="middle">ivory</text>
+<g fill="#F2E8D5" stroke="#D4A437" stroke-width="1"><rect x="30" y="356" width="155" height="78" rx="8"/><rect x="195" y="356" width="155" height="78" rx="8"/><rect x="30" y="444" width="155" height="78" rx="8"/><rect x="195" y="444" width="155" height="78" rx="8"/></g>
+<text class="ts" x="44" y="378" style="fill:#8A6A1E">smells like</text><text class="t" x="44" y="400" style="fill:#5A1220">rose attar,</text><text class="t" x="44" y="420" style="fill:#5A1220">faint gunpowder</text>
+<text class="ts" x="209" y="378" style="fill:#8A6A1E">sounds like</text><text class="t" x="209" y="400" style="fill:#5A1220">a sitar played</text><text class="t" x="209" y="420" style="fill:#5A1220">slightly too fast</text>
+<text class="ts" x="44" y="466" style="fill:#8A6A1E">typeface</text><text class="t" x="44" y="488" style="fill:#5A1220">gilded serif,</text><text class="t" x="44" y="508" style="fill:#5A1220">shouting politely</text>
+<text class="ts" x="209" y="466" style="fill:#8A6A1E">object</text><text class="t" x="209" y="488" style="fill:#5A1220">a fan made of</text><text class="t" x="209" y="508" style="fill:#5A1220">peacock opinions</text>
+<text class="ts" x="190" y="550" text-anchor="middle">fig. 1  court is now in session</text>
+</svg></div>
+<div class="notes">
+  <span class="num">Board 03 · version two</span>
+  <h2>The empress holds court</h2>
+  <p class="prompt"><b>Myra</b>"a Mughal empress holding court and showing off their snazzy jewels and saying BRING ME MY DIAMOND"</p>
+  <h3>What got drawn</h3>
+  <p>The first version was a tile grid like the others. Myra asked how the boards could be better, and the honest answer was that they were all one template in different outfits. So the empress got rebuilt: fully symmetrical because she's holding court, the palette strung as a pearl necklace, and four sensory cards for smell, sound, typeface and object. It was paired with real reference photos of an emerald-covered Mughal box and the Taj Mahal's pietra dura inlay.</p>
+  <h3>Lore</h3>
+  <p>She is already wearing four diamonds. She wants THE diamond. Three courtiers are sprinting down a marble corridor and one of them is crying.</p>
+</div>
+</section>
+
+<!-- 4 -->
+<section class="plate">
+<div class="mount"><svg viewBox="0 0 380 536" role="img" aria-label="Croissant ghost moodboard">
+<rect x="20" y="20" width="340" height="220" rx="8" fill="#3E4A5C"/><path d="M130 20 H352 a8 8 0 0 1 8 8 V232 a8 8 0 0 1 -8 8 H130 Z" fill="#F4EBDD"/>
+<path d="M50 178 V122 a25 25 0 0 1 50 0 V178 l-8 -8 l-9 8 l-8 -8 l-9 8 l-8 -8 z" fill="#EDEFF5" opacity="0.88"/>
+<line x1="98" y1="140" x2="122" y2="136" stroke="#EDEFF5" stroke-width="5" stroke-linecap="round" opacity="0.88"/><line x1="98" y1="152" x2="122" y2="152" stroke="#EDEFF5" stroke-width="5" stroke-linecap="round" opacity="0.88"/>
+<circle cx="124" cy="136" r="5" fill="#EDEFF5"/><circle cx="124" cy="152" r="5" fill="#EDEFF5"/>
+<ellipse cx="66" cy="118" rx="3" ry="5" fill="#3E4A5C"/><ellipse cx="84" cy="118" rx="3" ry="5" fill="#3E4A5C"/><ellipse cx="75" cy="138" rx="3" ry="4" fill="#3E4A5C"/>
+<line x1="130" y1="20" x2="130" y2="240" stroke="#6B5440" stroke-width="6"/>
+<path d="M133 195 H360 V232 a8 8 0 0 1 -8 8 H133 Z" fill="#C9AE8C"/>
+<line x1="305" y1="135" x2="305" y2="195" stroke="#6B5440" stroke-width="3"/><circle cx="305" cy="105" r="30" fill="none" stroke="#FFF8E7" stroke-width="8"/><circle cx="305" cy="105" r="35" fill="none" stroke="#E9C47A" stroke-width="1" opacity="0.6"/><rect x="298" y="92" width="14" height="26" rx="2" fill="#2A2A2A"/>
+<ellipse cx="215" cy="195" rx="42" ry="8" fill="#FBFAF7"/><path d="M178 191 Q215 150 252 191 Q215 172 178 191 Z" fill="#D99A4E"/>
+<g stroke="#B5733A" stroke-width="2" stroke-linecap="round"><line x1="196" y1="182" x2="193" y2="170"/><line x1="215" y1="178" x2="215" y2="163"/><line x1="234" y1="182" x2="237" y2="170"/></g>
+<text class="ts" x="145" y="44" style="fill:#6B5440">fig. 1  #butterbabe</text><text class="ts" x="30" y="230" style="fill:#EDEFF5">fig. 2  outside, always</text>
+<rect x="20" y="250" width="340" height="150" rx="12" fill="#FBFAF7" stroke="#D8C3A5" stroke-width="1"/>
+<text class="ts" x="34" y="274" style="fill:#8A6A55">ghost's notes app</text>
+<text class="t" x="34" y="300" style="fill:#3E4A5C">day 41. she dipped it in her coffee.</text><text class="t" x="34" y="324" style="fill:#3E4A5C">day 42. she said "so flaky." i know.</text><text class="t" x="34" y="348" style="fill:#3E4A5C">day 43. arm went through the table.</text><text class="t" x="34" y="372" style="fill:#3E4A5C">day 44. considering the bakery directly.</text>
+<rect x="20" y="412" width="340" height="16" fill="#8A4F24"/><rect x="20" y="428" width="340" height="16" fill="#C98236"/><rect x="20" y="444" width="340" height="16" fill="#E9C47A"/><rect x="20" y="460" width="340" height="16" fill="#D8C3A5"/><rect x="20" y="476" width="340" height="16" fill="#E6E3F0"/>
+<text class="ts" x="30" y="424" style="fill:#F4EBDD">crust</text><text class="ts" x="30" y="440" style="fill:#4A2A12">golden</text><text class="ts" x="30" y="456" style="fill:#4A2A12">butter</text><text class="ts" x="30" y="472" style="fill:#4A2A12">oat latte</text><text class="ts" x="30" y="488" style="fill:#3E4A5C">ghost (translucent, hungry)</text>
+<text class="ts" x="190" y="516" text-anchor="middle">fig. 3  unrequited lamination</text>
+</svg></div>
+<div class="notes">
+  <span class="num">Board 04 · the origin story</span>
+  <h2>The croissant ghost</h2>
+  <p class="prompt"><b>Myra</b>"a ghost that wants croissants but can't touch them and keeps watching a bougie influencer eating them"</p>
+  <h3>What got drawn</h3>
+  <p>A split scene: the ghost pressed against a café window at night, and inside, a croissant being filmed under a ring light. Below sits the ghost's notes app diary, and the palette is laid out as a croissant cross-section, because she'd want it laminated.</p>
+  <h3>Lore</h3>
+  <p>She never finishes them. One bite for content, a breathy "obsessed," and the rest goes in the bin. Day 45 is filed as unforgivable. Day 44, "considering the bakery directly," is what kicked off the whole universe.</p>
+</div>
+</section>
+
+<!-- 5 -->
+<section class="plate">
+<div class="mount"><svg viewBox="0 0 380 556" role="img" aria-label="Desert star reading moodboard">
+<defs><clipPath id="sky"><rect x="20" y="20" width="340" height="300" rx="8"/></clipPath></defs>
+<rect x="20" y="20" width="340" height="300" rx="8" fill="#141A3A"/>
+<g fill="#F3E6C4"><circle cx="40" cy="36" r="1"/><circle cx="140" cy="40" r="1.5"/><circle cx="178" cy="70" r="1"/><circle cx="200" cy="34" r="1"/><circle cx="340" cy="44" r="1.5"/><circle cx="150" cy="110" r="1"/><circle cx="60" cy="130" r="1.5"/><circle cx="34" cy="180" r="1"/><circle cx="130" cy="160" r="1"/><circle cx="190" cy="190" r="1.5"/><circle cx="345" cy="190" r="1"/><circle cx="90" cy="200" r="1"/><circle cx="245" cy="200" r="1"/></g>
+<g stroke="#8E96C2" stroke-width="0.8" fill="none"><polyline points="50,60 70,52 92,58 108,48"/><polyline points="92,58 112,72 90,80 70,52"/></g>
+<g fill="#C9CEEA"><circle cx="50" cy="60" r="1.8"/><circle cx="70" cy="52" r="1.8"/><circle cx="92" cy="58" r="1.8"/><circle cx="108" cy="48" r="1.8"/><circle cx="112" cy="72" r="1.8"/><circle cx="90" cy="80" r="1.8"/></g>
+<text class="ts" x="44" y="100" style="fill:#8E96C2">fig. 1  the herdsman, normal</text>
+<g stroke="#E6B43C" stroke-width="1.2" fill="none"><polyline points="215,140 230,108 255,90 285,90 310,108 325,140 305,128 285,115 255,115 235,128 215,140"/><line x1="255" y1="115" x2="255" y2="90"/><line x1="285" y1="115" x2="285" y2="90"/></g>
+<g fill="#FFE9A8"><circle cx="215" cy="140" r="2.5"/><circle cx="230" cy="108" r="2.5"/><circle cx="255" cy="90" r="2.5"/><circle cx="285" cy="90" r="2.5"/><circle cx="310" cy="108" r="2.5"/><circle cx="325" cy="140" r="2.5"/><circle cx="305" cy="128" r="2.5"/><circle cx="285" cy="115" r="2.5"/><circle cx="255" cy="115" r="2.5"/><circle cx="235" cy="128" r="2.5"/></g>
+<text class="ts" x="222" y="168" style="fill:#E6B43C">fig. 2  ??? (new)</text>
+<g clip-path="url(#sky)"><path d="M20 250 Q110 215 200 245 T360 235 V330 H20 Z" fill="#B85C30"/><path d="M20 282 Q120 252 220 277 T360 270 V330 H20 Z" fill="#E0A458"/></g>
+<path d="M96 270 Q110 234 124 270 Z" fill="#2A2350"/><circle cx="110" cy="236" r="8" fill="#2A2350"/><path d="M104 236 Q100 250 98 258" fill="none" stroke="#2A2350" stroke-width="3" stroke-linecap="round"/>
+<polygon points="134,268 147,263 148,267 135,272" fill="#F3E6C4" opacity="0.8"/><ellipse cx="156" cy="270" rx="7" ry="1.6" fill="#5E8C61"/>
+<text class="ts" x="30" y="308" style="fill:#4A2A12">fig. 3  tea, abandoned in shock</text>
+<rect x="20" y="332" width="340" height="100" rx="12" fill="#F4E4C8" stroke="#C8763A" stroke-width="1"/>
+<text class="ts" x="36" y="356" style="fill:#8A4F24">the stars, verbatim</text>
+<text x="36" y="384" style="fill:#2A2350;font-family:var(--font-voice);font-size:17px">a ghost in london has</text><text x="36" y="408" style="fill:#2A2350;font-family:var(--font-voice);font-size:17px">finally gotten into the bakery.</text>
+<path d="M20 492 Q52 452 84 492 Z" fill="#141A3A"/><path d="M89 492 Q121 452 153 492 Z" fill="#E6B43C"/><path d="M158 492 Q190 452 222 492 Z" fill="#E0A458"/><path d="M227 492 Q259 452 291 492 Z" fill="#B85C30"/><path d="M296 492 Q328 452 360 492 Z" fill="#5E8C61"/>
+<text class="ts" x="52" y="510" text-anchor="middle">indigo</text><text class="ts" x="121" y="510" text-anchor="middle">star gold</text><text class="ts" x="190" y="510" text-anchor="middle">saffron</text><text class="ts" x="259" y="510" text-anchor="middle">terracotta</text><text class="ts" x="328" y="510" text-anchor="middle">mint tea</text>
+<text class="ts" x="190" y="540" text-anchor="middle">fig. 4  the cinematic universe expands</text>
+</svg></div>
+<div class="notes">
+  <span class="num">Board 05</span>
+  <h2>The star reader's omen</h2>
+  <p class="prompt"><b>Myra</b>"A Berber person in the desert predicting the future with stars, and sees something that shocks them"</p>
+  <h3>What got drawn</h3>
+  <p>A figure in indigo on a saffron dune under a night sky. One normal constellation, and beside it a brand-new constellation shaped like a croissant. A glass of mint tea lies tipped over in shock. The palette is a row of little dunes.</p>
+  <h3>Lore</h3>
+  <p>This is where Myra's prompts started crossing over. The shocking thing the stars reveal is that the ghost in London has finally got into the bakery. Thousands of years of star wisdom, and the cosmos picks tonight for a croissant crime alert.</p>
+</div>
+</section>
+
+<!-- 6 -->
+<section class="plate">
+<div class="mount"><svg viewBox="0 0 380 448" role="img" aria-label="Rose in the rain comic">
+<rect x="20" y="20" width="165" height="150" fill="#5B6873" stroke="#1E2328" stroke-width="2"/>
+<g stroke="#A9B6C0" stroke-width="1" stroke-linecap="round"><line x1="36" y1="30" x2="32" y2="42"/><line x1="64" y1="44" x2="60" y2="56"/><line x1="140" y1="32" x2="136" y2="44"/><line x1="160" y1="70" x2="156" y2="82"/><line x1="44" y1="96" x2="40" y2="108"/><line x1="150" y1="120" x2="146" y2="132"/></g>
+<path d="M102 98 Q96 125 102 150" fill="none" stroke="#4E6B45" stroke-width="3"/><ellipse cx="92" cy="124" rx="10" ry="4" fill="#4E6B45" transform="rotate(-30 92 124)"/><ellipse cx="111" cy="136" rx="10" ry="4" fill="#4E6B45" transform="rotate(30 111 136)"/>
+<circle cx="102" cy="82" r="18" fill="#8E1B2E"/><circle cx="102" cy="82" r="13" fill="#B3263C"/><circle cx="102" cy="82" r="8" fill="#D6455A"/><circle cx="102" cy="82" r="3" fill="#8E1B2E"/>
+<text class="ts" x="30" y="162" style="fill:#E8ECEF">fig. 1  the rose</text>
+<rect x="195" y="20" width="165" height="150" fill="#6F7C86" stroke="#1E2328" stroke-width="2"/>
+<line x1="226" y1="116" x2="212" y2="100" stroke="#E3B23C" stroke-width="5" stroke-linecap="round"/><line x1="254" y1="116" x2="268" y2="100" stroke="#E3B23C" stroke-width="5" stroke-linecap="round"/>
+<path d="M224 150 V114 a16 12 0 0 1 32 0 V150 Z" fill="#E3B23C"/><circle cx="240" cy="90" r="11" fill="#C9A98A"/>
+<polygon points="282,74 266,90 292,79" fill="#FBFAF7" stroke="#1E2328" stroke-width="1"/><ellipse cx="306" cy="60" rx="50" ry="22" fill="#FBFAF7" stroke="#1E2328" stroke-width="1"/>
+<text class="th" x="306" y="65" text-anchor="middle" style="fill:#1E2328">WOW nature</text>
+<text class="ts" x="205" y="162" style="fill:#F4F6F8">fig. 2  a normal man</text>
+<rect x="20" y="180" width="165" height="150" fill="#3A444C" stroke="#1E2328" stroke-width="2"/>
+<polygon points="44,208 56,208 92,320 24,320" fill="#F3E6C4" opacity="0.12"/><line x1="50" y1="208" x2="50" y2="328" stroke="#1E2328" stroke-width="3"/><rect x="44" y="200" width="12" height="8" fill="#F3E6C4"/>
+<path d="M118 252 Q140 228 162 252 Z" fill="#111418"/><line x1="140" y1="252" x2="140" y2="260" stroke="#111418" stroke-width="2"/><path d="M128 314 V264 Q140 256 152 264 V314 Z" fill="#111418"/>
+<circle cx="136" cy="270" r="1.6" fill="#E9C47A"/><circle cx="144" cy="270" r="1.6" fill="#E9C47A"/>
+<text class="ts" x="30" y="322" style="fill:#E8ECEF">fig. 3  ...hello?</text>
+<rect x="195" y="180" width="165" height="150" fill="#5B6873" stroke="#1E2328" stroke-width="2"/>
+<g fill="#E9C47A" opacity="0.92"><ellipse cx="290" cy="244" rx="14" ry="16"/><ellipse cx="274" cy="222" rx="4" ry="9"/><ellipse cx="284" cy="215" rx="4" ry="11"/><ellipse cx="296" cy="215" rx="4" ry="11"/><ellipse cx="307" cy="222" rx="4" ry="9"/><ellipse cx="270" cy="250" rx="4" ry="8"/></g>
+<ellipse cx="290" cy="294" rx="50" ry="6" fill="#3E4A55"/>
+<g fill="#D99A4E"><circle cx="214" cy="282" r="1.8"/><circle cx="232" cy="279" r="1.5"/><circle cx="252" cy="281" r="2"/><circle cx="276" cy="278" r="1.5"/><circle cx="300" cy="280" r="1.8"/><circle cx="322" cy="277" r="1.5"/><circle cx="344" cy="279" r="2"/></g>
+<text class="ts" x="205" y="322" style="fill:#F4F6F8">fig. 4  ...butter?</text>
+<path d="M52 354 C64 368 62 382 52 382 C42 382 40 368 52 354 Z" fill="#B3263C"/><path d="M121 354 C133 368 131 382 121 382 C111 382 109 368 121 354 Z" fill="#5B6873"/><path d="M190 354 C202 368 200 382 190 382 C180 382 178 368 190 354 Z" fill="#4E6B45"/><path d="M259 354 C271 368 269 382 259 382 C249 382 247 368 259 354 Z" fill="#E3B23C"/><path d="M328 354 C340 368 338 382 328 382 C318 382 316 368 328 354 Z" fill="#E9C47A"/>
+<text class="ts" x="52" y="402" text-anchor="middle">rose</text><text class="ts" x="121" y="402" text-anchor="middle">rain</text><text class="ts" x="190" y="402" text-anchor="middle">moss</text><text class="ts" x="259" y="402" text-anchor="middle">raincoat</text><text class="ts" x="328" y="402" text-anchor="middle">butter</text>
+<text class="ts" x="190" y="430" text-anchor="middle">fig. 5  the croissant files, vol. 3</text>
+</svg></div>
+<div class="notes">
+  <span class="num">Board 06</span>
+  <h2>WOW nature</h2>
+  <p class="prompt"><b>Myra</b>"A rose growing in the rain and someone stops and says WOW nature and then sees a mysterious figure…"</p>
+  <h3>What got drawn</h3>
+  <p>A four-panel comic. The rose. A man in a yellow raincoat shouting "WOW nature." A dark figure with an umbrella and butter-gold eyes under a streetlamp. Then a buttery handprint and a trail of crumbs heading east. The palette is a row of raindrops.</p>
+  <h3>Lore</h3>
+  <p>The mysterious figure is the ghost. It made it into the bakery, ate nothing because it physically can't, and is now roaming the streets, buttered. The raincoat man is the only human witness.</p>
+</div>
+</section>
+
+<section class="lore">
+  <span class="eyebrow">Canon, as established on a Sunday at 18:35</span>
+  <h2>The Croissant Files</h2>
+  <p>Myra asked "what is the lore here," so Claude wrote the bible. Everything above slots into this.</p>
+  <ol>
+    <li>The ghost was a baker who died in the 1800s, one fold short of the perfect croissant. His old bakery is now the influencer's favourite café, and her window seat sits right over where his oven used to be. He logs everything in a notes app he technically shouldn't be able to use.</li>
+    <li>The core rule: ghosts can't touch bread, but butter is dense enough to cross over. He can leave a handprint but can't hold a croissant. He can only smear the butter. It is the cruellest possible loophole.</li>
+    <li>The croissant constellation only appears at a great pastry injustice. Its last sighting was 1683, the night the croissant was (legendarily) invented after the siege of Vienna. The star reader saw an omen that hadn't fired in 343 years.</li>
+    <li>The man in the yellow raincoat is the only witness. Nobody believes him, and he's now very active on a forum.</li>
+    <li>The mushroom has known about all of it since 1973. Nobody listens to the mushroom.</li>
+    <li>Post-credits scene: a marble corridor, a slammed door, a voice. "BRING ME MY CROISSANT."</li>
+  </ol>
+</section>
+
+<!-- 7 -->
+<section class="plate">
+<div class="mount"><svg viewBox="0 0 380 548" role="img" aria-label="Fairy goes to Rome moodboard">
+<rect x="20" y="20" width="340" height="210" rx="8" fill="#ECE6F4"/>
+<path d="M60 190 Q150 40 300 90" fill="none" stroke="#8A6FB0" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="60" y1="222" x2="60" y2="176" stroke="#5E8C4E" stroke-width="2.5"/>
+<g fill="#F2C230"><ellipse cx="60" cy="160" rx="5" ry="10"/><ellipse cx="60" cy="180" rx="5" ry="10"/><ellipse cx="50" cy="170" rx="10" ry="5"/><ellipse cx="70" cy="170" rx="10" ry="5"/></g><circle cx="60" cy="170" r="5" fill="#E89A1E"/>
+<ellipse cx="80" cy="190" rx="5" ry="8" fill="#FFFFFF" opacity="0.7" stroke="#B9A2D8" stroke-width="0.8"/><ellipse cx="92" cy="190" rx="5" ry="8" fill="#FFFFFF" opacity="0.7" stroke="#B9A2D8" stroke-width="0.8"/><polygon points="80,206 92,206 86,190" fill="#E7A1B5"/><circle cx="86" cy="186" r="4" fill="#C9A98A"/>
+<circle cx="80" cy="152" r="2" fill="#FFFFFF" stroke="#B9A2D8" stroke-width="0.8"/><circle cx="74" cy="140" r="3" fill="#FFFFFF" stroke="#B9A2D8" stroke-width="0.8"/>
+<ellipse cx="64" cy="112" rx="30" ry="16" fill="#FFFFFF" stroke="#B9A2D8" stroke-width="0.8"/><text class="ts" x="64" y="116" text-anchor="middle" style="fill:#6A4F90">pasta...</text>
+<circle cx="119" cy="118" r="3.5" fill="#8A6FB0"/><text class="ts" x="126" y="140" style="fill:#6A4F90">the channel, windy</text>
+<circle cx="190" cy="82" r="3.5" fill="#8A6FB0"/><text class="ts" x="150" y="68" style="fill:#6A4F90">the alps, wings cold</text>
+<path d="M272 125 V100 Q300 86 328 100 V125 Z" fill="#C8643C"/>
+<g fill="#ECE6F4"><rect x="279" y="106" width="6" height="8" rx="3"/><rect x="291" y="104" width="6" height="8" rx="3"/><rect x="303" y="104" width="6" height="8" rx="3"/><rect x="315" y="106" width="6" height="8" rx="3"/><rect x="285" y="116" width="6" height="9" rx="3"/><rect x="297" y="116" width="6" height="9" rx="3"/><rect x="309" y="116" width="6" height="9" rx="3"/></g>
+<text class="ts" x="300" y="142" text-anchor="middle" style="fill:#8A3E22">roma</text>
+<text class="ts" x="110" y="220" style="fill:#6A4F90">fig. 1  flight path, ambitious</text>
+<rect x="20" y="242" width="340" height="170" rx="8" fill="#FBF6EA" stroke="#C8643C" stroke-width="1"/><line x1="190" y1="256" x2="190" y2="398" stroke="#D9C7AE" stroke-width="1"/>
+<path d="M60 352 H140 Q138 384 100 386 Q62 384 60 352 Z" fill="#FFFFFF" stroke="#C8643C" stroke-width="1"/><ellipse cx="100" cy="352" rx="40" ry="6" fill="#F1E3B8"/>
+<g fill="#2B2B2B"><circle cx="86" cy="351" r="0.9"/><circle cx="96" cy="353" r="0.9"/><circle cx="108" cy="350" r="0.9"/><circle cx="118" cy="353" r="0.9"/></g>
+<ellipse cx="152" cy="314" rx="7" ry="12" fill="#FFFFFF" opacity="0.7" stroke="#B9A2D8" stroke-width="0.8"/><ellipse cx="170" cy="314" rx="7" ry="12" fill="#FFFFFF" opacity="0.7" stroke="#B9A2D8" stroke-width="0.8"/><polygon points="152,334 168,334 160,310" fill="#4E6B45"/><circle cx="160" cy="304" r="6" fill="#C9A98A"/><rect x="138" y="312" width="6" height="14" rx="1" fill="#9AA0A6"/>
+<ellipse cx="36" cy="322" rx="5" ry="9" fill="#FFFFFF" opacity="0.7" stroke="#B9A2D8" stroke-width="0.8"/><ellipse cx="52" cy="322" rx="5" ry="9" fill="#FFFFFF" opacity="0.7" stroke="#B9A2D8" stroke-width="0.8"/><polygon points="37,340 51,340 44,318" fill="#E7A1B5"/><circle cx="44" cy="312" r="5" fill="#C9A98A"/>
+<path d="M44 296 c-3 -4 -8 -1 -5 3 l5 5 l5 -5 c3 -4 -2 -7 -5 -3 z" fill="#C8643C"/>
+<text class="ts" x="200" y="266" style="fill:#8A4F24">postcard, roma</text>
+<g style="fill:#3E2A1A;font-family:var(--font-voice);font-size:14px"><text x="200" y="292">pasta: perfect.</text><text x="200" y="314">he grates pecorino</text><text x="200" y="336">with a tiny grater.</text><text x="200" y="358">never coming home.</text><text x="200" y="384">x, f</text></g>
+<text class="ts" x="30" y="402" style="fill:#8A4F24">fig. 2  the meet-cute</text>
+<g stroke="#C9B9A0" stroke-width="1.5" stroke-dasharray="3 2" fill="#FBF6EA"><rect x="26" y="426" width="56" height="60" rx="2"/><rect x="95" y="426" width="56" height="60" rx="2"/><rect x="164" y="426" width="56" height="60" rx="2"/><rect x="233" y="426" width="56" height="60" rx="2"/><rect x="302" y="426" width="56" height="60" rx="2"/></g>
+<rect x="32" y="432" width="44" height="48" fill="#F2C230"/><rect x="101" y="432" width="44" height="48" fill="#B9A2D8"/><rect x="170" y="432" width="44" height="48" fill="#F1E3B8"/><rect x="239" y="432" width="44" height="48" fill="#2B2B2B"/><rect x="308" y="432" width="44" height="48" fill="#C8643C"/>
+<text class="ts" x="54" y="504" text-anchor="middle">daffodil</text><text class="ts" x="123" y="504" text-anchor="middle">lilac</text><text class="ts" x="192" y="504" text-anchor="middle">pecorino</text><text class="ts" x="261" y="504" text-anchor="middle">pepper</text><text class="ts" x="330" y="504" text-anchor="middle">terracotta</text>
+<text class="ts" x="190" y="532" text-anchor="middle">fig. 3  has not replied to the group chat since</text>
+</svg></div>
+<div class="notes">
+  <span class="num">Board 07 · new universe</span>
+  <h2>A fairy for cacio e pepe</h2>
+  <p class="prompt"><b>Myra</b>"a fairy sitting by a daffodil dreaming of pasta and deciding to go Rome for cacio e pepe and finding a fairy man of her dreams!"</p>
+  <h3>What got drawn</h3>
+  <p>A dotted flight path from the daffodil over the Channel ("windy") and the Alps ("wings cold") to the Colosseum. Below is a postcard home: him grating pecorino with a tiny grater, her watching with a heart above her head. The palette is a sheet of postage stamps.</p>
+  <h3>Lore</h3>
+  <p>She flew across Europe on wings the size of a postage stamp for one bowl of pasta, and the universe rewarded her. The daffodil back home is telling everyone she'll be back. She won't be.</p>
+</div>
+</section>
+
+<!-- 8 -->
+<section class="plate">
+<div class="mount"><svg viewBox="0 0 380 528" role="img" aria-label="Daisy and bee meadow adventure">
+<defs><clipPath id="meadow"><rect x="20" y="20" width="340" height="230" rx="8"/></clipPath></defs>
+<rect x="20" y="20" width="340" height="230" rx="8" fill="#EAF2F6"/><circle cx="322" cy="50" r="16" fill="#F6D27A"/>
+<g clip-path="url(#meadow)"><path d="M20 170 Q120 140 220 165 T360 150 V260 H20 Z" fill="#C9DDA8"/><path d="M20 200 Q140 175 250 200 T360 192 V260 H20 Z" fill="#A8C686"/></g>
+<path d="M60 70 C140 40 120 140 190 130 S280 90 320 170" fill="none" stroke="#8A9A6E" stroke-width="1.5" stroke-dasharray="4 4"/>
+<g fill="#C77DB0"><circle cx="48" cy="214" r="3"/><circle cx="150" cy="226" r="3"/><circle cx="300" cy="222" r="3"/></g><g fill="#D9533F"><circle cx="96" cy="230" r="3"/><circle cx="214" cy="214" r="3"/><circle cx="344" cy="212" r="3"/></g><g fill="#F2C230"><circle cx="72" cy="186" r="2.5"/><circle cx="180" cy="196" r="2.5"/><circle cx="262" cy="232" r="2.5"/></g><g fill="#FFFFFF"><circle cx="122" cy="206" r="2.5"/><circle cx="236" cy="180" r="2.5"/><circle cx="330" cy="236" r="2.5"/></g>
+<line x1="60" y1="78" x2="52" y2="96" stroke="#7FA65A" stroke-width="1.5"/>
+<g fill="#FFFFFF" stroke="#C9C9C9" stroke-width="0.5"><ellipse cx="60" cy="62" rx="2.5" ry="6"/><ellipse cx="60" cy="78" rx="2.5" ry="6"/><ellipse cx="52" cy="70" rx="6" ry="2.5"/><ellipse cx="68" cy="70" rx="6" ry="2.5"/></g><circle cx="60" cy="70" r="3.5" fill="#F2C230"/>
+<ellipse cx="82" cy="52" rx="4" ry="6" fill="#FFFFFF" opacity="0.75" stroke="#C9C9C9" stroke-width="0.5" transform="rotate(-20 82 52)"/><ellipse cx="88" cy="52" rx="4" ry="6" fill="#FFFFFF" opacity="0.75" stroke="#C9C9C9" stroke-width="0.5" transform="rotate(20 88 52)"/><ellipse cx="85" cy="60" rx="8" ry="5" fill="#F2C230"/>
+<g stroke="#3A2E1E" stroke-width="1.5"><line x1="83" y1="56" x2="83" y2="64"/><line x1="87" y1="56" x2="87" y2="64"/></g><circle cx="78" cy="59" r="2" fill="#3A2E1E"/>
+<g fill="#FFFFFF" stroke="#8A9A6E" stroke-width="1"><circle cx="129" cy="92" r="7"/><circle cx="266" cy="116" r="7"/><circle cx="320" cy="170" r="7"/></g>
+<text class="ts" x="129" y="96" text-anchor="middle" style="fill:#3E5A2E">1</text><text class="ts" x="266" y="120" text-anchor="middle" style="fill:#3E5A2E">2</text><text class="ts" x="320" y="174" text-anchor="middle" style="fill:#3E5A2E">3</text>
+<text class="ts" x="30" y="242" style="fill:#2F4A22">fig. 1  the route, unplanned</text>
+<rect x="20" y="262" width="340" height="100" rx="10" fill="#FAF6EC" stroke="#D8CFB8" stroke-width="1"/>
+<text class="ts" x="34" y="284" style="fill:#8A7A55">the itinerary</text>
+<g style="fill:#3E3A2A;font-family:var(--font-voice);font-size:14px"><text x="34" y="308">1. tea in a foxglove</text><text x="34" y="330">2. a nap on some clover</text><text x="34" y="352">3. sunset, poppy-coloured</text></g>
+<g fill="#FAF6EC" stroke="#D8CFB8" stroke-width="1"><rect x="26" y="374" width="56" height="90" rx="2"/><rect x="95" y="374" width="56" height="90" rx="2"/><rect x="164" y="374" width="56" height="90" rx="2"/><rect x="233" y="374" width="56" height="90" rx="2"/><rect x="302" y="374" width="56" height="90" rx="2"/></g>
+<line x1="54" y1="424" x2="54" y2="452" stroke="#7FA65A" stroke-width="1.5"/><g fill="#FFFFFF" stroke="#BDBDBD" stroke-width="0.6"><ellipse cx="54" cy="404" rx="3" ry="8"/><ellipse cx="54" cy="424" rx="3" ry="8"/><ellipse cx="44" cy="414" rx="8" ry="3"/><ellipse cx="64" cy="414" rx="8" ry="3"/></g><circle cx="54" cy="414" r="4.5" fill="#F2C230"/>
+<ellipse cx="117" cy="408" rx="5" ry="8" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="0.6" transform="rotate(-20 117 408)"/><ellipse cx="129" cy="408" rx="5" ry="8" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="0.6" transform="rotate(20 129 408)"/><ellipse cx="123" cy="422" rx="14" ry="9" fill="#F2C230"/><g stroke="#3A2E1E" stroke-width="2.5"><line x1="119" y1="414" x2="119" y2="430"/><line x1="127" y1="414" x2="127" y2="430"/></g>
+<line x1="192" y1="424" x2="192" y2="452" stroke="#5E8C4E" stroke-width="1.5"/><g fill="#7FA65A"><circle cx="192" cy="406" r="8"/><circle cx="183" cy="420" r="8"/><circle cx="201" cy="420" r="8"/></g>
+<line x1="261" y1="396" x2="261" y2="452" stroke="#5E8C4E" stroke-width="1.5"/><g fill="#C77DB0"><path d="M261 400 q-8 2 -8 10 h8 z"/><path d="M261 412 q8 2 8 10 h-8 z"/><path d="M261 424 q-8 2 -8 10 h8 z"/><path d="M261 436 q8 2 8 10 h-8 z"/></g>
+<line x1="330" y1="426" x2="330" y2="452" stroke="#5E8C4E" stroke-width="1.5"/><g fill="#D9533F"><circle cx="322" cy="408" r="8"/><circle cx="338" cy="408" r="8"/><circle cx="322" cy="422" r="8"/><circle cx="338" cy="422" r="8"/></g><circle cx="330" cy="415" r="4" fill="#2B2B2B"/>
+<text class="ts" x="54" y="482" text-anchor="middle">daisy</text><text class="ts" x="123" y="482" text-anchor="middle">bee</text><text class="ts" x="192" y="482" text-anchor="middle">clover</text><text class="ts" x="261" y="482" text-anchor="middle">foxglove</text><text class="ts" x="330" y="482" text-anchor="middle">poppy</text>
+<text class="ts" x="190" y="510" text-anchor="middle">fig. 2  pressed for posterity, gently</text>
+</svg></div>
+<div class="notes">
+  <span class="num">Board 08</span>
+  <h2>The daisy and the bee</h2>
+  <p class="prompt"><b>Myra</b>"a daisy flying in the wind who encounters a bee and they go on a cozy lil adventure across a meadow of wildflowers"</p>
+  <h3>What got drawn</h3>
+  <p>A daisy in the wind meets a bee, and a dashed path winds over the meadow past three numbered stops toward the sun. Below is their itinerary, and the palette is a herbarium of pressed specimens taped down: daisy, bee, clover, foxglove, poppy.</p>
+  <h3>Lore</h3>
+  <p>They had tea <em>in</em> a foxglove, not <em>of</em> one, because foxglove is properly poisonous. The bee knew. The daisy did not. The bee has quietly kept the daisy alive all afternoon and would rather die than say so. Next on the daisy's list: "lick a buttercup." The bee is sweating.</p>
+</div>
+</section>
+
+<footer>Eight boards, one accidental cinematic universe. Prompts by Myra. Drawings and lore by Claude.</footer>
+</div>
+
+<script>
+(function(){var g=document.getElementById('gills');if(!g)return;var ns='http://www.w3.org/2000/svg';for(var a=0;a<360;a+=15){var l=document.createElementNS(ns,'line');l.setAttribute('x1',190);l.setAttribute('y1',105);l.setAttribute('x2',190);l.setAttribute('y2',-120);l.setAttribute('transform','rotate('+a+' 190 105)');g.appendChild(l);}})();
+</script>
+
+</body></html>
