@@ -1,0 +1,186 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The Shoe in the Chimney</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Public+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, editorial explainer
+   IDEA a building surveyor's cutaway drawing: the house opened up to show where the shoes were hidden
+   PICTURE cutaway house with shoes stamped into chimney, voids, walls and roof, beside the Index's tallies
+   COLOUR limewash white ground, soot ink, brick red accent, worn-leather brown support
+   TYPE Fraunces display + Public Sans text
+   LAYOUT laptop: title across top, cutaway left and tallies right; phone: title, cutaway, tallies, then text */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#161412);--ink:light-dark(#1d1a18,#efebe6);--soft:light-dark(#5d5650,#b4aca4);--brick:light-dark(#b0341f,#ef7a5f);--leather:light-dark(#7a4a22,#c99662);--plaster:light-dark(#eeeae4,#24201d);--line:light-dark(#d9d3cb,#3a342f);--soot:light-dark(#2b2623,#0c0b0a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:650;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.4vw,60px);max-width:16ch}
+h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:.5em}
+.why{font-size:19px;color:var(--soft);max-width:58ch;margin:.8em 0 0}
+.top{display:grid;gap:clamp(20px,3vw,44px);grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);margin-top:clamp(24px,3vw,40px);align-items:stretch}
+.house{background:var(--plaster);border-radius:6px;padding:12px;display:flex;align-items:flex-end}
+.house svg{width:100%;height:auto;display:block}
+.tally h3{font:600 15px/1.3 "Public Sans",sans-serif;margin:0 0 4px}
+.tally p{margin:0 0 18px;color:var(--soft);font-size:15px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px;padding:7px 0;border-top:1px solid var(--line)}
+.bar{height:12px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--leather)}
+.row.lead .bar i{background:var(--brick)}
+.row b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+section p{margin:0 0 1em;max-width:62ch}
+.cent{margin-top:8px}
+.cent .row{grid-template-columns:4.5em minmax(0,1fr) 3em}
+.weird{background:var(--soot);color:#f4efe9;border-radius:6px;padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(18px,3vw,48px);align-items:center}
+.weird .big{font-family:Fraunces,Georgia,serif;font-size:clamp(56px,8vw,96px);line-height:1;color:#ef7a5f;letter-spacing:-.03em}
+.weird .big small{display:block;font:400 15px/1.4 "Public Sans",sans-serif;color:#cfc6bd;letter-spacing:0;margin-top:8px}
+.weird h2{color:#f4efe9}
+.weird p{color:#e6ded6}
+.deeper{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:6px}
+.deeper a{display:block;padding:18px;border:1px solid var(--line);border-radius:6px;color:inherit;text-decoration:none;background:var(--plaster)}
+.deeper a:hover,.deeper a:focus-visible{border-color:var(--brick)}
+.deeper strong{display:block;font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.2;margin-bottom:6px}
+.deeper span{font-size:15px;color:var(--soft)}
+.src{font-size:14px;color:var(--soft)}
+.src ol{padding-left:1.2em;margin:0}
+.src a{color:var(--brick);overflow-wrap:anywhere}
+hr{border:0;border-top:1px solid var(--line);margin:0}
+@media(max-width:820px){.top,.cols,.weird{grid-template-columns:minmax(0,1fr)}.deeper{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<header class="band">
+ <div class="wrap">
+  <h1>Somebody probably hid a shoe in that chimney</h1>
+  <p class="why">For six centuries, people in Britain quietly bricked worn-out shoes into their houses. Nobody wrote down why. About three thousand have turned up so far, and builders still find new ones every month.</p>
+  <div class="top">
+   <div class="house" aria-label="Cutaway drawing of a house showing shoes hidden in the chimney, floor voids, walls, roof and under the stairs">
+    <svg id="house" viewBox="0 0 400 360" role="img"></svg>
+   </div>
+   <div class="tally">
+    <h3>Where the shoes were found</h3>
+    <p>June Swann's analysis of the Northampton Museum Index, mid-1990s</p>
+    <div id="where"></div>
+    <div class="note">Shares of finds with a recorded location. Doors, windows and foundations each had about a dozen.</div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<hr>
+
+<div class="band"><div class="wrap cols">
+ <section>
+  <h2>A card index in Northampton</h2>
+  <p>In the 1950s, June Swann, keeper of the boot and shoe collection at Northampton Museum, noticed that old shoes kept arriving from very odd places: up chimneys, in roof spaces, inside walls, under floorboards. There were too many of them to be accidents, so she started writing them down.</p>
+  <p>Her index held 129 finds by 1969 and 700 by 1986. The museum kept it going after she retired in 1988. It now records around 2,000 find sites and nearly 3,000 shoes, and three or four new reports still arrive each month.</p>
+  <p>The earliest documented example sat behind the choir stalls of Winchester Cathedral, installed in 1308. The finds turn up in cottages, manor houses, workhouses, pubs, factories and two Oxford colleges. In London, a pair of hobnailed boots came out of the vestry roof of the Savoy Chapel.</p>
+ </section>
+ <section>
+  <h2>Worn out, single, often a child's</h2>
+  <p>These were not Sunday best. Almost every concealed shoe is worn, and most have been patched or resoled again and again. Only about 20 of the first 1,500 were new. Pairs are rare, around one find in nine, and roughly 40% of the shoes belonged to children or teenagers.</p>
+  <p>The custom peaks late. Swann's tally by century:</p>
+  <div class="cent" id="cent"></div>
+  <div class="note">Shoes in the Index by century, as counted in Swann's mid-1990s article.</div>
+ </section>
+</div></div>
+
+<hr>
+
+<div class="band"><div class="wrap cols">
+ <section>
+  <h2>Why a shoe?</h2>
+  <p>No one who hid a shoe left an explanation, which is part of the point: these charms seem to have worked only while secret. Scholars mostly read them as protection. A shoe holds the shape and smell of the person who wore it, so it could stand in for them. A witch or evil spirit drawn to that human trace would go in and get stuck.</p>
+  <p>There is even a patron saint for this, of a sort. John Schorne, a Buckinghamshire parish priest of around 1300 and one of England's unofficial saints, was said to have trapped the Devil in a boot. Archaeologist Ralph Merrifield suggested the story helped shape the belief.</p>
+  <p>Other readings exist. In Lancashire, women hoping to conceive wore the shoes of a woman who had just given birth, a custom called "smickling". Archaeologist M. Chris Manning links the shoes to household spirits across northern Europe, like the Slavic domovoi, who live behind the stove. That would explain why the hearth was the most popular spot.</p>
+ </section>
+ <section>
+  <h2>It travelled with the settlers</h2>
+  <p>The habit crossed oceans. Hidden shoes have been reported across Europe, in Australia and, especially, in New England, which was settled early by migrants from East Anglia. The house in Massachusetts where John Adams was born, built in 1681, gave up 44 shoes and boots during restoration in the 1980s.</p>
+  <p>Archaeologists call these hidden caches "spiritual middens", because shoes often share the dark with other things: witch bottles full of pins, hair and urine, horse skulls, and dead cats.</p>
+  <p>It never quite died, either. Shoe maker Norvic put women's high-leg boots into the foundations of a factory it built in 1964. In 1991, when an old court shoe came out from behind panelling at Knebworth House, an estate worker's shoe was put in its place.</p>
+ </section>
+</div></div>
+
+<div class="band" style="padding-block-start:0"><div class="wrap">
+ <div class="weird">
+  <div class="big">4<small>shoes out of 58 in one Welsh fireplace could be matched into pairs</small></div>
+  <div>
+   <h2>The weirdest detail: where is the other shoe?</h2>
+   <p>A 17th-century farmhouse fireplace at Nant Gwynant in Gwynedd held 58 whole shoes and more than 200 fragments. Almost none of them pair. Archaeologist Ceri Houlbrook argues the missing shoe matters as much as the found one. Maybe it was kept, like one half of a contract with the supernatural. Maybe it was burned or thrown in water. Maybe it was hidden in a neighbour's house. Or maybe a lone shoe was a puzzle: spirits were thought to be compelled to finish incomplete patterns, so an unpaired shoe could keep one busy forever.</p>
+  </div>
+ </div>
+</div></div>
+
+<div class="band"><div class="wrap cols">
+ <section>
+  <h2>And when you find one, you put it back</h2>
+  <p>The strangest part may be that the belief still works on people who have never heard of it. Swann noticed that "most people appeared instinctively to put shoes back where they were found." A loose folk rule says taking one out brings bad luck. Of 31 hidden garments recorded by Otley Museum in Yorkshire, 17 went back to their finders.</p>
+  <p>That makes the Index a lower bound. Many shoes are reburied unreported, and many more go in a skip because they look like dirty old rubbish. The ones that reach museums tend to end up in storage. Northampton displays eight in a mock chimney.</p>
+ </section>
+ <section>
+  <h2>Go deeper</h2>
+  <div class="deeper" style="grid-template-columns:minmax(0,1fr)">
+   <a href="https://apotropaios.co.uk/concealed-shoes---an-article-by-june-swann.html"><strong>"Shoes Concealed in Buildings"</strong><span>June Swann's own article, with the full tallies by century, room and wearer, and her best odd finds.</span></a>
+   <a href="https://uhra.herts.ac.uk/id/eprint/5906/1/The_Other_Shoe_Proof.pdf"><strong>"The Other Shoe" (PDF)</strong><span>Ceri Houlbrook, Cambridge Archaeological Journal, 2016. The missing-pair problem, argued properly.</span></a>
+   <a href="https://daily.jstor.org/hidden-charms/"><strong>Hidden Charms</strong><span>JSTOR Daily on shoes, dried cats and witch bottles in American houses, with links to the research.</span></a>
+  </div>
+ </section>
+</div></div>
+
+<hr>
+
+<footer class="band src"><div class="wrap">
+ <h2 style="font-size:20px">Sources</h2>
+ <ol>
+  <li><a href="https://www.northamptonmuseums.com/info/3/collections/61/shoes-2/3">Northampton Museums: the Concealed Shoe Index</a></li>
+  <li><a href="https://apotropaios.co.uk/concealed-shoes---an-article-by-june-swann.html">June Swann, "Shoes Concealed in Buildings" (via Apotropaios)</a></li>
+  <li><a href="https://uhra.herts.ac.uk/id/eprint/5906/1/The_Other_Shoe_Proof.pdf">Ceri Houlbrook, "The Other Shoe: Fragmentation in the Post-Medieval Home", Cambridge Archaeological Journal</a></li>
+  <li><a href="https://uhra.herts.ac.uk/id/eprint/6847/1/Houlbrook_and_Shawcross_revealing_the_ritually_concealed_Accepted_Manuscript.pdf">Houlbrook and Shawcross, "Revealing the Ritually Concealed", Material Religion, 2018</a></li>
+  <li><a href="https://daily.jstor.org/hidden-charms/">JSTOR Daily, "Hidden Charms"</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Concealed_shoes">Wikipedia, "Concealed shoes"</a></li>
+ </ol>
+</div></footer>
+
+<script>
+{
+const where=[["Chimney, hearth",26.2,1],["Floors, ceilings",22.9],["Walls",18.8],["Roof",18.9],["Under stairs",5.4]];
+document.getElementById('where').innerHTML=where.map(([n,v,l])=>`<div class="row${l?' lead':''}"><span>${n}</span><div class="bar"><i style="width:${v/26.2*100}%"></i></div><b>${v}%</b></div>`).join('');
+const cent=[["1500s",20],["1600s",154],["1700s",270],["1800s",424],["1900s",44]];
+document.getElementById('cent').innerHTML=cent.map(([n,v])=>`<div class="row${v===424?' lead':''}"><span>${n}</span><div class="bar"><i style="width:${v/424*100}%"></i></div><b>${v}</b></div>`).join('');
+const shoe='<symbol id="sh" viewBox="0 0 20 15"><path d="M1 0h6v7c0 1.5 1.5 2.5 4.5 2.6l4.6.3c2.4.2 3.6 1.4 3.6 3.3V15H1z"/><path d="M1 13h18.7" stroke="var(--bg)" stroke-width=".8" opacity=".5"/></symbol>';
+const put=(pts,c,s=14)=>pts.map(([x,y,f])=>`<use href="#sh" x="${x}" y="${y}" width="${s}" height="${s*.75}" fill="${c}" ${f?`transform="translate(${2*x+s} 0) scale(-1 1)"`:''}/>`).join('');
+const svg=`<defs>${shoe}</defs>
+<rect x="0" y="322" width="400" height="38" fill="var(--line)"/>
+<polygon points="34,146 200,40 366,146" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="62,140 200,52 338,140" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+<rect x="58" y="146" width="284" height="176" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>
+<rect x="58" y="146" width="12" height="176" fill="var(--line)"/>
+<rect x="330" y="146" width="12" height="176" fill="var(--line)"/>
+<rect x="70" y="228" width="260" height="12" fill="var(--line)"/>
+<rect x="250" y="56" width="38" height="70" fill="var(--soot)"/>
+<rect x="246" y="52" width="46" height="8" fill="var(--soot)"/>
+<rect x="258" y="126" width="22" height="160" fill="var(--soot)" opacity=".85"/>
+<path d="M236 322v-34q33-18 66 0v34z" fill="var(--soot)"/>
+<path d="M254 322v-18q15-8 30 0v18z" fill="var(--brick)" opacity=".8"/>
+<path d="M90 322h70M100 322v-10h10v-10h10v-10h10v-10h10v-10h10v-10h10" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<path d="M100 322l60-60v60z" fill="var(--line)" opacity=".7"/>
+<rect x="160" y="262" width="34" height="60" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<rect x="96" y="168" width="40" height="40" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<rect x="190" y="168" width="40" height="40" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<path d="M58 322v14M342 322v14" stroke="var(--ink)" stroke-width="2"/>
+${put([[260,150],[262,178,1],[260,206],[262,232,1],[260,258],[244,300],[284,302,1],[262,70],[268,96,1]],'var(--brick)')}
+${put([[80,229],[110,229,1],[150,229],[186,229,1],[214,229],[300,229,1],[120,302,1],[300,280]],'var(--leather)',12)}
+${put([[58,170],[58,250],[58,294],[330,186],[330,270]],'var(--leather)',12)}
+${put([[112,122],[150,98,1],[196,72],[222,112,1],[300,128],[176,124]],'var(--leather)')}
+${put([[124,306],[140,292,1]],'var(--leather)',12)}
+${put([[170,330],[90,334,1]],'var(--leather)',11)}`;
+document.getElementById('house').innerHTML=svg;
+}
+</script>
+
+</body></html>

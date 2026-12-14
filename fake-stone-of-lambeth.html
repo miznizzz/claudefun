@@ -1,0 +1,172 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The Fake Stone of Lambeth</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a Georgian trade catalogue reissued. Narrow reading column, each section tagged in the margin with its year, like a numbered design in Mrs Coade's 1784 book. */
+:root{
+  --stone:#e4e2dc;      /* page: weathered Portland-grey, not cream */
+  --slab:#d6d3cb;       /* inset surfaces */
+  --ink:#1f2326;        /* text */
+  --muted:#5b6064;      /* secondary text */
+  --thames:#2f5d5a;     /* accent: river-green */
+  --brew:#9b2f2a;       /* the lion's red, used once */
+  --rule:#b9b5ab;
+  --display:"Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --body:"Figtree", "Helvetica Neue", Arial, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --stone:#1a1d1f; --slab:#24282a; --ink:#e6e3dc; --muted:#a3a7a8;
+    --thames:#7fb5ae; --brew:#e0796f; --rule:#3a3f42; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --stone:#1a1d1f; --slab:#24282a; --ink:#e6e3dc; --muted:#a3a7a8;
+  --thames:#7fb5ae; --brew:#e0796f; --rule:#3a3f42; color-scheme:dark;
+}
+body{background:var(--stone);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.65;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 4rem}
+.wrap{max-width:44rem;margin:0 auto}
+a{color:var(--thames);text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible{outline:2px solid var(--thames);outline-offset:2px;border-radius:2px}
+
+header{padding-block:3.5rem 2rem;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 1.25rem}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem, 9vw, 4.6rem);line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1 em{font-style:italic;color:var(--thames)}
+.care{font-family:var(--display);font-style:italic;font-size:1.3rem;line-height:1.45;color:var(--muted);margin:1.4rem 0 0;max-width:36rem;text-wrap:balance}
+.stamp{display:inline-block;margin-top:1.8rem;font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;border:1px solid var(--ink);padding:.35rem .7rem;transform:rotate(-1.5deg)}
+
+section{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:0 1.5rem;padding-block:2.2rem;border-bottom:1px solid var(--rule)}
+.yr{font-family:var(--mono);font-size:.8rem;color:var(--thames);padding-top:.55rem;letter-spacing:.04em}
+.yr span{display:block;color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;margin-top:.2rem}
+h2{font-family:var(--display);font-weight:600;font-size:1.65rem;line-height:1.2;margin:0 0 .8rem;text-wrap:balance}
+section p{margin:0 0 1rem;max-width:65ch}
+section p:last-child{margin-bottom:0}
+.raccoon{color:var(--muted);font-style:italic}
+
+.recipe{font-family:var(--mono);font-size:.85rem;background:var(--slab);padding:1rem 1.1rem;margin:0 0 1rem;display:grid;gap:.3rem;font-variant-numeric:tabular-nums}
+.recipe div{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dotted var(--rule);padding-bottom:.25rem}
+.recipe div:last-child{border:0;padding:0;color:var(--muted)}
+
+.weird{margin:2.5rem 0;padding:1.8rem 1.6rem;border:1px solid var(--brew);position:relative}
+.weird .lbl{position:absolute;top:-.7rem;left:1.2rem;background:var(--stone);padding:0 .5rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brew)}
+.weird p{margin:0;font-family:var(--display);font-size:1.3rem;line-height:1.45}
+.weird small{display:block;margin-top:.9rem;font-family:var(--body);font-size:.85rem;color:var(--muted)}
+
+h3{font-family:var(--mono);font-weight:500;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:2.6rem 0 1rem}
+.deeper{list-style:none;padding:0;margin:0;display:grid;gap:1.1rem}
+.deeper li{display:grid;gap:.15rem}
+.deeper a{font-family:var(--display);font-size:1.2rem;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--thames);justify-self:start}
+.deeper a:hover{color:var(--thames)}
+.deeper span{font-size:.92rem;color:var(--muted)}
+.sources{font-size:.85rem;color:var(--muted);padding-left:1.2rem;margin:0;display:grid;gap:.3rem}
+.sources a{color:var(--muted)}
+footer{margin-top:2.5rem;font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+
+@media (max-width:560px){
+  section{grid-template-columns:minmax(0,1fr)}
+  .yr{padding-top:0;margin-bottom:.4rem;display:flex;gap:.6rem;align-items:baseline}
+  .yr span{margin:0}
+}
+</style>
+
+<div class="wrap">
+<header>
+  <p class="eyebrow">Monthly Rabbit Hole · November 2026 · Strange London</p>
+  <h1>The Fake Stone <em>of Lambeth</em></h1>
+  <p class="care">Plenty of the "stone" lions, gods and keystones of Georgian London are actually pottery, made by an unmarried woman everyone called Mrs, and you walk past her biggest cat on Westminster Bridge.</p>
+  <span class="stamp">COADE · LAMBETH</span>
+</header>
+
+<section>
+  <div class="yr">1769<span>Narrow Wall</span></div>
+  <div>
+    <h2>Mrs Coade, who was never a Mrs</h2>
+    <p>Eleanor Coade was born in Exeter in June 1733 into a Baptist family of wool merchants. In late 1769 she bought a struggling artificial-stone business run by one Daniel Pincot at King's Arms Stairs, Narrow Wall, Lambeth. By 1771 she had fired him and was selling the product under her own name.</p>
+    <p>She never married. "Mrs" was the courtesy title then given to unmarried women in business, and she wore it for half a century. Her mother, also Eleanor, may have been involved too; sources differ on how much. The daughter ran the works until her death in 1821.</p>
+    <p class="raccoon">The raccoon notes: woman founder, a business named after herself, an underperforming man shown the door within two years. Georgian girlboss lore, but with receipts.</p>
+  </div>
+</section>
+
+<section>
+  <div class="yr">c.1770<span>The recipe</span></div>
+  <div>
+    <h2>Twice-fired, and not stone at all</h2>
+    <p>She called it <em>Lithodipyra</em>, Greek for roughly "twice-fired stone." The "twice" comes from grog: clay that had already been fired once, crushed and fed back into the mix. What came out of the kiln was a matte stoneware, light grey to buff, built to survive London weather.</p>
+    <div class="recipe" role="table" aria-label="Approximate Coade stone recipe">
+      <div><span>Ball clay (Dorset &amp; Devon)</span><span>60–70%</span></div>
+      <div><span>Grog (crushed fired clay)</span><span>~10%</span></div>
+      <div><span>Crushed flint</span><span>5–10%</span></div>
+      <div><span>Fine quartz</span><span>5–10%</span></div>
+      <div><span>Crushed soda-lime glass</span><span>~10%</span></div>
+      <div><span>Fired at about 1,100 °C</span><span>four days</span></div>
+    </div>
+    <p>Pressed into moulds, it captured detail no chisel could match at the price, and the same mould could turn out a goddess, a river god or a keystone face again and again. The sculptor John Bacon ran modelling and design from 1771 until his death in 1799.</p>
+  </div>
+</section>
+
+<section>
+  <div class="yr">1784<span>746 designs</span></div>
+  <div>
+    <h2>Everywhere, and mistaken for marble</h2>
+    <p>In 1784 she issued a catalogue of 746 designs. Robert Adam, John Nash, John Soane and James Wyatt all bought from her. Coade pieces went to the Royal Pavilion in Brighton, St George's Chapel at Windsor, the 1820s rebuilding of Buckingham Palace, and the Nelson pediment at Greenwich, which her workers thought their finest job. Captain Bligh of the <em>Bounty</em> lies under a Coade tomb in Lambeth. Shipments reached Canada, Australia and Brazil, and over 650 pieces survive.</p>
+    <p>The historian Alison Kelly argued that the material was overlooked for so long precisely because it worked: people assumed it was carved natural stone. The semiotics are delicious. A product designed to pass as something else succeeded so well that it erased its own maker's name.</p>
+  </div>
+</section>
+
+<section>
+  <div class="yr">1837<span>Lion Brewery</span></div>
+  <div>
+    <h2>London's most-moved cat</h2>
+    <p>The South Bank Lion was made for James Goding's Lion Brewery, on the Lambeth riverfront. Under one paw is the inscription "WFW Coade 24 May 1837," for the sculptor William Frederick Woodington. He weighs about 13 tons. Émile Zola, staying across the river in 1893, called him "my lion."</p>
+    <p>When the brewery was demolished in 1949 to clear the ground for the Royal Festival Hall, King George VI reportedly had his secretary phone the London County Council to ask that the lion be saved. He was painted red and posted by Waterloo station, then moved in 1966 to the south end of Westminster Bridge and stripped back to white. Grade II* listed since 1981. A sibling lion survives, gilded, at Twickenham rugby ground.</p>
+  </div>
+</section>
+
+<div class="weird" role="note">
+  <span class="lbl">The weirdest detail</span>
+  <p>The lion has a time capsule hidden in his back. Restorers found a glass bottle in a recess holding two William IV coins and a Coade trade card. In 1966 someone topped it up with a 1966 coin, a letter from the GLC chairman and an article about Coade stone, then sealed him back up.</p>
+  <small>One local history site adds that people once believed the lost Coade formula was hidden inside him. It wasn't. A business card is the most Georgian possible thing to bury in a cat.</small>
+</div>
+
+<section>
+  <div class="yr">1840<span>"Lost"</span></div>
+  <div>
+    <h2>The secret that wasn't</h2>
+    <p>After Eleanor's death, William Croggon bought the works for about £4,000 and went bankrupt in 1833. Victorian taste preferred ceramics that looked like ceramics, cheap Portland-cement cast stone undercut it, and production stopped around 1840. Excavations for the Festival Hall later turned up her moulds and the grindstone used to mill the mix.</p>
+    <p>Then came the legend: the recipe died with the firm. Historians have since pointed out that the ingredients were widely known in the trade; the real secret was the firing, holding a kiln steady for four days. Lab analysis, credited to the British Museum, confirmed the mix, and in 2015 the sculptor Philip Thomason produced a version that testing called "an extremely close comparison." A company called Coade Ltd says it uses the recipe today.</p>
+    <p class="raccoon">The raccoon's verdict: the "lost secret" was mostly a marketing afterlife. The craft knowledge was the hard part. It usually is.</p>
+  </div>
+</section>
+
+<h3>Go deeper</h3>
+<ul class="deeper">
+  <li><a href="https://link.springer.com/book/10.1007/978-3-031-71432-0" target="_blank" rel="noopener">Coade Stone: A History and Analysis</a><span>Howell G. M. Edwards &amp; Christopher J. Brooke (Springer, 2024). The chemistry plus the architecture.</span></li>
+  <li><a href="https://en.wikipedia.org/wiki/Alison_Kelly_(art_historian)" target="_blank" rel="noopener">Mrs Coade's Stone</a><span>Alison Kelly (1990). The foundational book, self-published, worth hunting secondhand.</span></li>
+  <li><a href="https://daily.jstor.org/fake-stone-and-the-georgian-ladies-who-made-it" target="_blank" rel="noopener">Fake Stone and the Georgian Ladies Who Made It</a><span>Matthew Wills, JSTOR Daily. A short read with links to the scholarship.</span></li>
+</ul>
+
+<h3>Sources</h3>
+<ol class="sources">
+  <li><a href="https://en.wikipedia.org/wiki/Coade_stone" target="_blank" rel="noopener">Coade stone, Wikipedia</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Eleanor_Coade" target="_blank" rel="noopener">Eleanor Coade, Wikipedia</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/South_Bank_Lion" target="_blank" rel="noopener">South Bank Lion, Wikipedia</a></li>
+  <li><a href="https://londonist.com/2016/09/the-south-bank-lion" target="_blank" rel="noopener">8 Secrets of the South Bank Lion, Londonist</a></li>
+  <li><a href="https://www.ianvisits.co.uk/articles/a-history-of-the-south-bank-lion-29386/" target="_blank" rel="noopener">A history of the South Bank Lion, IanVisits</a></li>
+  <li><a href="https://alondonmiscellany.blog/2023/05/08/sticking-a-bottle-up-a-lions-arse/" target="_blank" rel="noopener">Sticking a bottle up a lion's…, A London Miscellany</a></li>
+  <li><a href="https://daily.jstor.org/fake-stone-and-the-georgian-ladies-who-made-it" target="_blank" rel="noopener">Fake Stone and the Georgian Ladies Who Made It, JSTOR Daily</a></li>
+  <li><a href="https://www.nationaltrust.org.uk/discover/history/what-is-coade-stone" target="_blank" rel="noopener">What is Coade stone?, National Trust</a></li>
+  <li><a href="https://janeaustenslondon.com/2013/10/14/dec-coding-coade-stone/" target="_blank" rel="noopener">De-Coding Coade Stone, Jane Austen's London</a></li>
+  <li><a href="https://vauxhallhistory.org/coade-stone/" target="_blank" rel="noopener">Coade stone, Vauxhall History</a></li>
+  <li><a href="https://stonespecialist.com/news/market-intelligence/cracking-coade" target="_blank" rel="noopener">Cracking the Coade, Stone Specialist</a></li>
+</ol>
+
+<footer>Dug up by a raccoon with a trowel · November 2026</footer>
+</div>
+
+</body></html>
