@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head>
+<script>(function(){var h=location.hostname;if(h==="miznizzz.github.io"){var p=location.pathname.replace(/^\/claudefun\/?/,"");location.replace("https://myranizami.com/lab/"+p+location.search+location.hash);}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Irish goodbye</title>
+<meta name="description" content="A small, silly stealth game. Get your coat, get to the door, and don't let anyone at the party start a sentence.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Onest:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light;--y:#ffd60a;--k:#17120f;--w:#fffaf0;--p:#ff2e74}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--y);color:var(--k);font:17px/1.45 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;margin:0;line-height:.98;text-wrap:balance}
+button{font:800 17px/1.25 Onest,sans-serif;color:inherit;cursor:pointer;border:3px solid var(--k);background:var(--w);min-height:50px;padding:8px 16px;border-radius:0}
+button:hover{background:var(--k);color:var(--w)}
+:focus-visible{outline:4px solid var(--p);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{height:100vh;height:100svh;min-height:520px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;padding:20px 40px;justify-content:center;align-items:center;max-width:1180px;margin:auto}
+#side h1{font-size:clamp(56px,8vw,112px)}#side p{max-width:34ch;font-size:19px}
+#game{display:flex;flex-direction:column;gap:8px;height:100%;width:min(52vw,calc((100svh - 160px)*.75));justify-content:center;justify-self:end;min-width:300px}
+#hud{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px}
+#hud b{font:400 30px/1 "Bowlby One",sans-serif;font-variant-numeric:tabular-nums}#hud b.late{color:#c4003f}
+#where{font-weight:800;line-height:1.2}#need{font-size:15px;line-height:1.25}
+#box{position:relative;border:4px solid var(--k);background:var(--k)}
+#c{display:block;width:100%;aspect-ratio:384/512;touch-action:none;outline:none}
+#bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#dog{background:var(--p);color:#17120f}#dog:disabled{background:#d9b500;color:#17120f99;border-color:#17120f66;cursor:default}
+#card{position:absolute;inset:auto 10px 10px;background:var(--w);border:4px solid var(--k);padding:16px;display:grid;gap:10px;max-height:calc(100% - 20px);overflow:auto}
+#card.full{inset:10px;align-content:safe center}#card[hidden]{display:none}#card:focus{outline:none}
+#card h2{font-size:clamp(28px,8vw,42px)}#card p{margin:0}#card .who{font-weight:800;color:#c4003f}#card .line{font-size:21px;line-height:1.3;font-weight:600}
+#card button{text-align:left}#card button.go{background:var(--p);text-align:center}#card button.go:hover{background:var(--k)}
+#pick{display:flex;flex-wrap:wrap;gap:6px}#pick button{flex:1 1 44px;padding:4px;min-height:44px;text-align:center}
+#pick button:disabled{opacity:.35;cursor:default}
+@media(max-width:860px){main{display:block;padding:10px 12px}#side{display:none}#game{width:min(100%,calc((100svh - 150px)*.75));margin:auto}}
+</style>
+<main>
+<div id="side"><h1>Irish goodbye</h1><p>You’ve had a lovely time. You would now like to be at home. Get your things and get out before anyone tells you about their loft.</p></div>
+<div id="game">
+<div id="hud"><div><div id="where">The party</div><div id="need"></div></div><b id="clock">22:40</b></div>
+<div id="box"><canvas id="c" tabindex="0" role="application" aria-label="The party, seen from above. Move with arrow keys or by dragging."></canvas><div id="card" class="full" aria-live="polite"></div></div>
+<div id="bar"><button id="dog">“Is that a dog?”</button><button id="mus" aria-pressed="true">Music off</button></div>
+</div></main>
+<script>
+{
+const S=32,GW=12,GH=16,W=384,H=512,$=i=>document.getElementById(i),cv=$('c'),x=cv.getContext('2d');
+const ITEM={c:'coat',p:'phone',s:'shoes',t:'Tupperware',k:'keys'};
+// [their line, who, [reply, 1 if it gets you out, what happens]...]
+const L=[
+{name:'Jen’s kitchen',intro:'A small room, a lot of opinions. Your coat’s in the far corner, obviously.',start:1374,last:1396,floor:['#fff2d6','#8ed1e6'],
+ map:['KKKKKK..D...','K...........','......P.....','...........S','..TTT......S','..TTT..P...S','............','P....KK.....','.....KK..TT.','.........TT.','..SS........','......P....P','............','TT...TT.....','c....TT.....','P..........@'],
+ g:[[[1,3],[9,3]],[[1,12],[10,12]],[[4,6],[4,11]]],
+ win:'Jen will notice on Tuesday.',
+ talk:[['We’re thinking of knocking through.','Man with a tape measure',['Through to what?',0,'“Let me get the drawings.”'],['Do it. Tonight.',1,'He’s gone to find a hammer.'],['Is it load-bearing?',0,'“NOW you’re talking.”']],
+ ['Have you tried the dip? I made the dip.','Dip woman',['What’s in it?',0,'“Sit down.”'],['It’s interesting.',0,'“Interesting how?”'],['I am the dip.',1,'There’s no follow-up to that.']],
+ ['I don’t own a television.','Someone in linen',['I do. It’s on. Bye.',1,'Clean. Professional.'],['What do you watch, then?',0,'“Birds. I’ve got a list.”'],['Where does your sofa point?',0,'“Great question.” It wasn’t.']],
+ ['We’ve gone back to a landline.','Jen’s neighbour',['Why?',0,'“I’m so glad you asked.”'],['Ring me on it.',1,'She’s off to do it. You didn’t give her a number.'],['What’s the number?',0,'“Zero. Two. Zero.” She pauses for you to write.']]]},
+{name:'Work drinks',intro:'You said “one drink” at five. Your phone is charging behind enemy lines.',start:1369,last:1392,floor:['#7f93a8','#8a9db1'],
+ map:['...D....KKKK','............','TT..TT..TT..','TT..TT..TT..','............','P..SSSS...Pp','............','TT..TT..TT..','TT..TT..TT..','............','...P....P...','KKK......KKK','c...........','......TT....','..P...TT....','...........@'],
+ g:[[[0,1],[11,1]],[[0,6],[10,6]],[[10,9],[1,9]],[[4,12],[10,12]]],
+ win:'There are already photos. You’re in none of them. Perfect.',
+ talk:[['Quick one while I’ve got you.','Your boss’s boss',['Go on.',0,'“It’s not that quick.”'],['Can it wait till Monday?',0,'“It’s ABOUT Monday.”'],['You haven’t got me.',1,'He checks. He hasn’t.']],
+ ['I shouldn’t say this about Karen in Finance…','Someone from the third floor',['I’m Karen in Finance.',1,'You are not. It works anyway.'],['I won’t tell anyone.',0,'“That’s what I said to Karen.”'],['Say it.',0,'“Right. So. 2019.” Worth it, to be fair.']],
+ ['You’re coming to karaoke!','Dave',['I don’t really sing.',0,'“Neither does Dave. Show them, Dave.”'],['See you in there.',1,'The oldest lie there is.'],['What songs do they have?',0,'He has a laminated list.']],
+ ['Know what I’d do if I ran this place?','Man holding two pints',['What?',0,'“Point one.”'],['Go and tell them. Now.',1,'He’s doing it. Oh no. He’s doing it.'],['Less of this?',0,'“EXACTLY. Point one.”']]]},
+{name:'A wedding',intro:'Your shoes are under a table. You don’t know which cousin this is.',start:1387,last:1410,floor:['#ffc6cf','#ffd3da'],
+ map:['KKKKKKK.....','...........D','.TT...TT....','.TT...TT....','..........P.','....TT......','.P..TT..TT..','........TT..','.TT.........','.TT...TT...s','......TT...P','............','.TT..P..TT..','cTT.....TT..','............','@....PP.....'],
+ g:[[[0,4],[9,4]],[[10,5],[10,11]],[[4,7],[4,14]],[[0,11],[9,11]],[[11,14],[5,14]]],
+ win:'The marriage will have to manage without you.',
+ talk:[['Bride or groom?','A great-uncle',['Bride.',0,'“Then you’ll know about the business with the boat.”'],['Caterer.',1,'He hands you his plate and lets you go.'],['How do YOU know them?',0,'“Picture a marina. 1988.”']],
+ ['You’ll be next!','An aunt, possibly yours',['Not likely!',0,'“That’s what Linda said. LINDA! COME HERE!”'],['Next at what?',0,'She takes both your hands.'],['I’ve been. Twice. Today.',1,'She needs a moment with that.']],
+ ['Don’t go, they’re about to cut the cake!','Bridesmaid no. 6',['Ooh, what kind?',0,'“Four kinds. There’s a talk.”'],['They’ve cut it. I wept.',1,'She runs. Godspeed.'],['Just for the cake, then.',0,'The cake is an hour away. It’s in a van.']],
+ ['Come ON, it’s our song!','A stranger',['Whose song?',0,'“OURS!” Still no name.'],['Just this one.',0,'It’s a medley.'],['I’ve a note from my doctor.',1,'“For dancing?” “For all of it.”']]]},
+{name:'New Year’s Eve',intro:'Coat. Phone. Your good Tupperware. Get out before the countdown, or you’re hugging everyone.',start:1412,last:1439,floor:['#29456e','#223b60'],
+ map:['D..SSS...KKK','............','...........t','.TT.P..TT...','.TT....TT...','............','P...KKKK...P','....KKKK....','............','.SS......SS.','............','...TT..TT...','p..TT..TT..P','...........c','..P....P....','.....@......'],
+ g:[[[1,1],[10,1]],[[1,5],[10,5]],[[2,8],[10,8]],[[1,10],[8,10]],[[10,14],[10,10]],[[8,13],[2,13]]],
+ win:'You hear them do the countdown from the end of the road. Lovely, at this distance.',
+ talk:[['What’s your WORD for the year?','Woman with a deck of cards',['What’s yours?',0,'“Abundance. There are slides.”'],['Leaving.',1,'“Ooh. Powerful.” You’re already gone.'],['I haven’t picked one.',0,'“Then pick a card.”']],
+ ['You can’t go NOW, it’s nearly midnight!','Everyone, somehow',['I’ll stay for the countdown.',0,'They’re doing it from a thousand.'],['It’s been next year in Auckland for hours.',1,'He’s looking it up. Run.'],['How long’s left?',0,'“AGES!” He seems thrilled.']],
+ ['I’m doing a year without sugar, booze or adjectives.','A man',['How’s it going?',0,'“It is going.”'],['Why adjectives?',0,'“Because they are.” They are what? He can’t say.'],['Bye.',1,'A nod. Deep mutual respect.']],
+ ['Come and see the fireworks from the roof!','Someone on a chair',['Is it safe?',0,'“Define roof.”'],['I’ll see them from the train.',1,'Unanswerable.'],['Are there fireworks?',0,'“We’re making them.”']]]},
+{name:'Your own party',intro:'You live here. That’s your sofa. You can’t remember inviting any of them, and you’d like to leave.',start:1433,last:1462,floor:['#ff8a3d','#ff9750'],
+ map:['KKKK....TTT.','k..........c','...P....P...','SS........SS','SS...TT...SS','.....TT.....','............','KKKK....KKKK','K..........K','....P..P....','............','.TT......TT.','.TT..PP..TT.','............','..SSS.......','@..........D'],
+ g:[[[3,1],[9,1]],[[8,3],[3,3]],[[1,6],[10,6]],[[5,8],[5,11]],[[10,10],[1,10]],[[1,13],[10,13]]],
+ win:'You’ve left your own house. You’re on the pavement in your coat. It’s the best party you’ve ever been to.',
+ talk:[['Great party! Whose is it?','Nobody you know',['Mine, actually.',0,'“Then where’s the ice?”'],['Are you having fun?',0,'“Since you ask, no, and here’s why.”'],['No idea. Bye.',1,'Flawless. In your own hallway.']],
+ ['Where d’you keep the bin bags?','Man in your apron',['I don’t live here.',1,'“Fair enough.” He keeps the apron.'],['Why, what’s happened?',0,'“Don’t go in the bathroom.”'],['Under the sink, I’ll show you.',0,'You’ve just done the washing-up.']],
+ ['You’re not LEAVING?','Your best friend',['It’s my own house.',0,'“Exactly. Speech! SPEECH!”'],['Popping out for ice.',1,'You’ll never be seen again.'],['What makes you say that?',0,'“You’ve got a coat and a passport.”']],
+ ['Can I kip on your sofa?','Someone already on your sofa',['Just for tonight?',0,'“Define tonight.”'],['Have it. Have the house.',1,'He’s ringing his mum with the news.'],['How do we know each other?',0,'“Oh, we go way back.” You met at nine.']]]}];
+const PEEPS=[['#e23d3d','#f0bf95','#38211a'],['#2160c4','#8a5636','#17120f'],['#12876f','#ffd9b8','#c4622d'],['#f29d12','#6b3f27','#17120f'],['#a2307e','#e8b083','#e9d9a8'],['#f5f0e4','#c98b5e','#5b3a26'],['#5b2a86','#ffd9b8','#8c8c93']];
+const solidCh='KTSPB';let lv=0,open=0,st='menu',lev,me,gs,have,left,clock,chats,calm,dogT,dogUsed,used,last=0,keys={},ptr=null,msgT=0;
+try{open=Math.min(4,+localStorage.getItem('irish-open')||0)}catch(e){}
+const cell=(cx,cy)=>cx<0||cy<0||cx>=GW||cy>=GH?'#':lev.map[cy][cx],solid=(cx,cy)=>{const c=cell(cx,cy);return c==='#'||solidCh.includes(c)};
+const mid=([a,b])=>({x:a*S+S/2,y:b*S+S/2});
+const find=c=>{for(let r=0;r<GH;r++){const i=lev.map[r].indexOf(c);if(i>=0)return mid([i,r])}};
+const hm=m=>`${String(Math.floor(m/60)%24).padStart(2,'0')}:${String(Math.floor(m)%60).padStart(2,'0')}`;
+function load(n){lv=n;lev=L[n];me={...find('@'),f:-1.57,step:0};have=[];left=Object.keys(ITEM).filter(k=>lev.map.some(r=>r.includes(k)));clock=lev.start;chats=0;calm=1.2;dogT=0;dogUsed=false;used=[];ptr=null;
+ gs=lev.g.map((p,i)=>({...mid(p[0]),path:p.map(mid),to:1,f:0,wait:0,see:0,cool:0,sp:36+i%3*7,step:i,look:PEEPS[(i+n*2)%7],base:0}));hud()}
+function hud(){$('where').textContent=lev.name;$('need').textContent=left.length?'Get your '+left.map(k=>ITEM[k]).join(', '):'Got everything. DOOR.';
+ const c=$('clock');c.textContent=hm(clock);c.className=lev.last-clock<10?'late':'';c.setAttribute('aria-label',`${hm(clock)}, last train ${hm(lev.last)}`);$('dog').disabled=dogUsed||st!=='play'}
+const free=(px,py,r=9)=>[[-r,-r],[r,-r],[-r,r],[r,r]].every(([a,b])=>!solid(Math.floor((px+a)/S),Math.floor((py+b)/S)));
+function ray(ax,ay,a,len){let d=0;while(d<len){d+=5;if(solid(Math.floor((ax+Math.cos(a)*d)/S),Math.floor((ay+Math.sin(a)*d)/S)))return d-3}return len}
+const RANGE=108,HALF=.52,turn=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
+function sees(g){const dx=me.x-g.x,dy=me.y-g.y,d=Math.hypot(dx,dy);if(d>RANGE)return false;const a=Math.atan2(dy,dx);return(d<17||Math.abs(turn(g.f,a))<HALF)&&ray(g.x,g.y,a,d)>=d-6}
+function step(dt){
+ clock+=dt*.55;calm=Math.max(0,calm-dt);dogT=Math.max(0,dogT-dt);
+ let vx=(keys.r|0)-(keys.l|0),vy=(keys.d|0)-(keys.u|0);
+ if(ptr){vx=ptr.touch?ptr.x-ptr.ox:ptr.x-me.x;vy=ptr.touch?ptr.y-ptr.oy:ptr.y-me.y;if(Math.hypot(vx,vy)<7)vx=vy=0}
+ const m=Math.hypot(vx,vy);if(m){const q=104*dt/m;vx*=q;vy*=q;if(free(me.x+vx,me.y))me.x+=vx;if(free(me.x,me.y+vy))me.y+=vy;me.f=Math.atan2(vy,vx);me.step+=dt*11}
+ for(const k of[...left]){const i=find(k);if(Math.hypot(i.x-me.x,i.y-me.y)<22){left=left.filter(q=>q!==k);have.push(k);blip(660,990)}}
+ const d=find('D');if(!left.length&&Math.hypot(d.x-me.x,d.y-me.y)<20)return win();
+ for(const g of gs){g.cool=Math.max(0,g.cool-dt);
+  let want=g.f;
+  if(dogT>0)want=Math.atan2(g.y-me.y,g.x-me.x);
+  else if(g.wait>0){g.wait-=dt;want=g.base+Math.sin(g.wait*2.6)*.9}
+  else{const p=g.path[g.to],dx=p.x-g.x,dy=p.y-g.y,q=Math.hypot(dx,dy);want=Math.atan2(dy,dx);
+   if(q<2){g.to=(g.to+1)%g.path.length;g.wait=1.6;g.base=want=g.f}else if(Math.abs(turn(g.f,want))<.5){g.x+=dx/q*g.sp*dt;g.y+=dy/q*g.sp*dt;g.step+=dt*7}}
+  g.f+=Math.max(-4*dt,Math.min(4*dt,turn(g.f,want)));
+  g.see=!g.cool&&!calm&&!dogT&&sees(g)?g.see+dt:Math.max(0,g.see-dt*2);
+  if(g.see>.42)return caught(g)}
+ if(clock>=lev.last)lose()}
+
+function card(html,full){const c=$('card');c.className=full?'full':'';c.innerHTML=html;c.hidden=false;hud();c.tabIndex=-1;if(self===top)setTimeout(()=>(c.querySelector('.go')||c).focus({preventScroll:true}),30)}
+function caught(g){st='chat';ptr=null;keys={};chats++;clock+=2;g.see=0;muffle(true);blip(220,165);
+ let pool=lev.talk.map((_,i)=>i).filter(i=>!used.includes(i));if(!pool.length){used=[];pool=[0,1,2,3]}
+ const i=pool[Math.random()*pool.length|0];used.push(i);ask(g,lev.talk[i],[])}
+function ask(g,q,gone,note){card(`<p class="who">${q[1]}</p><p class="line">${note||'“'+q[0]+'”'}</p>`+[0,1,2].filter(i=>!gone.includes(i)).map(i=>`<button data-r="${i}">${q[i+2][0]}</button>`).join(''));
+ $('card').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const r=q[+b.dataset.r+2];
+  if(r[1]){blip(523,784);card(`<p class="line">${r[2]}</p><button class="go" id="k">Go go go</button>`);$('k').onclick=ev=>{ev.stopPropagation();g.cool=7;calm=1.6;$('card').hidden=true;st='play';muffle(false);hud();cv.focus({preventScroll:true})}}
+  else{clock+=5;blip(180,140);if(clock>=lev.last)return lose();ask(g,q,[...gone,+b.dataset.r],r[2]+' <span style="color:#c4003f">+5 minutes</span>')}}}
+function win(){st='won';ptr=null;keys={};muffle(true);blip(523,1046);open=Math.max(open,Math.min(4,lv+1));try{localStorage.setItem('irish-open',open)}catch(e){}
+ card(`<h2>You’re out</h2><p class="line">${lev.win}</p><p>Left at ${hm(clock)}. ${chats?`Trapped by ${chats} ${chats===1?'person':'people'}.`:'Spoke to nobody. A masterpiece.'}</p><button class="go" id="k">${lv<4?'On to '+['','work drinks','a wedding','New Year’s Eve','your own party'][lv+1]:'Go again from the top'}</button>`,true);
+ $('card').onclick=null;$('k').onclick=()=>brief((lv+1)%5)}
+function lose(){st='lost';ptr=null;keys={};muffle(true);blip(196,98);
+ card(`<h2>You live here now</h2><p class="line">The last train’s gone. Someone’s found you a blanket and some opinions about it.</p><p>A tip: never ask a question.</p><button class="go" id="k">Try again</button>`,true);$('card').onclick=null;$('k').onclick=()=>{load(lv);play()}}
+function brief(n){load(n);st='menu';card(`<h2>${lev.name}</h2><p class="line">${lev.intro}</p><p>Last train: ${hm(lev.last)}</p><button class="go" id="k">Right, I’m off</button>`,true);$('card').onclick=null;$('k').onclick=play}
+function menu(){load(Math.min(open,4));st='menu';card(`<h2>Irish goodbye</h2><p class="line">Get your coat. Get to the door. Don’t let anyone start a sentence.</p><p>Drag anywhere to walk, or use arrow keys. Stay out of people’s eyelines, and duck behind the furniture. If someone gets you, pick the reply that ends it.</p><button class="go" id="k">${open?'Carry on: '+L[open].name:'Start sneaking'}</button>${open?`<div id="pick">${L.map((l,i)=>`<button data-n="${i}" aria-label="Party ${i+1}: ${l.name}" ${i>open?'disabled':''}>${i+1}</button>`).join('')}</div>`:''}`,true);
+ $('k').onclick=()=>brief(open);$('card').onclick=e=>{const b=e.target.closest('[data-n]');if(b)brief(+b.dataset.n)}}
+function play(){$('card').hidden=true;$('card').onclick=null;st='play';hud();music();muffle(false);cv.focus({preventScroll:true})}
+$('dog').onclick=()=>{if(st!=='play'||dogUsed)return;dogUsed=true;dogT=3.6;blip(330,247);hud();cv.focus({preventScroll:true})};
+
+// drawing
+const R=(a,b,c,d,r,f)=>{x.fillStyle=f;x.beginPath();x.roundRect(a,b,c,d,r);x.fill()},O=(a,b,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(a,b,r,0,7);x.fill()};
+function furniture(){const seen={},out=[];for(let r=0;r<GH;r++)for(let c=0;c<GW;c++){const k=lev.map[r][c];if(!solidCh.includes(k)||seen[r*GW+c])continue;let w=1,h=1;if(k!=='P'){while(lev.map[r][c+w]===k&&!seen[r*GW+c+w])w++;while(r+h<GH&&[...Array(w)].every((_,i)=>lev.map[r+h][c+i]===k&&!seen[(r+h)*GW+c+i]))h++}
+ for(let a=0;a<h;a++)for(let b=0;b<w;b++)seen[(r+a)*GW+c+b]=1;out.push([k,c*S,r*S,w*S,h*S])}return out}
+function thing([k,a,b,w,h],t){
+ if(k==='P'){x.fillStyle='#17120f33';x.beginPath();x.ellipse(a+16,b+27,13,5,0,0,7);x.fill();R(a+8,b+16,16,13,3,'#c4532d');for(let i=0;i<7;i++){const q=-2.7+i*.38+Math.sin(t*1.3+i)*.03;x.save();x.translate(a+16,b+17);x.rotate(q);x.fillStyle=i%2?'#1f7a45':'#2f9c58';x.beginPath();x.ellipse(11,0,12,4.6,0,0,7);x.fill();x.restore()}return}
+ const c={K:['#fffaf0','#b9ab94'],T:['#a75a2a','#6e3615'],S:['#ff2e74','#a90f46']}[k];
+ R(a+2,b+5,w-4,h-4,7,'#17120f30');R(a+2,b+4,w-4,h-6,7,c[1]);R(a+2,b,w-4,h-11,7,c[0]);
+ if(k==='S'){R(a+2,b,w-4,8,5,c[1]);const n=Math.max(1,w/S|0);for(let i=0;i<n;i++)R(a+5+i*(w-8)/n,b+11,(w-8)/n-3,Math.max(6,h-27),4,'#ff6b9b')}
+ else for(let i=0,n=w*h/1024*1.4|0;i<n;i++){const u=a+11+(i*47+a)%(w-22),v=b+8+(i*29+b)%Math.max(1,h-27),m=(i+a/S)%4;
+  if(m<1){O(u,v,6,'#ffd60a');O(u,v,3.4,'#ff8a3d')}else if(m<2){R(u-3,v-9,6,14,2,'#1f7a45');R(u-1.5,v-13,3,5,1,'#1f7a45')}else{R(u-3,v-4,6,8,1.5,k==='K'?'#e23d3d':'#ffd9e4')}}}
+function person(p,[body,skin,hair],mine,t){
+ const b=Math.abs(Math.sin(p.step))*2.4,X=p.x,Y=p.y-b,c=Math.cos(p.f),s=Math.sin(p.f);
+ x.fillStyle='#17120f3a';x.beginPath();x.ellipse(p.x,p.y+9,11,5,0,0,7);x.fill();
+ R(X-6,Y+4+b,4.5,6,1,'#17120f');R(X+1.5,Y+4+b,4.5,6,1,'#17120f');
+ R(X-9.5,Y-9,19,16,7,body);if(mine){if(have.includes('c'))R(X-10.5,Y-9,21,18,6,'#c4003f');else{x.fillStyle='#fffaf0';for(let i=0;i<3;i++)x.fillRect(X-9,Y-5+i*4.6,18,1.9)}}
+ if(!mine){R(X+8+c*2,Y-6,4.5,7,1,'#ffd60a')}
+ O(X,Y-15,9.4,hair);if(s>-.55){O(X+c*2.2,Y-14+s*1.6,7.6,skin);x.fillStyle='#17120f';for(const e of[-1,1]){const ex=X+c*5+e*2.9*(1-Math.abs(c)*.35);x.beginPath();x.arc(ex,Y-14.5+s*2,1.35,0,7);x.fill()}
+  if(!mine&&p.cool>0){x.strokeStyle='#17120f';x.lineWidth=1.4;x.beginPath();x.moveTo(X+c*5-2.5,Y-9.6+s*2);x.lineTo(X+c*5+2.5,Y-10.4+s*2);x.stroke()}}
+ x.textAlign='center';x.font='22px "Bowlby One",Impact';x.lineWidth=5;x.strokeStyle='#17120f';x.fillStyle='#ffd60a';const e=!mine&&(dogT>0?'?':p.see>.04?'!':'');if(e){x.strokeText(e,X,Y-29);x.fillText(e,X,Y-29)}}
+function draw(t){
+ const d=cv.width/W;x.setTransform(d,0,0,d,0,0);
+ for(let r=0;r<GH;r++)for(let c=0;c<GW;c++){x.fillStyle=lev.floor[(r+c)%2];x.fillRect(c*S,r*S,S+.5,S+.5)}
+ if(lv===3)for(let i=0;i<9;i++){x.fillStyle=['#ff2e7455','#ffd60a44','#8ed1e655'][i%3];x.beginPath();x.ellipse(192+Math.cos(t*.5+i*.7)*(60+i*17),256+Math.sin(t*.4+i*1.3)*(90+i*18),20,13,.5,0,7);x.fill()}
+ const D=find('D'),go=!left.length;R(D.x-15,D.y-16,30,32,3,'#17120f');R(D.x-12,D.y-13,24,29,2,go&&t%.6<.3?'#ffd60a':'#12876f');O(D.x+7,D.y+3,2,'#fffaf0');
+ if(go){x.fillStyle='#17120f';x.strokeStyle='#fffaf0';x.lineWidth=4;x.font='13px "Bowlby One",Impact';x.textAlign='center';const dx=Math.max(26,Math.min(W-26,D.x)),dy=D.y>400?D.y-24:D.y+34;x.strokeText('OUT',dx,dy);x.fillText('OUT',dx,dy)}
+ for(const g of gs){const off=g.cool>0||dogT>0;x.fillStyle=off?'#ffffff22':g.see>0?'#ff2e7499':lv===3?'#fff3a866':'#fff9c499';x.beginPath();x.moveTo(g.x,g.y-4);for(let i=0;i<=16;i++){const a=g.f-HALF+i/16*HALF*2,q=ray(g.x,g.y,a,RANGE);x.lineTo(g.x+Math.cos(a)*q,g.y-4+Math.sin(a)*q)}x.closePath();x.fill();x.strokeStyle='#17120f2e';x.lineWidth=1.5;x.stroke()}
+ for(const k of left){const p=find(k),y=p.y+Math.sin(t*4)*3;O(p.x,y,14+Math.sin(t*4),'#fffaf0');x.strokeStyle='#17120f';x.lineWidth=2.5;x.stroke();
+  if(k==='c'){R(p.x-6,y-7,12,14,3,'#c4003f');R(p.x-9,y-6,4,10,2,'#c4003f');R(p.x+5,y-6,4,10,2,'#c4003f')}else if(k==='p'){R(p.x-4.5,y-8,9,16,2,'#17120f');R(p.x-3,y-6,6,11,0,'#8ed1e6')}else if(k==='s'){R(p.x-8,y-2,7,6,2,'#5b2a86');R(p.x+1,y-2,7,6,2,'#5b2a86')}else if(k==='t'){R(p.x-8,y-3,16,9,2,'#8ed1e6');R(p.x-9,y-6,18,4,1,'#2160c4')}else{O(p.x-4,y,4,'#f29d12');O(p.x-4,y,1.6,'#fffaf0');R(p.x-1,y-1.5,10,3,0,'#f29d12');R(p.x+5,y,2.5,4,0,'#f29d12')}}
+ [...furniture().map(f=>({y:f[2]+f[4]-6,d:()=>thing(f,t)})),...gs.map(g=>({y:g.y,d:()=>person(g,g.look,0,t)})),{y:me.y,d:()=>person(me,['#17120f','#d9a066','#17120f'],1,t)}].sort((a,b)=>a.y-b.y).forEach(o=>o.d());
+ for(const k of left){const p=find(k),n=ITEM[k].toUpperCase();x.font='12px "Bowlby One",Impact';x.textAlign='center';x.lineWidth=4;x.strokeStyle='#17120f';x.fillStyle='#ffd60a';const hw=x.measureText(n).width/2+4,lx=Math.max(hw,Math.min(W-hw,p.x));x.strokeText(n,lx,p.y-20);x.fillText(n,lx,p.y-20)}
+ if(dogT>2.2){x.font='17px "Bowlby One",Impact';x.textAlign='center';x.lineWidth=6;x.strokeStyle='#17120f';x.fillStyle='#fffaf0';const px=Math.max(84,Math.min(W-84,me.x)),py=Math.max(24,me.y-36);x.strokeText('Is that a dog?',px,py);x.fillText('Is that a dog?',px,py)}
+ if(ptr?.touch&&st==='play'){x.globalAlpha=.45;x.strokeStyle='#17120f';x.lineWidth=3;x.beginPath();x.arc(ptr.ox,ptr.oy,26,0,7);x.stroke();const a=Math.atan2(ptr.y-ptr.oy,ptr.x-ptr.ox),q=Math.min(26,Math.hypot(ptr.x-ptr.ox,ptr.y-ptr.oy));O(ptr.ox+Math.cos(a)*q,ptr.oy+Math.sin(a)*q,11,'#17120f');x.globalAlpha=1}}
+function loop(n){const dt=Math.min(.05,(n-last)/1e3);last=n;if(st==='play'){step(dt);if(st==='play')hud()}draw(n/1e3);requestAnimationFrame(loop)}
+
+// input
+const at=e=>{const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)/b.width*W,y:(e.clientY-b.top)/b.height*H}};
+cv.addEventListener('pointerdown',e=>{if(st!=='play')return;const p=at(e);ptr={...p,ox:p.x,oy:p.y,touch:e.pointerType!=='mouse'};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointermove',e=>{if(ptr)Object.assign(ptr,at(e))});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>ptr=null);
+const KEY={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',a:'l',d:'r',w:'u',s:'d'};
+addEventListener('keydown',e=>{const k=KEY[e.key];if(k&&st==='play'){keys[k]=1;e.preventDefault()}});
+addEventListener('keyup',e=>{const k=KEY[e.key];if(k)keys[k]=0});addEventListener('blur',()=>{keys={};ptr=null});
+
+// sound: a house party heard through a door
+let ac,lp,mg,beat=0,nextT=0,muted=false,nb;
+function music(){if(ac){ac.resume();return}try{ac=new(self.AudioContext||self.webkitAudioContext)()}catch(e){return}
+ lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1500;mg=ac.createGain();mg.gain.value=muted?0:.5;lp.connect(mg).connect(ac.destination);
+ nb=ac.createBuffer(1,ac.sampleRate*.1,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;nextT=ac.currentTime+.1;setInterval(sched,90)}
+const muffle=m=>{if(ac)lp.frequency.setTargetAtTime(m?260:1500,ac.currentTime,.12)};
+function tone(f,t,d,v,type,to){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d*.6);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(1e-3,t+d);o.connect(g).connect(lp);o.start(t);o.stop(t+d+.02)}
+function sched(){if(ac.state!=='running')return;if(nextT<ac.currentTime-.3)nextT=ac.currentTime+.05;const s16=60/122/4;
+ while(nextT<ac.currentTime+.25){const i=beat%16,bar=(beat/32|0)%4,root=[55,55,65.41,49][bar];
+  if(i%4===0)tone(150,nextT,.28,.9,'sine',42);
+  if(i%4===2){const n=ac.createBufferSource(),g=ac.createGain(),h=ac.createBiquadFilter();n.buffer=nb;h.type='highpass';h.frequency.value=5000;g.gain.setValueAtTime(.35,nextT);g.gain.exponentialRampToValueAtTime(1e-3,nextT+.07);n.connect(h).connect(g).connect(lp);n.start(nextT)}
+  if([2,5,7,10,13,15].includes(i))tone(root*(i===7||i===15?2:1),nextT,.2,.42,'triangle');
+  if([3,6,11].includes(i))for(const m of[4,4.757,5.993,7.127])tone(root*m,nextT,.17,.07,'sawtooth');
+  beat++;nextT+=s16}}
+function blip(a,b){if(!ac||muted)return;[a,b].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(1e-3,t+.13);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.15)})}
+$('mus').onclick=()=>{muted=!muted;$('mus').textContent=muted?'Music on':'Music off';if(ac)mg.gain.value=muted?0:.5;if(st==='play')cv.focus({preventScroll:true})};
+document.addEventListener('visibilitychange',()=>{if(!ac)return;document.hidden?ac.suspend():ac.resume()});
+
+const fit=()=>{const w=Math.round(cv.clientWidth*Math.min(2,devicePixelRatio||1));if(w&&cv.width!==w){cv.width=w;cv.height=Math.round(w*H/W)}};
+const ro=new ResizeObserver(fit);ro.observe(cv);menu();fit();requestAnimationFrame(n=>{last=n;loop(n)});
+}
+</script>
+<script data-goatcounter="https://myranizami.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
