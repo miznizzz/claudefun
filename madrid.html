@@ -732,7 +732,7 @@ details[open] summary{border-bottom:1px solid var(--line)}
   });
   var u=(window.claude&&window.claude.use)?window.claude.use('db'):Promise.resolve(null);
   u.then(function(db){
-    if(!db){statusEl.textContent='Open this zine in Claude to see your list and mark what you've tried.';return;}
+    if(!db){statusEl.textContent='Open this zine in Claude to see your list and mark what you’ve tried.';return;}
     col=db.collection('food');form.hidden=false;
     col.onSnapshot(function(snap){
       rows=snap.docs.map(function(d){var o=Object.assign({},d.data());o.id=d.id;return o;});render();
